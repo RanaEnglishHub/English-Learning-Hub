@@ -10,6 +10,18 @@
   if (!API || window.__hubTrackerLoaded) return;
   window.__hubTrackerLoaded = true;
 
+  // Test mode: only devices switched on with ?hubtest=1 see the sign-in window
+  if (!CFG.ON_FOR_ALL_STUDENTS) {
+    var test = false;
+    try {
+      var q = new URLSearchParams(location.search).get('hubtest');
+      if (q === '1') localStorage.setItem('elh_test', '1');
+      if (q === '0') localStorage.removeItem('elh_test');
+      test = localStorage.getItem('elh_test') === '1';
+    } catch (e) {}
+    if (!test) return;
+  }
+
   var KEY = 'elh_student_v1';
   var EMIRATES = ['Abu Dhabi', 'Dubai', 'Sharjah', 'Ajman', 'Umm Al Quwain', 'Ras Al Khaimah', 'Fujairah'];
   var GRADES = ['Grade 9 General', 'Grade 9 Advanced', 'Grade 10 General', 'Grade 10 Advanced',
