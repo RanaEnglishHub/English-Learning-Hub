@@ -136,7 +136,7 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return
 function norm(s){return String(s||'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim()}
 function fmtDate(d){return d?d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):''}
 
-function api(body){return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){return r.json()})}
+function api(body){return fetch(API,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){return r.json()})}
 
 function login(pw){
   if(!API){$('loginMsg').innerHTML='<div class="err">The dashboard is not connected yet. Paste your Web app URL into assets/hub-config.js.</div>';return}

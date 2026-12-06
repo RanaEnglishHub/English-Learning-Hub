@@ -45,26 +45,26 @@
 
   /* ---------- sending ---------- */
   var queue = [];
-  function post(payload, beacon) {
-    var body = JSON.stringify(payload);
+  function post(payload) {
+    // No cookies: a browser signed in to several Google accounts can otherwise be refused
     try {
-      if (beacon && navigator.sendBeacon &&
-          navigator.sendBeacon(API, new Blob([body], { type: 'text/plain;charset=utf-8' }))) return;
-      fetch(API, { method: 'POST', mode: 'no-cors', keepalive: true,
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body });
+      fetch(API, { method: 'POST', mode: 'no-cors', keepalive: true, credentials: 'omit',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
     } catch (e) {}
   }
   function flush(beacon) {
     if (!student || !queue.length) return;
     var events = queue.splice(0, 30);
-    post({ action: 'log', student: student, events: events }, beacon);
+    post({ action: 'log', student: student, events: events });
     if (queue.length) flush(beacon);
   }
   function track(type, label, score, total) {
     queue.push({ page: page, type: type, label: String(label || '').slice(0, 120),
       score: score === undefined ? '' : score, total: total === undefined ? '' : total });
-    if (queue.length >= 10) flush(false);
+    clearTimeout(flushTimer);
+    flushTimer = setTimeout(function () { flush(false); }, 1500);   // send soon after each event
   }
+  var flushTimer;
   setInterval(function () { flush(false); }, 8000);
   addEventListener('pagehide', function () { flush(true); });
   document.addEventListener('visibilitychange', function () { if (document.hidden) flush(true); });
@@ -241,7 +241,7 @@
       if (!code) { $('ccMsg').innerHTML = ''; return; }
       $('ccMsg').innerHTML = '<div class="hint">Checking…</div>';
       t = setTimeout(function () {
-        fetch(API + '?action=checkcode&code=' + encodeURIComponent(code))
+        fetch(API + '?action=checkcode&code=' + encodeURIComponent(code), { credentials: 'omit' })
           .then(function (r) { return r.json(); })
           .then(function (d) {
             if ($('cc').value.trim().toUpperCase() !== code) return;
@@ -258,7 +258,7 @@
       }, 600);
     });
 
-    fetch(API + '?action=schools').then(function (r) { return r.json(); }).then(function (d) {
+    fetch(API + '?action=schools', { credentials: 'omit' }).then(function (r) { return r.json(); }).then(function (d) {
       var dl = $('elh-schools') || back.querySelector('#elh-schools');
       if (!d.ok || !dl) return;
       (d.schools || []).forEach(function (x) { var o = document.createElement('option'); o.value = x.name; dl.appendChild(o); });
