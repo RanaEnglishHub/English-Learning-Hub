@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Teacher Dashboard | English Learning Hub</title>
+<style>
+:root{--navy:#142943;--teal:#0a807e;--teal-l:#d9efee;--bg:#f3f7fb;--ink:#1d3048;--muted:#5d7287;--line:#dbe4ef;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{background:linear-gradient(120deg,var(--navy),var(--teal));color:#fff;padding:22px max(18px,calc((100% - 1180px)/2))}
+header h1{margin:0;font-size:24px}header p{margin:4px 0 0;opacity:.85;font-size:14px}
+main{max-width:1180px;margin:0 auto;padding:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:16px}
+h2{font-size:17px;margin:0 0 4px;color:var(--navy)}
+.sub{color:var(--muted);font-size:13px;margin:0 0 12px}
+button,.btn{background:var(--teal);color:#fff;border:0;border-radius:9px;padding:9px 14px;font-weight:700;font-size:14px;cursor:pointer}
+button.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+input,select{padding:8px 10px;border:1.5px solid var(--line);border-radius:9px;font-size:14px;color:var(--ink);background:#fff}
+#login{max-width:420px;margin:40px auto}
+#login input{width:100%;margin:10px 0}
+.err{color:#b3261e;font-weight:700;font-size:14px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;margin-bottom:6px}
+.filters label{font-size:12px;font-weight:700;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.tile .n{font-size:28px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
+.tile .l{font-size:13px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+.bars{display:flex;flex-direction:column;gap:7px}
+.bar{display:grid;grid-template-columns:minmax(120px,38%) 1fr 64px;gap:10px;align-items:center;font-size:13px}
+.bar .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .track{height:14px;background:#eef3f8;border-radius:4px;position:relative}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;background:var(--teal);border-radius:0 4px 4px 0;min-width:2px}
+.bar .val{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.bar:hover .fill{background:var(--navy)}
+.empty{color:var(--muted);font-size:14px;padding:6px 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;cursor:pointer;user-select:none}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.click{cursor:pointer}tr.click:hover td{background:#f6fafc}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pill{display:inline-block;background:var(--teal-l);color:#075a58;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700}
+.detail{background:#f6fafc;border-radius:10px;padding:10px 12px;margin-top:8px}
+.note{font-size:12.5px;color:var(--muted)}
+.scroll{overflow-x:auto}
+a{color:var(--teal)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Teacher Dashboard</h1>
+  <p>English Learning Hub · Miss Rana Rayes · <a href="../" style="color:#fff">← Back to the Hub</a></p>
+</header>
+<main>
+  <div id="login" class="card">
+    <h2>Sign in</h2>
+    <p class="sub">Enter your dashboard password (the one you saved in the Google Apps Script settings).</p>
+    <input id="pw" type="password" autocomplete="current-password" placeholder="Password">
+    <button id="loginBtn">Open dashboard</button>
+    <div id="loginMsg" style="margin-top:10px"></div>
+  </div>
+
+  <div id="app" style="display:none">
+    <div class="filters" role="group" aria-label="Filters">
+      <label>Time<select id="fRange"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="0">All time</option></select></label>
+      <label>Emirate<select id="fEmirate"><option value="">All emirates</option></select></label>
+      <label>Grade &amp; track<select id="fGrade"><option value="">All grades</option></select></label>
+      <label>School<input id="fSchool" placeholder="Search school…" list="schoolList"><datalist id="schoolList"></datalist></label>
+      <span style="flex:1"></span>
+      <button class="ghost" id="refresh">↻ Refresh</button>
+      <button class="ghost" id="csv">⬇ Download CSV</button>
+      <button class="ghost" id="logout">Sign out</button>
+    </div>
+
+    <div class="tiles" id="tiles"></div>
+
+    <div class="card">
+      <h2>Most used activities</h2>
+      <p class="sub">How many different students opened each activity (all pages).</p>
+      <div class="bars" id="topActivities"></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card"><h2>Students by emirate</h2><p class="sub">Different students (devices)</p><div class="bars" id="byEmirate"></div></div>
+      <div class="card"><h2>Students by grade &amp; track</h2><p class="sub">Different students (devices)</p><div class="bars" id="byGrade"></div></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card"><h2>Most visited pages</h2><p class="sub">Page visits</p><div class="bars" id="byPage"></div></div>
+      <div class="card"><h2>Average score by activity</h2><p class="sub">Activities with at least 3 recorded scores</p><div class="bars" id="avgScore"></div></div>
+    </div>
+
+    <div class="card">
+      <h2>Schools</h2>
+      <p class="sub">Spellings that differ only in capitals or spaces are grouped. Click a column title to sort.</p>
+      <div class="scroll"><table id="schools"></table></div>
+    </div>
+
+    <div class="card">
+      <h2>My classes</h2>
+      <p class="sub">Students who entered one of your class codes. Click a student to see their activity.</p>
+      <div class="tabs" id="classTabs"></div>
+      <div class="scroll"><table id="classTable"></table></div>
+      <p class="note">Add or switch off class codes in the “Classes” tab of your Google Sheet.</p>
+    </div>
+    <p class="note">Last updated: <span id="updated"></span></p>
+  </div>
+</main>
+
+<script src="../assets/hub-config.js"></script>
+<script>
+(function(){
+'use strict';
+var API=((window.HUB_CONFIG||{}).API_URL||'').trim();
+var $=function(id){return document.getElementById(id)};
+var ALL=[],CLASSES={},PW='',activeClass='',openStudent='';
+var sortState={schools:{k:'students',d:-1},cls:{k:'last',d:-1}};
+var PAGE_NAMES={'/':'Home page','grade9-general/':'Grade 9 General','grade9-advanced/':'Grade 9 Adv & 10 Gen',
+ 'grade10-advanced-11-general/':'Grade 10 Adv & 11 Gen','grade11-12/':'Grade 11 Adv & 12 Gen','grade12-advanced/':'Grade 12 Advanced',
+ 'eot1-2026-2027/':'EOT 1 revision hub','grammar-illustrations/':'Grammar Illustrations','power-of-words/':'The Power of Words',
+ 'reading-skills-academy/':'Reading Skills Academy','writing-masterclass/':'Writing Masterclass'};
+function slugName(x){return x.replace(/\.html$/,'').replace(/\/$/,'').replace(/^grade(\d+)/,'Grade $1').replace(/-/g,' ')
+ .replace(/\badvanced\b/g,'Adv').replace(/\bgeneral\b/g,'Gen').replace(/\b(\w)/g,function(c){return c.toUpperCase()})}
+function pageName(p){p=String(p||'').replace(/^\//,'')||'/';if(PAGE_NAMES[p])return PAGE_NAMES[p];
+ var m=p.match(/^eot(\d)-\d{4}-\d{4}\/(.+)$/);if(m)return'EOT '+m[1]+' · '+slugName(m[2]);
+ var parts=p.split('/').filter(Boolean);var first=parts[0]+'/';
+ if(PAGE_NAMES[first]&&parts[1])return PAGE_NAMES[first]+' · '+slugName(parts[1]);
+ return parts.map(slugName).join(' · ')}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function norm(s){return String(s||'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim()}
+function fmtDate(d){return d?d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):''}
+
+function api(body){return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){return r.json()})}
+
+function login(pw){
+  if(!API){$('loginMsg').innerHTML='<div class="err">The dashboard is not connected yet. Paste your Web app URL into assets/hub-config.js.</div>';return}
+  $('loginMsg').textContent='Loading…';
+  api({action:'data',pw:pw}).then(function(d){
+    if(!d.ok){$('loginMsg').innerHTML='<div class="err">'+(d.error==='password'?'Wrong password.':'Could not load data.')+'</div>';try{sessionStorage.removeItem('elh_pw')}catch(e){}return}
+    PW=pw;try{sessionStorage.setItem('elh_pw',pw)}catch(e){}
+    ALL=d.rows.map(function(r){return{t:new Date(r[0]),dev:r[1],em:r[2],school:String(r[3]||'').trim(),grade:r[4],code:r[5],name:r[6],page:r[7],ev:r[8],act:r[9],
+      score:r[10]===''?null:+r[10],total:r[11]===''?null:+r[11]}}).filter(function(x){return !isNaN(x.t)});
+    CLASSES=d.classes||{};
+    $('login').style.display='none';$('app').style.display='block';
+    $('updated').textContent=fmtDate(new Date());
+    fillFilters();render();
+  }).catch(function(){$('loginMsg').innerHTML='<div class="err">Could not reach the Google Sheet. Check your internet connection and the Web app URL.</div>'});
+}
+
+function fillFilters(){
+  function fill(sel,vals,first){var cur=sel.value;sel.innerHTML='<option value="">'+first+'</option>'+vals.map(function(v){return'<option'+(v===cur?' selected':'')+'>'+esc(v)+'</option>'}).join('')}
+  var em={},gr={},sc={};ALL.forEach(function(x){if(x.em)em[x.em]=1;if(x.grade)gr[x.grade]=1;if(x.school)sc[x.school]=1});
+  fill($('fEmirate'),Object.keys(em).sort(),'All emirates');fill($('fGrade'),Object.keys(gr).sort(),'All grades');
+  $('schoolList').innerHTML=Object.keys(sc).sort().map(function(s){return'<option value="'+esc(s)+'">'}).join('');
+}
+
+function filtered(){
+  var days=+$('fRange').value,since=days?Date.now()-days*864e5:0,em=$('fEmirate').value,gr=$('fGrade').value,sc=norm($('fSchool').value);
+  return ALL.filter(function(x){return x.t.getTime()>=since&&(!em||x.em===em)&&(!gr||x.grade===gr)&&(!sc||norm(x.school).indexOf(sc)>-1)});
+}
+
+function bars(id,items,fmt){
+  var box=$(id);
+  if(!items.length){box.innerHTML='<div class="empty">No data yet for these filters.</div>';return}
+  var max=Math.max.apply(null,items.map(function(i){return i.v}))||1;
+  box.innerHTML=items.map(function(i){var w=Math.max(1,Math.round(100*i.v/max));
+    return'<div class="bar" title="'+esc(i.k)+': '+esc(i.tip||(fmt?fmt(i.v):i.v))+'"><span class="name">'+esc(i.k)+'</span><span class="track"><span class="fill" style="width:'+w+'%"></span></span><span class="val">'+(fmt?fmt(i.v):i.v)+'</span></div>'}).join('');
+}
+function countUnique(rows,keyFn){var m={};rows.forEach(function(x){var k=keyFn(x);if(!k)return;(m[k]=m[k]||{})[x.dev]=1});
+  return Object.keys(m).map(function(k){return{k:k,v:Object.keys(m[k]).length}}).sort(function(a,b){return b.v-a.v})}
+
+function render(){
+  var R=filtered();
+  var devs={},schools={},visits=0,acts=0,scores=[];
+  R.forEach(function(x){devs[x.dev]=1;if(x.school)schools[norm(x.school)]=1;if(x.ev==='visit')visits++;if(x.ev==='activity')acts++;if(x.ev==='score'&&x.total>0)scores.push(x.score/x.total)});
+  var avg=scores.length?Math.round(100*scores.reduce(function(a,b){return a+b},0)/scores.length)+'%':'–';
+  var tiles=[['Students',Object.keys(devs).length],['Schools',Object.keys(schools).length],['Page visits',visits],['Activities opened',acts],['Scores recorded',scores.length],['Average score',avg]];
+  $('tiles').innerHTML=tiles.map(function(t){return'<div class="tile"><div class="n">'+t[1]+'</div><div class="l">'+t[0]+'</div></div>'}).join('');
+
+  var actRows=R.filter(function(x){return x.ev==='activity'});
+  var top=countUnique(actRows,function(x){return x.act+'  ('+pageName(x.page)+')'}).slice(0,15);
+  bars('topActivities',top);
+  bars('byEmirate',countUnique(R,function(x){return x.em}));
+  bars('byGrade',countUnique(R,function(x){return x.grade}));
+  var pv={};R.forEach(function(x){if(x.ev==='visit'){var k=pageName(x.page);pv[k]=(pv[k]||0)+1}});
+  bars('byPage',Object.keys(pv).map(function(k){return{k:k,v:pv[k]}}).sort(function(a,b){return b.v-a.v}).slice(0,12));
+  var sa={};R.forEach(function(x){if(x.ev==='score'&&x.total>0){var k=x.act||pageName(x.page);(sa[k]=sa[k]||[]).push(x.score/x.total)}});
+  bars('avgScore',Object.keys(sa).filter(function(k){return sa[k].length>=3}).map(function(k){var a=sa[k];return{k:k,v:Math.round(100*a.reduce(function(p,c){return p+c},0)/a.length),tip:a.length+' attempts'}})
+    .sort(function(a,b){return b.v-a.v}).slice(0,12),function(v){return v+'%'});
+
+  renderSchools(R);renderClasses(R);
+}
+
+function sortRows(rows,st){return rows.sort(function(a,b){var x=a[st.k],y=b[st.k];if(typeof x==='string')return st.d*x.localeCompare(y);return st.d*((x||0)-(y||0))})}
+function headRow(cols,st,table){return'<tr>'+cols.map(function(c){return'<th class="'+(c.num?'num':'')+'" data-k="'+c.k+'" data-t="'+table+'">'+c.l+(st.k===c.k?(st.d>0?' ▲':' ▼'):'')+'</th>'}).join('')+'</tr>'}
+
+function renderSchools(R){
+  var g={};
+  R.forEach(function(x){var k=norm(x.school);if(!k)return;var s=g[k]=g[k]||{names:{},em:{},devs:{},visits:0,acts:0,last:0};
+    s.names[x.school]=(s.names[x.school]||0)+1;if(x.em)s.em[x.em]=1;s.devs[x.dev]=1;if(x.ev==='visit')s.visits++;if(x.ev==='activity')s.acts++;s.last=Math.max(s.last,x.t.getTime())});
+  var rows=Object.keys(g).map(function(k){var s=g[k];var name=Object.keys(s.names).sort(function(a,b){return s.names[b]-s.names[a]})[0];
+    return{school:name,emirate:Object.keys(s.em).join(', '),students:Object.keys(s.devs).length,visits:s.visits,acts:s.acts,last:s.last}});
+  var cols=[{k:'school',l:'School'},{k:'emirate',l:'Emirate'},{k:'students',l:'Students',num:1},{k:'visits',l:'Visits',num:1},{k:'acts',l:'Activities',num:1},{k:'last',l:'Last active',num:1}];
+  sortRows(rows,sortState.schools);
+  $('schools').innerHTML=headRow(cols,sortState.schools,'schools')+(rows.length?rows.slice(0,200).map(function(r){return'<tr><td>'+esc(r.school)+'</td><td>'+esc(r.emirate)+'</td><td class="num">'+r.students+'</td><td class="num">'+r.visits+'</td><td class="num">'+r.acts+'</td><td class="num">'+fmtDate(new Date(r.last))+'</td></tr>'}).join(''):'<tr><td colspan="6" class="empty">No schools yet.</td></tr>');
+}
+
+function renderClasses(R){
+  var codes=Object.keys(CLASSES);var seen={};ALL.forEach(function(x){if(x.code)seen[x.code]=1});
+  codes=codes.concat(Object.keys(seen).filter(function(c){return codes.indexOf(c)<0}));
+  if(!codes.length){$('classTabs').innerHTML='';$('classTable').innerHTML='<tr><td class="empty">No class codes yet. Add them in the “Classes” tab of your Google Sheet.</td></tr>';return}
+  if(codes.indexOf(activeClass)<0)activeClass=codes[0];
+  $('classTabs').innerHTML=codes.map(function(c){return'<button class="'+(c===activeClass?'on':'')+'" data-code="'+esc(c)+'">'+esc(CLASSES[c]||c)+' <span class="pill">'+esc(c)+'</span></button>'}).join('');
+  var rows=R.filter(function(x){return x.code===activeClass&&x.name});
+  var st={};
+  rows.forEach(function(x){var k=norm(x.name);var s=st[k]=st[k]||{name:x.name,acts:{},scores:[],last:0,events:[]};
+    if(x.ev==='activity')s.acts[x.act]=1;if(x.ev==='score'&&x.total>0)s.scores.push(x.score/x.total);s.last=Math.max(s.last,x.t.getTime());s.events.push(x)});
+  var list=Object.keys(st).map(function(k){var s=st[k];return{key:k,name:s.name,acts:Object.keys(s.acts).length,attempts:s.scores.length,
+    avg:s.scores.length?Math.round(100*s.scores.reduce(function(a,b){return a+b},0)/s.scores.length):-1,last:s.last,events:s.events}});
+  var cols=[{k:'name',l:'Student'},{k:'acts',l:'Activities opened',num:1},{k:'attempts',l:'Scores',num:1},{k:'avg',l:'Average',num:1},{k:'last',l:'Last active',num:1}];
+  sortRows(list,sortState.cls);
+  var html=headRow(cols,sortState.cls,'cls');
+  if(!list.length)html+='<tr><td colspan="5" class="empty">No students from this class in the selected time.</td></tr>';
+  list.forEach(function(s){
+    html+='<tr class="click" data-st="'+esc(s.key)+'"><td><b>'+esc(s.name)+'</b></td><td class="num">'+s.acts+'</td><td class="num">'+s.attempts+'</td><td class="num">'+(s.avg<0?'–':s.avg+'%')+'</td><td class="num">'+fmtDate(new Date(s.last))+'</td></tr>';
+    if(openStudent===s.key){
+      var ev=s.events.filter(function(e){return e.ev==='score'||e.ev==='activity'}).sort(function(a,b){return b.t-a.t}).slice(0,60);
+      html+='<tr><td colspan="5"><div class="detail">'+(ev.length?'<table>'+ev.map(function(e){return'<tr><td>'+fmtDate(e.t)+'</td><td>'+esc(pageName(e.page))+'</td><td>'+esc(e.act)+'</td><td class="num">'+(e.ev==='score'?'<b>'+e.score+' / '+e.total+'</b>':'opened')+'</td></tr>'}).join('')+'</table>':'Only page visits so far.')+'</div></td></tr>';
+    }
+  });
+  $('classTable').innerHTML=html;
+}
+
+document.addEventListener('click',function(e){
+  var th=e.target.closest('th[data-k]');
+  if(th){var s=sortState[th.dataset.t];if(s.k===th.dataset.k)s.d*=-1;else{s.k=th.dataset.k;s.d=(th.dataset.k==='school'||th.dataset.k==='name'||th.dataset.k==='emirate')?1:-1}render();return}
+  var tab=e.target.closest('#classTabs button');if(tab){activeClass=tab.dataset.code;openStudent='';render();return}
+  var tr=e.target.closest('tr[data-st]');if(tr){openStudent=openStudent===tr.dataset.st?'':tr.dataset.st;render()}
+});
+['fRange','fEmirate','fGrade'].forEach(function(id){$(id).addEventListener('change',render)});
+$('fSchool').addEventListener('input',render);
+$('loginBtn').onclick=function(){login($('pw').value)};
+$('pw').addEventListener('keydown',function(e){if(e.key==='Enter')login($('pw').value)});
+$('refresh').onclick=function(){login(PW)};
+$('logout').onclick=function(){try{sessionStorage.removeItem('elh_pw')}catch(e){}location.reload()};
+$('csv').onclick=function(){
+  var head=['Time','Emirate','School','Grade & track','Class code','Student name','Page','Event','Activity','Score','Out of'];
+  var lines=[head].concat(filtered().map(function(x){return[x.t.toISOString(),x.em,x.school,x.grade,x.code,x.name,pageName(x.page),x.ev,x.act,x.score==null?'':x.score,x.total==null?'':x.total]}))
+    .map(function(r){return r.map(function(v){v=String(v==null?'':v);return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')}).join('\n');
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+lines],{type:'text/csv'}));a.download='hub-activity.csv';a.click();
+};
+try{var saved=sessionStorage.getItem('elh_pw');if(saved)login(saved)}catch(e){}
+})();
+</script>
+</body>
+</html>
