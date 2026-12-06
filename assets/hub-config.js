@@ -7,6 +7,6 @@
      true  = every student sees the sign-in window. */
 window.HUB_CONFIG = {
   API_URL: "https://script.google.com/macros/s/AKfycbxWNSqRrScIrQ9a4dknVD8LM9AAVFQFUXKvYKLh-DFdscduiIUb77J8tczpqLYCAxOv/exec",
-  ON_FOR_ALL_STUDENTS: false,
+  ON_FOR_ALL_STUDENTS: true,
   TERM: "Term 1 · 2026–2027"
 };
