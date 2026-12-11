@@ -81,6 +81,13 @@ a{color:var(--teal)}
     <div class="tiles" id="tiles"></div>
 
     <div class="card">
+      <h2>Students per week</h2>
+      <p class="sub">Weeks start on Monday. Students = different devices. Follows the filters above (choose “All time” to see every week).</p>
+      <div class="scroll"><table id="weekly"></table></div>
+      <p style="margin:10px 0 0"><button class="ghost" id="weeklyCsv">⬇ Download weekly summary (CSV)</button></p>
+    </div>
+
+    <div class="card">
       <h2>Most used activities</h2>
       <p class="sub">How many different students opened each activity (all pages).</p>
       <div class="bars" id="topActivities"></div>
@@ -194,7 +201,26 @@ function render(){
   bars('avgScore',Object.keys(sa).filter(function(k){return sa[k].length>=3}).map(function(k){var a=sa[k];return{k:k,v:Math.round(100*a.reduce(function(p,c){return p+c},0)/a.length),tip:a.length+' attempts'}})
     .sort(function(a,b){return b.v-a.v}).slice(0,12),function(v){return v+'%'});
 
-  renderSchools(R);renderClasses(R);
+  renderWeekly(R);renderSchools(R);renderClasses(R);
+}
+
+/* ---------- students per week (weeks start on Monday) ---------- */
+function weekStart(d){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return x}
+function weeklyRows(R){
+  var w={};
+  R.forEach(function(x){var s=weekStart(x.t),k=s.getTime();var o=w[k]=w[k]||{start:s,devs:{},schools:{},visits:0,acts:0};
+    o.devs[x.dev]=1;if(x.school)o.schools[norm(x.school)]=1;if(x.ev==='visit')o.visits++;if(x.ev==='activity')o.acts++});
+  return Object.keys(w).sort(function(a,b){return a-b}).map(function(k){var o=w[k],end=new Date(o.start);end.setDate(end.getDate()+6);
+    return{start:o.start,end:end,students:Object.keys(o.devs).length,schools:Object.keys(o.schools).length,visits:o.visits,acts:o.acts}});
+}
+function dShort(d){return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}
+function renderWeekly(R){
+  var rows=weeklyRows(R);
+  if(!rows.length){$('weekly').innerHTML='<tr><td class="empty">No data yet for these filters.</td></tr>';return}
+  var max=Math.max.apply(null,rows.map(function(r){return r.students}))||1;
+  $('weekly').innerHTML='<tr><th>Week</th><th style="width:40%">Students</th><th class="num">Schools</th><th class="num">Page visits</th><th class="num">Activities opened</th></tr>'+
+    rows.slice().reverse().map(function(r){var w=Math.max(1,Math.round(100*r.students/max));
+      return'<tr><td>'+dShort(r.start)+' – '+dShort(r.end)+'</td><td><div class="bar" style="grid-template-columns:1fr 48px"><span class="track"><span class="fill" style="width:'+w+'%"></span></span><span class="val">'+r.students+'</span></div></td><td class="num">'+r.schools+'</td><td class="num">'+r.visits+'</td><td class="num">'+r.acts+'</td></tr>'}).join('');
 }
 
 function sortRows(rows,st){return rows.sort(function(a,b){var x=a[st.k],y=b[st.k];if(typeof x==='string')return st.d*x.localeCompare(y);return st.d*((x||0)-(y||0))})}
@@ -254,6 +280,12 @@ $('csv').onclick=function(){
   var lines=[head].concat(filtered().map(function(x){return[x.t.toISOString(),x.em,x.school,x.grade,x.code,x.name,pageName(x.page),x.ev,x.act,x.score==null?'':x.score,x.total==null?'':x.total]}))
     .map(function(r){return r.map(function(v){v=String(v==null?'':v);return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')}).join('\n');
   var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+lines],{type:'text/csv'}));a.download='hub-activity.csv';a.click();
+};
+$('weeklyCsv').onclick=function(){
+  var lines=[['Week starting','Week ending','Students','Schools','Page visits','Activities opened']].concat(weeklyRows(filtered()).map(function(r){
+    function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+    return[iso(r.start),iso(r.end),r.students,r.schools,r.visits,r.acts]})).map(function(r){return r.join(',')}).join('\n');
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+lines],{type:'text/csv'}));a.download='hub-students-per-week.csv';a.click();
 };
 try{var saved=sessionStorage.getItem('elh_pw');if(saved)login(saved)}catch(e){}
 })();
