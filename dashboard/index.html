@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -9,15 +9,17 @@
 :root{--navy:#142943;--teal:#0a807e;--teal-l:#d9efee;--bg:#f3f7fb;--ink:#1d3048;--muted:#5d7287;--line:#dbe4ef;--card:#fff}
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
-header{background:linear-gradient(120deg,var(--navy),var(--teal));color:#fff;padding:22px max(18px,calc((100% - 1180px)/2))}
+header{background:linear-gradient(120deg,var(--navy),var(--teal));color:#fff;padding:22px max(18px,calc((100% - 1180px)/2));display:flex;align-items:center;gap:16px}
+header .titles{flex:1}
 header h1{margin:0;font-size:24px}header p{margin:4px 0 0;opacity:.85;font-size:14px}
+#langBtn{background:rgba(255,255,255,.15);color:#fff;border:1.5px solid rgba(255,255,255,.5)}
 main{max-width:1180px;margin:0 auto;padding:18px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:16px}
 h2{font-size:17px;margin:0 0 4px;color:var(--navy)}
 .sub{color:var(--muted);font-size:13px;margin:0 0 12px}
-button,.btn{background:var(--teal);color:#fff;border:0;border-radius:9px;padding:9px 14px;font-weight:700;font-size:14px;cursor:pointer}
+button,.btn{background:var(--teal);color:#fff;border:0;border-radius:9px;padding:9px 14px;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit}
 button.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
-input,select{padding:8px 10px;border:1.5px solid var(--line);border-radius:9px;font-size:14px;color:var(--ink);background:#fff}
+input,select{padding:8px 10px;border:1.5px solid var(--line);border-radius:9px;font-size:14px;color:var(--ink);background:#fff;font-family:inherit}
 #login{max-width:420px;margin:40px auto}
 #login input{width:100%;margin:10px 0}
 .err{color:#b3261e;font-weight:700;font-size:14px}
@@ -33,14 +35,14 @@ input,select{padding:8px 10px;border:1.5px solid var(--line);border-radius:9px;f
 .bar{display:grid;grid-template-columns:minmax(120px,38%) 1fr 64px;gap:10px;align-items:center;font-size:13px}
 .bar .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bar .track{height:14px;background:#eef3f8;border-radius:4px;position:relative}
-.bar .fill{position:absolute;left:0;top:0;bottom:0;background:var(--teal);border-radius:0 4px 4px 0;min-width:2px}
-.bar .val{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.bar .fill{position:absolute;inset-inline-start:0;top:0;bottom:0;background:var(--teal);border-radius:4px;min-width:2px}
+.bar .val{text-align:end;font-variant-numeric:tabular-nums;font-weight:700}
 .bar:hover .fill{background:var(--navy)}
 .empty{color:var(--muted);font-size:14px;padding:6px 0}
 table{width:100%;border-collapse:collapse;font-size:13.5px}
-th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th,td{text-align:start;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;cursor:pointer;user-select:none}
-td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+td.num,th.num{text-align:end;font-variant-numeric:tabular-nums}
 tr.click{cursor:pointer}tr.click:hover td{background:#f6fafc}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .tabs button{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
@@ -50,73 +52,100 @@ tr.click{cursor:pointer}tr.click:hover td{background:#f6fafc}
 .note{font-size:12.5px;color:var(--muted)}
 .scroll{overflow-x:auto}
 a{color:var(--teal)}
+#weeklyChart{margin:4px 0 14px}
+#weeklyChart svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:16px;font-size:12.5px;color:var(--muted);margin:0 0 6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-inline-end:5px}
+#printHead{display:none}
+html[dir=rtl] body{font-family:Tahoma,Arial,Helvetica,sans-serif}
+html[dir=rtl] th{letter-spacing:0}
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  header,.filters,#login,.noprint,#classesCard,#updatedNote{display:none!important}
+  main{padding:0;max-width:none}
+  #printHead{display:block;margin:0 0 12px}
+  #printHead h1{font-size:20px;color:var(--navy);margin:0 0 4px}
+  #printHead p{margin:0;font-size:12.5px;color:var(--muted)}
+  .card,.tile{break-inside:avoid;border-color:#cfd8e3}
+  .grid2{grid-template-columns:1fr 1fr}
+  .tiles{grid-template-columns:repeat(3,1fr)}
+}
 </style>
 </head>
 <body>
 <header>
-  <h1>Teacher Dashboard</h1>
-  <p>English Learning Hub · Miss Rana Rayes · <a href="../" style="color:#fff">← Back to the Hub</a></p>
+  <div class="titles">
+    <h1 data-i18n="Teacher Dashboard">Teacher Dashboard</h1>
+    <p>English Learning Hub · Miss Rana Rayes · <a href="../" style="color:#fff" data-i18n="← Back to the Hub">← Back to the Hub</a></p>
+  </div>
+  <button id="langBtn" type="button">عربي</button>
 </header>
 <main>
   <div id="login" class="card">
-    <h2>Sign in</h2>
-    <p class="sub">Enter your dashboard password (the one you saved in the Google Apps Script settings).</p>
-    <input id="pw" type="password" autocomplete="current-password" placeholder="Password">
-    <button id="loginBtn">Open dashboard</button>
+    <h2 data-i18n="Sign in">Sign in</h2>
+    <p class="sub" data-i18n="Enter your dashboard password (the one you saved in the Google Apps Script settings).">Enter your dashboard password (the one you saved in the Google Apps Script settings).</p>
+    <input id="pw" type="password" autocomplete="current-password" placeholder="Password" data-i18n-ph="Password">
+    <button id="loginBtn" data-i18n="Open dashboard">Open dashboard</button>
     <div id="loginMsg" style="margin-top:10px"></div>
   </div>
 
   <div id="app" style="display:none">
+    <div id="printHead"><h1 id="printTitle"></h1><p id="printMeta"></p></div>
+
     <div class="filters" role="group" aria-label="Filters">
-      <label>Time<select id="fRange"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="0">All time</option></select></label>
-      <label>Emirate<select id="fEmirate"><option value="">All emirates</option></select></label>
-      <label>Grade &amp; track<select id="fGrade"><option value="">All grades</option></select></label>
-      <label>School<input id="fSchool" placeholder="Search school…" list="schoolList"><datalist id="schoolList"></datalist></label>
+      <label><span data-i18n="Time">Time</span><select id="fRange"><option value="7" data-i18n="Last 7 days">Last 7 days</option><option value="30" selected data-i18n="Last 30 days">Last 30 days</option><option value="90" data-i18n="Last 90 days">Last 90 days</option><option value="0" data-i18n="All time">All time</option></select></label>
+      <label><span data-i18n="Emirate">Emirate</span><select id="fEmirate"><option value="">All emirates</option></select></label>
+      <label><span data-i18n="Grade &amp; track">Grade &amp; track</span><select id="fGrade"><option value="">All grades</option></select></label>
+      <label><span data-i18n="School">School</span><input id="fSchool" placeholder="Search school…" data-i18n-ph="Search school…" list="schoolList"><datalist id="schoolList"></datalist></label>
       <span style="flex:1"></span>
-      <button class="ghost" id="refresh">↻ Refresh</button>
-      <button class="ghost" id="csv">⬇ Download CSV</button>
-      <button class="ghost" id="logout">Sign out</button>
+      <button class="ghost" id="refresh" data-i18n="↻ Refresh">↻ Refresh</button>
+      <button class="ghost" id="print" data-i18n="🖨 Print summary">🖨 Print summary</button>
+      <button class="ghost" id="csv" data-i18n="⬇ Download CSV">⬇ Download CSV</button>
+      <button class="ghost" id="logout" data-i18n="Sign out">Sign out</button>
     </div>
 
     <div class="tiles" id="tiles"></div>
 
     <div class="card">
-      <h2>Students per week</h2>
-      <p class="sub">Weeks start on Monday. Students = different devices. Follows the filters above (choose “All time” to see every week).</p>
+      <h2 data-i18n="Students per week">Students per week</h2>
+      <p class="sub" data-i18n="WEEKLY_SUB">Weeks start on Monday. Students = different devices. My classes = your own students, counted by name. Follows the filters above (choose “All time” to see every week).</p>
+      <div class="legend"><span><i style="background:var(--teal)"></i><span data-i18n="All students (devices)">All students (devices)</span></span><span><i style="background:var(--navy)"></i><span data-i18n="My classes (by name)">My classes (by name)</span></span></div>
+      <div id="weeklyChart"></div>
       <div class="scroll"><table id="weekly"></table></div>
-      <p style="margin:10px 0 0"><button class="ghost" id="weeklyCsv">⬇ Download weekly summary (CSV)</button></p>
+      <p class="noprint" style="margin:10px 0 0"><button class="ghost" id="weeklyCsv" data-i18n="⬇ Download weekly summary (CSV)">⬇ Download weekly summary (CSV)</button></p>
     </div>
 
     <div class="card">
-      <h2>Most used activities</h2>
-      <p class="sub">How many different students opened each activity (all pages).</p>
+      <h2 data-i18n="Most used activities">Most used activities</h2>
+      <p class="sub" data-i18n="How many different students opened each activity (all pages).">How many different students opened each activity (all pages).</p>
       <div class="bars" id="topActivities"></div>
     </div>
 
     <div class="grid2">
-      <div class="card"><h2>Students by emirate</h2><p class="sub">Different students (devices)</p><div class="bars" id="byEmirate"></div></div>
-      <div class="card"><h2>Students by grade &amp; track</h2><p class="sub">Different students (devices)</p><div class="bars" id="byGrade"></div></div>
+      <div class="card"><h2 data-i18n="Students by emirate">Students by emirate</h2><p class="sub" data-i18n="Different students (devices)">Different students (devices)</p><div class="bars" id="byEmirate"></div></div>
+      <div class="card"><h2 data-i18n="Students by grade &amp; track">Students by grade &amp; track</h2><p class="sub" data-i18n="Different students (devices)">Different students (devices)</p><div class="bars" id="byGrade"></div></div>
     </div>
 
     <div class="grid2">
-      <div class="card"><h2>Most visited pages</h2><p class="sub">Page visits</p><div class="bars" id="byPage"></div></div>
-      <div class="card"><h2>Average score by activity</h2><p class="sub">Activities with at least 3 recorded scores</p><div class="bars" id="avgScore"></div></div>
+      <div class="card"><h2 data-i18n="Most visited pages">Most visited pages</h2><p class="sub" data-i18n="Page visits">Page visits</p><div class="bars" id="byPage"></div></div>
+      <div class="card"><h2 data-i18n="Average score by activity">Average score by activity</h2><p class="sub" data-i18n="Activities with at least 3 recorded scores">Activities with at least 3 recorded scores</p><div class="bars" id="avgScore"></div></div>
     </div>
 
     <div class="card">
-      <h2>Schools</h2>
-      <p class="sub">Spellings that differ only in capitals or spaces are grouped. Click a column title to sort.</p>
+      <h2 data-i18n="Schools">Schools</h2>
+      <p class="sub" data-i18n="SCHOOLS_SUB">Spellings that differ only in capitals or spaces are grouped. Click a column title to sort.</p>
       <div class="scroll"><table id="schools"></table></div>
     </div>
 
-    <div class="card">
-      <h2>My classes</h2>
-      <p class="sub">Students who entered one of your class codes. Click a student to see their activity.</p>
+    <div class="card" id="classesCard">
+      <h2 data-i18n="My classes">My classes</h2>
+      <p class="sub" data-i18n="CLASSES_SUB">Students who entered one of your class codes. Click a student to see their activity.</p>
       <div class="tabs" id="classTabs"></div>
       <div class="scroll"><table id="classTable"></table></div>
-      <p class="note">Add or switch off class codes in the “Classes” tab of your Google Sheet.</p>
+      <p class="note" data-i18n="CLASSES_NOTE">Add or switch off class codes in the “Classes” tab of your Google Sheet.</p>
     </div>
-    <p class="note">Last updated: <span id="updated"></span></p>
+    <p class="note" id="updatedNote"><span data-i18n="Last updated:">Last updated:</span> <span id="updated"></span></p>
   </div>
 </main>
 
@@ -126,8 +155,51 @@ a{color:var(--teal)}
 'use strict';
 var API=((window.HUB_CONFIG||{}).API_URL||'').trim();
 var $=function(id){return document.getElementById(id)};
-var ALL=[],CLASSES={},PW='',activeClass='',openStudent='';
+var ALL=[],CLASSES={},PW='',activeClass='',openStudent='',LOADED=null;
 var sortState={schools:{k:'students',d:-1},cls:{k:'last',d:-1}};
+
+/* ---------- language (English / Arabic) ---------- */
+var LANG='en';try{LANG=localStorage.getItem('elh_lang')==='ar'?'ar':'en'}catch(e){}
+var AR={
+ 'Teacher Dashboard':'لوحة متابعة المعلمة','← Back to the Hub':'→ العودة إلى المنصة','Sign in':'تسجيل الدخول',
+ 'Enter your dashboard password (the one you saved in the Google Apps Script settings).':'أدخلي كلمة مرور لوحة المتابعة (المحفوظة في إعدادات Google Apps Script).',
+ 'Password':'كلمة المرور','Open dashboard':'فتح لوحة المتابعة','Time':'الفترة','Last 7 days':'آخر 7 أيام','Last 30 days':'آخر 30 يومًا',
+ 'Last 90 days':'آخر 90 يومًا','All time':'كل الفترات','Emirate':'الإمارة','All emirates':'كل الإمارات','Grade & track':'الصف والمسار',
+ 'All grades':'كل الصفوف','School':'المدرسة','Search school…':'ابحثي عن مدرسة…','↻ Refresh':'↻ تحديث','🖨 Print summary':'🖨 طباعة الملخص',
+ '⬇ Download CSV':'⬇ تنزيل CSV','Sign out':'تسجيل الخروج','Students':'الطالبات','Schools':'المدارس','Page visits':'زيارات الصفحات',
+ 'Activities opened':'الأنشطة المفتوحة','Scores recorded':'الدرجات المسجلة','Average score':'متوسط الدرجات','Students per week':'الطالبات في كل أسبوع',
+ 'WEEKLY_SUB':'يبدأ الأسبوع يوم الاثنين. الطالبات = عدد الأجهزة المختلفة. شعبي = طالباتك محسوبات بالاسم. يتبع الفلاتر في الأعلى (اختاري «كل الفترات» لعرض كل الأسابيع).',
+ 'All students (devices)':'كل الطالبات (أجهزة)','My classes (by name)':'شعبي (بالاسم)','Week':'الأسبوع',
+ '⬇ Download weekly summary (CSV)':'⬇ تنزيل الملخص الأسبوعي (CSV)','Most used activities':'الأنشطة الأكثر استخدامًا',
+ 'How many different students opened each activity (all pages).':'عدد الطالبات المختلفات اللواتي فتحن كل نشاط (كل الصفحات).',
+ 'Students by emirate':'الطالبات حسب الإمارة','Different students (devices)':'طالبات مختلفات (أجهزة)','Students by grade & track':'الطالبات حسب الصف والمسار',
+ 'Most visited pages':'الصفحات الأكثر زيارة','Average score by activity':'متوسط الدرجات حسب النشاط',
+ 'Activities with at least 3 recorded scores':'الأنشطة التي لها 3 درجات مسجلة على الأقل',
+ 'SCHOOLS_SUB':'تُجمع الأسماء التي تختلف فقط في الأحرف الكبيرة أو المسافات. اضغطي على عنوان العمود للترتيب.',
+ 'My classes':'شعبي','CLASSES_SUB':'الطالبات اللواتي أدخلن أحد أكواد شعبك. اضغطي على اسم الطالبة لعرض نشاطها.',
+ 'CLASSES_NOTE':'أضيفي أكواد الشعب أو أوقفيها من تبويب «Classes» في ملف Google Sheet.','Last updated:':'آخر تحديث:',
+ 'No data yet for these filters.':'لا توجد بيانات لهذه الفلاتر بعد.','Visits':'الزيارات','Activities':'الأنشطة','Last active':'آخر نشاط',
+ 'No schools yet.':'لا توجد مدارس بعد.','No class codes yet. Add them in the “Classes” tab of your Google Sheet.':'لا توجد أكواد شعب بعد. أضيفيها من تبويب «Classes» في ملف Google Sheet.',
+ 'Student':'الطالبة','Scores':'الدرجات','Average':'المتوسط','No students from this class in the selected time.':'لا توجد طالبات من هذه الشعبة في الفترة المختارة.',
+ 'opened':'فُتح','Only page visits so far.':'زيارات صفحات فقط حتى الآن.','Loading…':'جارٍ التحميل…','Wrong password.':'كلمة المرور غير صحيحة.',
+ 'Could not load data.':'تعذّر تحميل البيانات.',
+ 'Could not reach the Google Sheet. Check your internet connection and the Web app URL.':'تعذّر الوصول إلى ملف Google Sheet. تحقّقي من الاتصال بالإنترنت ومن رابط تطبيق الويب.',
+ 'The dashboard is not connected yet. Paste your Web app URL into assets/hub-config.js.':'لوحة المتابعة غير متصلة بعد. ألصقي رابط تطبيق الويب في assets/hub-config.js.',
+ 'attempts':'محاولات','English Learning Hub — usage summary':'English Learning Hub — ملخص الاستخدام','Period':'الفترة','Printed':'تاريخ الطباعة',
+ 'Showing the last 20 weeks':'يعرض الرسم آخر 20 أسبوعًا'
+};
+function t(s){return LANG==='ar'&&AR[s]?AR[s]:s}
+function applyLang(){
+  var h=document.documentElement;h.lang=LANG;h.dir=LANG==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(function(el){if(el.dataset.en==null)el.dataset.en=el.textContent;
+    var k=el.getAttribute('data-i18n');el.textContent=LANG==='ar'?(AR[k]||el.dataset.en):el.dataset.en});
+  document.querySelectorAll('[data-i18n-ph]').forEach(function(el){el.placeholder=t(el.getAttribute('data-i18n-ph'))});
+  $('langBtn').textContent=LANG==='ar'?'English':'عربي';
+  document.title=t('Teacher Dashboard')+' | English Learning Hub';
+  if(LOADED){fillFilters();render()}
+}
+$('langBtn').onclick=function(){LANG=LANG==='ar'?'en':'ar';try{localStorage.setItem('elh_lang',LANG)}catch(e){}applyLang()};
+
 var PAGE_NAMES={'/':'Home page','grade9-general/':'Grade 9 General','grade9-advanced/':'Grade 9 Adv & 10 Gen',
  'grade10-advanced-11-general/':'Grade 10 Adv & 11 Gen','grade11-12/':'Grade 11 Adv & 12 Gen','grade12-advanced/':'Grade 12 Advanced',
  'eot1-2026-2027/':'EOT 1 revision hub','grammar-illustrations/':'Grammar Illustrations','power-of-words/':'The Power of Words',
@@ -141,30 +213,32 @@ function pageName(p){p=String(p||'').replace(/^\//,'')||'/';if(PAGE_NAMES[p])ret
  return parts.map(slugName).join(' · ')}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function norm(s){return String(s||'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim()}
-function fmtDate(d){return d?d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):''}
+function loc(){return LANG==='ar'?'ar-AE-u-nu-latn':'en-GB'}
+function fmtDate(d){return d?d.toLocaleDateString(loc(),{day:'numeric',month:'short'})+' '+d.toLocaleTimeString(loc(),{hour:'2-digit',minute:'2-digit'}):''}
+function dShort(d){return d.toLocaleDateString(loc(),{day:'numeric',month:'short'})}
 
 function api(body){return fetch(API,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){return r.json()})}
 
 function login(pw){
-  if(!API){$('loginMsg').innerHTML='<div class="err">The dashboard is not connected yet. Paste your Web app URL into assets/hub-config.js.</div>';return}
-  $('loginMsg').textContent='Loading…';
+  if(!API){$('loginMsg').innerHTML='<div class="err">'+esc(t('The dashboard is not connected yet. Paste your Web app URL into assets/hub-config.js.'))+'</div>';return}
+  $('loginMsg').textContent=t('Loading…');
   api({action:'data',pw:pw}).then(function(d){
-    if(!d.ok){$('loginMsg').innerHTML='<div class="err">'+(d.error==='password'?'Wrong password.':'Could not load data.')+'</div>';try{sessionStorage.removeItem('elh_pw')}catch(e){}return}
+    if(!d.ok){$('loginMsg').innerHTML='<div class="err">'+esc(d.error==='password'?t('Wrong password.'):t('Could not load data.'))+'</div>';try{sessionStorage.removeItem('elh_pw')}catch(e){}return}
     PW=pw;try{sessionStorage.setItem('elh_pw',pw)}catch(e){}
     ALL=d.rows.map(function(r){return{t:new Date(r[0]),dev:r[1],em:r[2],school:String(r[3]||'').trim(),grade:r[4],code:r[5],name:r[6],page:r[7],ev:r[8],act:r[9],
       score:r[10]===''?null:+r[10],total:r[11]===''?null:+r[11]}}).filter(function(x){return !isNaN(x.t)});
-    CLASSES=d.classes||{};
+    CLASSES=d.classes||{};LOADED=new Date();
     $('login').style.display='none';$('app').style.display='block';
-    $('updated').textContent=fmtDate(new Date());
     fillFilters();render();
-  }).catch(function(){$('loginMsg').innerHTML='<div class="err">Could not reach the Google Sheet. Check your internet connection and the Web app URL.</div>'});
+  }).catch(function(){$('loginMsg').innerHTML='<div class="err">'+esc(t('Could not reach the Google Sheet. Check your internet connection and the Web app URL.'))+'</div>'});
 }
 
 function fillFilters(){
-  function fill(sel,vals,first){var cur=sel.value;sel.innerHTML='<option value="">'+first+'</option>'+vals.map(function(v){return'<option'+(v===cur?' selected':'')+'>'+esc(v)+'</option>'}).join('')}
+  function fill(sel,vals,first){var cur=sel.value;sel.innerHTML='<option value="">'+esc(first)+'</option>'+vals.map(function(v){return'<option'+(v===cur?' selected':'')+'>'+esc(v)+'</option>'}).join('')}
   var em={},gr={},sc={};ALL.forEach(function(x){if(x.em)em[x.em]=1;if(x.grade)gr[x.grade]=1;if(x.school)sc[x.school]=1});
-  fill($('fEmirate'),Object.keys(em).sort(),'All emirates');fill($('fGrade'),Object.keys(gr).sort(),'All grades');
+  fill($('fEmirate'),Object.keys(em).sort(),t('All emirates'));fill($('fGrade'),Object.keys(gr).sort(),t('All grades'));
   $('schoolList').innerHTML=Object.keys(sc).sort().map(function(s){return'<option value="'+esc(s)+'">'}).join('');
+  $('updated').textContent=fmtDate(LOADED);
 }
 
 function filtered(){
@@ -174,7 +248,7 @@ function filtered(){
 
 function bars(id,items,fmt){
   var box=$(id);
-  if(!items.length){box.innerHTML='<div class="empty">No data yet for these filters.</div>';return}
+  if(!items.length){box.innerHTML='<div class="empty">'+esc(t('No data yet for these filters.'))+'</div>';return}
   var max=Math.max.apply(null,items.map(function(i){return i.v}))||1;
   box.innerHTML=items.map(function(i){var w=Math.max(1,Math.round(100*i.v/max));
     return'<div class="bar" title="'+esc(i.k)+': '+esc(i.tip||(fmt?fmt(i.v):i.v))+'"><span class="name">'+esc(i.k)+'</span><span class="track"><span class="fill" style="width:'+w+'%"></span></span><span class="val">'+(fmt?fmt(i.v):i.v)+'</span></div>'}).join('');
@@ -188,7 +262,7 @@ function render(){
   R.forEach(function(x){devs[x.dev]=1;if(x.school)schools[norm(x.school)]=1;if(x.ev==='visit')visits++;if(x.ev==='activity')acts++;if(x.ev==='score'&&x.total>0)scores.push(x.score/x.total)});
   var avg=scores.length?Math.round(100*scores.reduce(function(a,b){return a+b},0)/scores.length)+'%':'–';
   var tiles=[['Students',Object.keys(devs).length],['Schools',Object.keys(schools).length],['Page visits',visits],['Activities opened',acts],['Scores recorded',scores.length],['Average score',avg]];
-  $('tiles').innerHTML=tiles.map(function(t){return'<div class="tile"><div class="n">'+t[1]+'</div><div class="l">'+t[0]+'</div></div>'}).join('');
+  $('tiles').innerHTML=tiles.map(function(x){return'<div class="tile"><div class="n">'+x[1]+'</div><div class="l">'+esc(t(x[0]))+'</div></div>'}).join('');
 
   var actRows=R.filter(function(x){return x.ev==='activity'});
   var top=countUnique(actRows,function(x){return x.act+'  ('+pageName(x.page)+')'}).slice(0,15);
@@ -198,7 +272,7 @@ function render(){
   var pv={};R.forEach(function(x){if(x.ev==='visit'){var k=pageName(x.page);pv[k]=(pv[k]||0)+1}});
   bars('byPage',Object.keys(pv).map(function(k){return{k:k,v:pv[k]}}).sort(function(a,b){return b.v-a.v}).slice(0,12));
   var sa={};R.forEach(function(x){if(x.ev==='score'&&x.total>0){var k=x.act||pageName(x.page);(sa[k]=sa[k]||[]).push(x.score/x.total)}});
-  bars('avgScore',Object.keys(sa).filter(function(k){return sa[k].length>=3}).map(function(k){var a=sa[k];return{k:k,v:Math.round(100*a.reduce(function(p,c){return p+c},0)/a.length),tip:a.length+' attempts'}})
+  bars('avgScore',Object.keys(sa).filter(function(k){return sa[k].length>=3}).map(function(k){var a=sa[k];return{k:k,v:Math.round(100*a.reduce(function(p,c){return p+c},0)/a.length),tip:a.length+' '+t('attempts')}})
     .sort(function(a,b){return b.v-a.v}).slice(0,12),function(v){return v+'%'});
 
   renderWeekly(R);renderSchools(R);renderClasses(R);
@@ -208,23 +282,43 @@ function render(){
 function weekStart(d){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return x}
 function weeklyRows(R){
   var w={};
-  R.forEach(function(x){var s=weekStart(x.t),k=s.getTime();var o=w[k]=w[k]||{start:s,devs:{},schools:{},visits:0,acts:0};
-    o.devs[x.dev]=1;if(x.school)o.schools[norm(x.school)]=1;if(x.ev==='visit')o.visits++;if(x.ev==='activity')o.acts++});
+  R.forEach(function(x){var s=weekStart(x.t),k=s.getTime();var o=w[k]=w[k]||{start:s,devs:{},names:{},schools:{},visits:0,acts:0};
+    o.devs[x.dev]=1;if(x.code&&x.name)o.names[x.code+'|'+norm(x.name)]=1;if(x.school)o.schools[norm(x.school)]=1;if(x.ev==='visit')o.visits++;if(x.ev==='activity')o.acts++});
   return Object.keys(w).sort(function(a,b){return a-b}).map(function(k){var o=w[k],end=new Date(o.start);end.setDate(end.getDate()+6);
-    return{start:o.start,end:end,students:Object.keys(o.devs).length,schools:Object.keys(o.schools).length,visits:o.visits,acts:o.acts}});
+    return{start:o.start,end:end,students:Object.keys(o.devs).length,mine:Object.keys(o.names).length,schools:Object.keys(o.schools).length,visits:o.visits,acts:o.acts}});
 }
-function dShort(d){return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}
+function renderWeeklyChart(rows){
+  var box=$('weeklyChart');
+  if(!rows.length){box.innerHTML='';return}
+  var shown=rows.slice(-20),W=900,H=250,x0=34,x1=W-10,y0=22,y1=H-40;
+  var max=Math.max.apply(null,shown.map(function(r){return Math.max(r.students,r.mine)}))||1;
+  var band=(x1-x0)/shown.length,bw=Math.min(46,band*0.62),y=function(v){return y1-(y1-y0)*v/max};
+  var ticks=[0,Math.round(max/2),max].filter(function(v,i,a){return a.indexOf(v)===i});
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(t('Students per week'))+'" direction="ltr" font-family="Arial,Helvetica,sans-serif">';
+  ticks.forEach(function(v){s+='<line x1="'+x0+'" x2="'+x1+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#dbe4ef"/><text x="'+(x0-6)+'" y="'+(y(v)+4)+'" text-anchor="end" font-size="11" fill="#5d7287">'+v+'</text>'});
+  shown.forEach(function(r,i){var cx=x0+band*i+band/2,bx=cx-bw/2;
+    s+='<g><title>'+esc(dShort(r.start)+' – '+dShort(r.end)+': '+r.students+' '+t('Students')+(r.mine?' · '+r.mine+' '+t('My classes'):''))+'</title>';
+    s+='<rect x="'+bx+'" y="'+y(r.students)+'" width="'+bw+'" height="'+(y1-y(r.students))+'" rx="3" fill="#0a807e"/>';
+    if(r.mine)s+='<rect x="'+(bx+bw*0.22)+'" y="'+y(r.mine)+'" width="'+(bw*0.56)+'" height="'+(y1-y(r.mine))+'" rx="2" fill="#142943"/>';
+    s+='<text x="'+cx+'" y="'+(y(r.students)-6)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#142943">'+r.students+'</text>';
+    if(shown.length<=12||i%2===(shown.length-1)%2)s+='<text x="'+cx+'" y="'+(y1+16)+'" text-anchor="middle" font-size="11" fill="#5d7287">'+esc(dShort(r.start))+'</text>';
+    s+='</g>'});
+  s+='<line x1="'+x0+'" x2="'+x1+'" y1="'+y1+'" y2="'+y1+'" stroke="#9fb0c3"/>';
+  if(rows.length>20)s+='<text x="'+x1+'" y="'+(H-4)+'" text-anchor="end" font-size="11" fill="#5d7287">'+esc(t('Showing the last 20 weeks'))+'</text>';
+  box.innerHTML=s+'</svg>';
+}
 function renderWeekly(R){
   var rows=weeklyRows(R);
-  if(!rows.length){$('weekly').innerHTML='<tr><td class="empty">No data yet for these filters.</td></tr>';return}
+  renderWeeklyChart(rows);
+  if(!rows.length){$('weekly').innerHTML='<tr><td class="empty">'+esc(t('No data yet for these filters.'))+'</td></tr>';return}
   var max=Math.max.apply(null,rows.map(function(r){return r.students}))||1;
-  $('weekly').innerHTML='<tr><th>Week</th><th style="width:40%">Students</th><th class="num">Schools</th><th class="num">Page visits</th><th class="num">Activities opened</th></tr>'+
+  $('weekly').innerHTML='<tr><th>'+esc(t('Week'))+'</th><th style="width:34%">'+esc(t('Students'))+'</th><th class="num">'+esc(t('My classes (by name)'))+'</th><th class="num">'+esc(t('Schools'))+'</th><th class="num">'+esc(t('Page visits'))+'</th><th class="num">'+esc(t('Activities opened'))+'</th></tr>'+
     rows.slice().reverse().map(function(r){var w=Math.max(1,Math.round(100*r.students/max));
-      return'<tr><td>'+dShort(r.start)+' – '+dShort(r.end)+'</td><td><div class="bar" style="grid-template-columns:1fr 48px"><span class="track"><span class="fill" style="width:'+w+'%"></span></span><span class="val">'+r.students+'</span></div></td><td class="num">'+r.schools+'</td><td class="num">'+r.visits+'</td><td class="num">'+r.acts+'</td></tr>'}).join('');
+      return'<tr><td>'+esc(dShort(r.start)+' – '+dShort(r.end))+'</td><td><div class="bar" style="grid-template-columns:1fr 48px"><span class="track"><span class="fill" style="width:'+w+'%"></span></span><span class="val">'+r.students+'</span></div></td><td class="num">'+r.mine+'</td><td class="num">'+r.schools+'</td><td class="num">'+r.visits+'</td><td class="num">'+r.acts+'</td></tr>'}).join('');
 }
 
 function sortRows(rows,st){return rows.sort(function(a,b){var x=a[st.k],y=b[st.k];if(typeof x==='string')return st.d*x.localeCompare(y);return st.d*((x||0)-(y||0))})}
-function headRow(cols,st,table){return'<tr>'+cols.map(function(c){return'<th class="'+(c.num?'num':'')+'" data-k="'+c.k+'" data-t="'+table+'">'+c.l+(st.k===c.k?(st.d>0?' ▲':' ▼'):'')+'</th>'}).join('')+'</tr>'}
+function headRow(cols,st,table){return'<tr>'+cols.map(function(c){return'<th class="'+(c.num?'num':'')+'" data-k="'+c.k+'" data-t="'+table+'">'+esc(t(c.l))+(st.k===c.k?(st.d>0?' ▲':' ▼'):'')+'</th>'}).join('')+'</tr>'}
 
 function renderSchools(R){
   var g={};
@@ -234,13 +328,13 @@ function renderSchools(R){
     return{school:name,emirate:Object.keys(s.em).join(', '),students:Object.keys(s.devs).length,visits:s.visits,acts:s.acts,last:s.last}});
   var cols=[{k:'school',l:'School'},{k:'emirate',l:'Emirate'},{k:'students',l:'Students',num:1},{k:'visits',l:'Visits',num:1},{k:'acts',l:'Activities',num:1},{k:'last',l:'Last active',num:1}];
   sortRows(rows,sortState.schools);
-  $('schools').innerHTML=headRow(cols,sortState.schools,'schools')+(rows.length?rows.slice(0,200).map(function(r){return'<tr><td>'+esc(r.school)+'</td><td>'+esc(r.emirate)+'</td><td class="num">'+r.students+'</td><td class="num">'+r.visits+'</td><td class="num">'+r.acts+'</td><td class="num">'+fmtDate(new Date(r.last))+'</td></tr>'}).join(''):'<tr><td colspan="6" class="empty">No schools yet.</td></tr>');
+  $('schools').innerHTML=headRow(cols,sortState.schools,'schools')+(rows.length?rows.slice(0,200).map(function(r){return'<tr><td>'+esc(r.school)+'</td><td>'+esc(r.emirate)+'</td><td class="num">'+r.students+'</td><td class="num">'+r.visits+'</td><td class="num">'+r.acts+'</td><td class="num">'+fmtDate(new Date(r.last))+'</td></tr>'}).join(''):'<tr><td colspan="6" class="empty">'+esc(t('No schools yet.'))+'</td></tr>');
 }
 
 function renderClasses(R){
   var codes=Object.keys(CLASSES);var seen={};ALL.forEach(function(x){if(x.code)seen[x.code]=1});
   codes=codes.concat(Object.keys(seen).filter(function(c){return codes.indexOf(c)<0}));
-  if(!codes.length){$('classTabs').innerHTML='';$('classTable').innerHTML='<tr><td class="empty">No class codes yet. Add them in the “Classes” tab of your Google Sheet.</td></tr>';return}
+  if(!codes.length){$('classTabs').innerHTML='';$('classTable').innerHTML='<tr><td class="empty">'+esc(t('No class codes yet. Add them in the “Classes” tab of your Google Sheet.'))+'</td></tr>';return}
   if(codes.indexOf(activeClass)<0)activeClass=codes[0];
   $('classTabs').innerHTML=codes.map(function(c){return'<button class="'+(c===activeClass?'on':'')+'" data-code="'+esc(c)+'">'+esc(CLASSES[c]||c)+' <span class="pill">'+esc(c)+'</span></button>'}).join('');
   var rows=R.filter(function(x){return x.code===activeClass&&x.name});
@@ -252,12 +346,12 @@ function renderClasses(R){
   var cols=[{k:'name',l:'Student'},{k:'acts',l:'Activities opened',num:1},{k:'attempts',l:'Scores',num:1},{k:'avg',l:'Average',num:1},{k:'last',l:'Last active',num:1}];
   sortRows(list,sortState.cls);
   var html=headRow(cols,sortState.cls,'cls');
-  if(!list.length)html+='<tr><td colspan="5" class="empty">No students from this class in the selected time.</td></tr>';
+  if(!list.length)html+='<tr><td colspan="5" class="empty">'+esc(t('No students from this class in the selected time.'))+'</td></tr>';
   list.forEach(function(s){
     html+='<tr class="click" data-st="'+esc(s.key)+'"><td><b>'+esc(s.name)+'</b></td><td class="num">'+s.acts+'</td><td class="num">'+s.attempts+'</td><td class="num">'+(s.avg<0?'–':s.avg+'%')+'</td><td class="num">'+fmtDate(new Date(s.last))+'</td></tr>';
     if(openStudent===s.key){
       var ev=s.events.filter(function(e){return e.ev==='score'||e.ev==='activity'}).sort(function(a,b){return b.t-a.t}).slice(0,60);
-      html+='<tr><td colspan="5"><div class="detail">'+(ev.length?'<table>'+ev.map(function(e){return'<tr><td>'+fmtDate(e.t)+'</td><td>'+esc(pageName(e.page))+'</td><td>'+esc(e.act)+'</td><td class="num">'+(e.ev==='score'?'<b>'+e.score+' / '+e.total+'</b>':'opened')+'</td></tr>'}).join('')+'</table>':'Only page visits so far.')+'</div></td></tr>';
+      html+='<tr><td colspan="5"><div class="detail">'+(ev.length?'<table>'+ev.map(function(e){return'<tr><td>'+fmtDate(e.t)+'</td><td>'+esc(pageName(e.page))+'</td><td>'+esc(e.act)+'</td><td class="num">'+(e.ev==='score'?'<b>'+e.score+' / '+e.total+'</b>':esc(t('opened')))+'</td></tr>'}).join('')+'</table>':esc(t('Only page visits so far.')))+'</div></td></tr>';
     }
   });
   $('classTable').innerHTML=html;
@@ -275,18 +369,31 @@ $('loginBtn').onclick=function(){login($('pw').value)};
 $('pw').addEventListener('keydown',function(e){if(e.key==='Enter')login($('pw').value)});
 $('refresh').onclick=function(){login(PW)};
 $('logout').onclick=function(){try{sessionStorage.removeItem('elh_pw')}catch(e){}location.reload()};
+
+/* ---------- printable summary (student names are left out) ---------- */
+$('print').onclick=function(){
+  var r=$('fRange'),parts=[r.options[r.selectedIndex].textContent];
+  if($('fEmirate').value)parts.push($('fEmirate').value);
+  if($('fGrade').value)parts.push($('fGrade').value);
+  if($('fSchool').value.trim())parts.push($('fSchool').value.trim());
+  $('printTitle').textContent=t('English Learning Hub — usage summary');
+  $('printMeta').textContent=t('Period')+': '+parts.join(' · ')+'  |  '+t('Printed')+': '+new Date().toLocaleDateString(loc(),{day:'numeric',month:'long',year:'numeric'});
+  window.print();
+};
+
+function download(name,lines){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+lines],{type:'text/csv'}));a.download=name;a.click()}
+function csvLine(r){return r.map(function(v){v=String(v==null?'':v);return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')}
 $('csv').onclick=function(){
   var head=['Time','Emirate','School','Grade & track','Class code','Student name','Page','Event','Activity','Score','Out of'];
-  var lines=[head].concat(filtered().map(function(x){return[x.t.toISOString(),x.em,x.school,x.grade,x.code,x.name,pageName(x.page),x.ev,x.act,x.score==null?'':x.score,x.total==null?'':x.total]}))
-    .map(function(r){return r.map(function(v){v=String(v==null?'':v);return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')}).join('\n');
-  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+lines],{type:'text/csv'}));a.download='hub-activity.csv';a.click();
+  download('hub-activity.csv',[head].concat(filtered().map(function(x){return[x.t.toISOString(),x.em,x.school,x.grade,x.code,x.name,pageName(x.page),x.ev,x.act,x.score==null?'':x.score,x.total==null?'':x.total]})).map(csvLine).join('\n'));
 };
 $('weeklyCsv').onclick=function(){
-  var lines=[['Week starting','Week ending','Students','Schools','Page visits','Activities opened']].concat(weeklyRows(filtered()).map(function(r){
-    function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
-    return[iso(r.start),iso(r.end),r.students,r.schools,r.visits,r.acts]})).map(function(r){return r.join(',')}).join('\n');
-  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+lines],{type:'text/csv'}));a.download='hub-students-per-week.csv';a.click();
+  function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+  download('hub-students-per-week.csv',[['Week starting','Week ending','Students (devices)','My classes (by name)','Schools','Page visits','Activities opened']]
+    .concat(weeklyRows(filtered()).map(function(r){return[iso(r.start),iso(r.end),r.students,r.mine,r.schools,r.visits,r.acts]})).map(csvLine).join('\n'));
 };
+
+applyLang();
 try{var saved=sessionStorage.getItem('elh_pw');if(saved)login(saved)}catch(e){}
 })();
 </script>
