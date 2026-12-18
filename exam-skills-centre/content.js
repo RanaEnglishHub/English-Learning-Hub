@@ -2,28 +2,19 @@
 window.LIB = {
   key: 'lib_examskills_v1',
   title: 'Exam Skills Centre',
-  intro: 'Get ready for the end-of-term exam: how the papers work, how to manage your time, how to answer each question type and what the markers look for.',
+  intro: 'Get ready for your exams: how to manage your time, how to answer each question type, MAZE strategies and what the markers look for.',
   sections: [
     {
       id: 'papers', icon: '🗂️', title: 'Know your exam',
-      intro: 'What is in the reading paper and the writing paper, and how long each part should take.',
+      intro: 'The exam format can change from term to term. Always check the latest exam information from your teacher, then use these strategies.',
       blocks: [
-        { type: 'table', title: 'The two papers', head: ['Paper', 'Time', 'What is in it'], rows: [
-          ['📖 Reading', '60 minutes', 'Text 1 (8 questions) · Text 2 (8 questions, more thinking) · Grammar MAZE (5 gaps) · Vocabulary MAZE (5 gaps)'],
-          ['✍️ Writing', '90 minutes', 'Part A: main ideas / summary in 4–5 sentences · Part B: a 5-paragraph essay with 3 prompts']
-        ] },
-        { type: 'table', title: 'Suggested time plan', head: ['Reading paper (60 min)', 'Writing paper (90 min)'], rows: [
-          ['Text 1: 18 min', 'Part A: read and plan 10 min, write 15 min'],
-          ['Text 2: 22 min', 'Part B: plan 10 min'],
-          ['Grammar MAZE: 8 min', 'Part B: write 45 min'],
-          ['Vocabulary MAZE: 8 min', 'Check everything: 10 min'],
-          ['Check: 4 min', '']
-        ] },
+        { type: 'lesson', title: 'Before the exam: find out', html: '<ul><li>How many <b>papers</b> are there, and how long is each one?</li><li>Is the exam <b>on paper or on a device</b>?</li><li>How many <b>reading texts</b>, <b>questions</b> and <b>MAZE gaps</b> are there?</li><li>What <b>writing tasks</b> are there (summary, essay, email…) and how many words?</li><li>Which <b>chapters, grammar and vocabulary</b> are included?</li></ul><p class="small">Your teacher shares this information before each exam. Write it in your notebook and plan your revision around it.</p>' },
+        { type: 'lesson', title: 'Planning your time (works for any format)', html: '<ol><li>At the start, <b>look through the whole paper</b> and count the sections.</li><li><b>Divide your time</b> by the marks: more marks = more time.</li><li>Keep <b>5–10 minutes</b> at the end to check your answers.</li><li>If a question is too hard, <b>flag it and move on</b>; come back later.</li><li>In writing, <b>plan before you write</b>, even for a few minutes.</li></ol>' },
         { type: 'quiz', id: 'q1', title: 'Quick check', qs: [
-          { q: 'How many sentences should your Part A summary have?', o: ['4–5', '2–3', '8–10'], a: 0, why: 'Part A asks for 4–5 sentences.' },
-          { q: 'How many paragraphs should your Part B essay have?', o: ['five', 'three', 'one long one'], a: 0, why: 'Introduction, three body paragraphs (one per prompt), conclusion.' },
-          { q: 'You have 10 minutes left and two MAZE gaps are empty. What should you do?', o: ['Choose the best answer for both.', 'Leave them empty to save time.', 'Go back and read Text 1 again carefully.'], a: 0, why: 'Never leave a multiple-choice answer empty.' },
-          { q: 'Why does Text 2 usually need more time than Text 1?', o: ['It has more thinking questions.', 'It always has more questions.', 'It is always a story or a poem.'], a: 0, why: 'Text 2 tests inference, purpose and opinion.' }
+          { q: 'Where should you find the exam format for this term?', o: ['from your teacher\'s exam information', 'from an old exam paper only', 'from a friend in another school'], a: 0, why: 'The format can change, so use the latest information from your teacher.' },
+          { q: 'You have 10 minutes left and two answers are empty. What should you do?', o: ['Choose the best answer for both.', 'Leave them empty to save time.', 'Go back and read the first text again.'], a: 0, why: 'Never leave a multiple-choice answer empty.' },
+          { q: 'How should you divide your time?', o: ['by the marks of each section', 'equally between all sections', 'most time on the first section'], a: 0, why: 'More marks deserve more time.' },
+          { q: 'What should you do with a very hard question?', o: ['Flag it and come back later.', 'Spend as long as you need on it.', 'Skip it and never return to it.'], a: 0, why: 'Don\'t lose time; return when the easier questions are done.' }
         ] }
       ]
     },

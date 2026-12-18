@@ -2,7 +2,7 @@
 window.LIB = {
   key: 'lib_summary_v1',
   title: 'Summary & Paraphrasing Workshop',
-  intro: 'Learn how to find the main idea, say it in your own words and write a short summary of 4–5 sentences, just like Part A of the writing exam.',
+  intro: 'Learn how to find the main idea, say it in your own words and write a short summary, a skill you need in the writing exam and in every subject.',
   sections: [
     {
       id: 'main-idea', icon: '🎯', title: 'Finding the main idea',
@@ -57,10 +57,10 @@ window.LIB = {
     },
     {
       id: 'summary-steps', icon: '📝', title: 'Writing a summary in 5 steps',
-      intro: 'A step-by-step method for Part A of the writing exam: 4–5 sentences, your own words, no opinion.',
+      intro: 'A step-by-step method for writing a summary: main ideas, your own words, no opinion.',
       blocks: [
         { type: 'lesson', title: 'The 5 steps', html:
-          '<ol><li><b>Read</b> the whole text once for general meaning.</li><li><b>Underline</b> the main idea of each paragraph.</li><li><b>Cross out</b> examples, numbers, quotes and repeated ideas.</li><li><b>Paraphrase</b> each main idea in one sentence.</li><li><b>Connect</b> your sentences with linkers and check: 4–5 sentences, no opinion.</li></ol>' +
+          '<ol><li><b>Read</b> the whole text once for general meaning.</li><li><b>Underline</b> the main idea of each paragraph.</li><li><b>Cross out</b> examples, numbers, quotes and repeated ideas.</li><li><b>Paraphrase</b> each main idea in one sentence.</li><li><b>Connect</b> your sentences with linkers and check the length the task asks for. No opinion.</li></ol>' +
           '<p><b>Useful starters:</b> The text explains/discusses/describes… · According to the writer, … · The writer also points out that… · However, … · Finally, …</p>' +
           '<p><b>For/against texts:</b> Supporters argue that… · On the other hand, critics believe that…</p>' },
         { type: 'phrases', title: 'Summary language', groups: [
@@ -72,7 +72,7 @@ window.LIB = {
           { q: 'Which sentence should NOT go in a summary?', o: ['I think this is a great idea for every school.', 'The writer says the idea helps students.', 'The text describes a new school project for students.'], a: 0, why: 'A summary never includes your own opinion.' },
           { q: 'Which sentence is the best FIRST sentence of a summary?', o: ['The text discusses the effects of social media on teenagers.', 'For example, a 15-year-old girl spends six hours online.', 'In my opinion, phones should be banned in all schools in the country.'], a: 0, why: 'Start with the topic of the whole text.' },
           { q: 'What should you do with a quotation in the text?', o: ['leave it out or report the idea briefly', 'copy the quotation exactly', 'add another quotation of your own to support it'], a: 0, why: 'Quotes are details; report the idea in your own words if it is important.' },
-          { q: 'How long should a Part A summary be?', o: ['4–5 sentences', '1–2 sentences', 'a full page'], a: 0, why: 'The exam asks for 4–5 sentences.' },
+          { q: 'How long should a summary be?', o: ['as long as the task asks', 'longer than the original text', 'one word only'], a: 0, why: 'Always follow the length in the task. Summaries are much shorter than the original.' },
           { q: 'Which is better in a summary?', o: ['The writer gives two reasons for this.', 'In 2019, 2,345 students answered the survey.', 'One student, Ali, said, "I love it!"'], a: 0, why: 'Numbers, names and quotes are details.' }
         ] }
       ]
