@@ -82,7 +82,7 @@
       '<div class="bk-credit"><b>Developed by Ms Rana Rayes</b>, Cycle 3 English Language Teacher · English Learning Hub<br>' +
       'An independent teacher initiative to support students. This is <b>not an official publication of the Ministry of Education</b>. ' +
       'The activities are original and follow the lesson order, vocabulary and grammar of the Term 2 CCG (2026–2027); they do not replace the official lessons or resources.<br>' +
-      '<b>Free for classroom and home use. Not for sale.</b> Please keep the author\'s name and this notice when you print or share it.<br>' +
+      'Free to use in class and at home. Please keep the author\'s name and this notice when you print or share it.<br>' +
       '<span class="small">© ' + new Date().getFullYear() + ' Ms Rana Rayes · Version ' + esc(B.version || '1.0') + ' · ranaenglishhub.github.io/English-Learning-Hub</span></div>');
     app.appendChild(cover);
     var toc = h('section', { class: 'bk-toc' }, '<h3>Contents</h3>');
