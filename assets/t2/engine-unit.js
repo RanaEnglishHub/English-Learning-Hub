@@ -110,6 +110,10 @@
       (n ? 'You have <b>' + n + '</b> question' + (n > 1 ? 's' : '') + ' to review. Answer them correctly to clear them.' : 'No mistakes saved yet. Wrong answers from any activity appear here.') + '</p>');
     mc.onclick = function () { go('#mistakes'); };
     g.appendChild(mc);
+    if (SITE.bookletUrl) {
+      var bk = h('a', { class: 'card click', href: SITE.bookletUrl, style: 'text-decoration:none' }, '<div class="ic">📘</div><h3>Activity booklet</h3><p>Extra activities for every lesson, in the same order as your lessons. Print it or save it as a PDF.</p>');
+      g.appendChild(bk);
+    }
     if (SITE.mocksUrl) {
       var mk = h('a', { class: 'card click', href: SITE.mocksUrl, style: 'text-decoration:none' }, '<div class="ic">⏱️</div><h3>Timed mock exams</h3><p>Full reading (60 min) and writing (90 min) papers, just like the real exam.</p>');
       g.appendChild(mk);
