@@ -330,6 +330,66 @@
     return { el: ta, words: count, text: function () { return ta.value; }, lock: function () { ta.readOnly = true; } };
   };
 
+  /* ---------- Ministry writing rubric: 5 criteria × 5 marks ---------- */
+  T2.RUBRIC = [
+    { name: 'Task completion', d5: 'All 3 prompts answered fully with clear, relevant ideas and examples.', d3: 'Most prompts answered; some ideas are thin or off topic.', d1: 'Prompts mostly not answered.' },
+    { name: 'Structure & organisation', d5: '5 clear paragraphs: introduction with thesis, 3 body paragraphs, conclusion; linking words connect ideas smoothly.', d3: 'Paragraphs are there, but the thesis, topic sentences or linking are weak.', d1: 'No clear paragraphs or order.' },
+    { name: 'Grammar', d5: 'A range of structures used accurately, including this chapter\'s grammar.', d3: 'Simple structures mostly correct; some errors in longer sentences.', d1: 'Frequent errors make meaning unclear.' },
+    { name: 'Vocabulary', d5: 'Wide, precise vocabulary, including chapter words, used correctly.', d3: 'Adequate vocabulary with some repetition or wrong word choice.', d1: 'Very basic, repeated vocabulary.' },
+    { name: 'Spelling & punctuation', d5: 'Almost no spelling mistakes; capitals, full stops and commas used correctly.', d3: 'Some mistakes, but meaning is clear.', d1: 'Many mistakes that make reading difficult.' }
+  ];
+  /* Self-assessment with the rubric. onSave(total, max, scores) */
+  T2.rubricBox = function (onSave) {
+    var box = T2.h('div', { class: 'card', style: 'margin:12px 0' }, '<h3>📏 Mark yourself with the Ministry rubric</h3><p class="small">For each criterion, choose the mark that best matches your writing (5 = excellent). Be honest!</p>');
+    var scores = new Array(T2.RUBRIC.length);
+    var totalEl = T2.h('div', { class: 'result', style: 'margin-top:10px' }, 'Total: <b>– / 25</b>');
+    T2.RUBRIC.forEach(function (r, i) {
+      var row = T2.h('div', { class: 'rub' });
+      row.appendChild(T2.h('div', { class: 'rub-n' }, '<b>' + T2.esc(r.name) + '</b><span class="small"> · 5: ' + T2.esc(r.d5) + ' · 3: ' + T2.esc(r.d3) + ' · 1: ' + T2.esc(r.d1) + '</span>'));
+      var btns = T2.h('div', { class: 'rub-b' });
+      [1, 2, 3, 4, 5].forEach(function (v) {
+        var b = T2.h('button', { type: 'button' }, String(v));
+        b.onclick = function () {
+          scores[i] = v;
+          btns.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', +x.textContent === v); });
+          var t = 0, all = true; scores.forEach(function (s) { t += s || 0; }); for (var k = 0; k < scores.length; k++) if (!scores[k]) all = false;
+          totalEl.innerHTML = 'Total: <b>' + t + ' / 25</b>' + (all ? '' : ' <span class="small">(choose a mark for every criterion)</span>');
+          save.disabled = !all;
+        };
+        btns.appendChild(b);
+      });
+      row.appendChild(btns);
+      box.appendChild(row);
+    });
+    box.appendChild(totalEl);
+    var save = T2.h('button', { class: 'btn', type: 'button', style: 'margin-top:8px', disabled: 'disabled' }, 'Save my marks');
+    save.onclick = function () {
+      var t = scores.reduce(function (a, b) { return a + b; }, 0);
+      save.disabled = true; save.textContent = 'Saved: ' + t + ' / 25 ✔';
+      box.querySelectorAll('.rub-b button').forEach(function (b) { b.disabled = true; });
+      onSave(t, 25, scores.slice());
+    };
+    box.appendChild(save);
+    return box;
+  };
+  T2.levelFromScore = function (t) { return t >= 20 ? 3 : t >= 14 ? 2 : 1; };
+
+  /* ---------- highlight linking words and chapter vocabulary in a model ---------- */
+  T2.LINKERS = ['in my opinion', 'i strongly believe', 'from my point of view', 'firstly', 'secondly', 'thirdly', 'first of all', 'finally', 'lastly', 'in addition', 'moreover', 'furthermore', 'also', 'however', 'on the other hand', 'although', 'while', 'whereas', 'therefore', 'as a result', 'consequently', 'because', 'since', 'so that', 'for example', 'for instance', 'such as', 'to sum up', 'in conclusion', 'overall', 'in short', 'this means that', 'not only', 'but also', 'some people argue', 'others believe', 'after that', 'at first', 'looking back', 'when', 'by contrast', 'similarly', 'even though', 'unless', 'instead'];
+  T2.highlight = function (text, vocab) {
+    var html = T2.esc(text);
+    var marks = [];
+    function mark(list, cls) {
+      list.slice().sort(function (a, b) { return b.length - a.length; }).forEach(function (w) {
+        var re = new RegExp('(^|[^A-Za-z>])(' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s+') + ')(?![A-Za-z])', 'gi');
+        html = html.replace(re, function (m, pre, word) { marks.push('<mark class="' + cls + '">' + word + '</mark>'); return pre + '\u0000' + (marks.length - 1) + '\u0001'; });
+      });
+    }
+    mark(T2.LINKERS, 'lk');
+    if (vocab && vocab.length) mark(vocab, 'vc');
+    return html.replace(/\u0000(\d+)\u0001/g, function (m, i) { return marks[+i]; });
+  };
+
   /* ---------- simple grouped bar chart (SVG) ---------- */
   T2.barChart = function (c) {
     var W = 640, H = 320, L = 52, B = 46, T = 34, R = 16;

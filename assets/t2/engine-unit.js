@@ -18,6 +18,7 @@
     a.push({ id: c.id + ':grammar-maze', kind: 'grammar', name: c.maze.title });
     c.functional.forEach(function (f, i) { a.push({ id: c.id + ':fl-' + i, kind: 'fl', name: f.title }); });
     c.reading.forEach(function (r) { a.push({ id: c.id + ':reading-' + r.id, kind: 'reading', name: r.title }); });
+    (c.summary || []).forEach(function (w) { a.push({ id: c.id + ':summary-' + w.id, kind: 'writing', name: w.title }); });
     c.writing.forEach(function (w) { a.push({ id: c.id + ':writing-' + w.id, kind: 'writing', name: w.title }); });
     a.push({ id: c.id + ':check-after', kind: 'check', name: 'Final check' });
     return a;
@@ -35,7 +36,7 @@
       { ic: '📚', name: 'Word Wizard', on: allDone(c, 'vocab'), tip: 'Finish all vocabulary practice' },
       { ic: '🧩', name: 'Grammar Guru', on: allDone(c, 'grammar'), tip: 'Finish all grammar practice and the grammar MAZE' },
       { ic: '🔍', name: 'Super Reader', on: allDone(c, 'reading'), tip: 'Finish both reading texts' },
-      { ic: '✍️', name: 'Writer', on: allDone(c, 'writing'), tip: 'Finish every writing task' },
+      { ic: '✍️', name: 'Writer', on: allDone(c, 'writing'), tip: 'Finish every summary and essay' },
       { ic: '🏆', name: 'Chapter Champion', on: !!(after && after.s / after.t >= 0.8), tip: 'Score 80% or more in the Final check' }
     ];
   }
@@ -77,7 +78,7 @@
     if (!c) return home();
     if (!parts[1]) return chapterHome(c);
     var view = parts[1], item = parts[2];
-    var views = { check: checkView, vocab: vocabView, grammar: grammarView, fl: flView, reading: readingView, writing: writingView, maze: mazeView };
+    var views = { summary: summaryView, check: checkView, vocab: vocabView, grammar: grammarView, fl: flView, reading: readingView, writing: writingView, maze: mazeView };
     (views[view] || chapterHome)(c, item);
   }
 
@@ -124,13 +125,14 @@
       ['grammar', '🧩', 'Grammar', c.grammar.map(function (g) { return g.title; }).join(' · '), null, 'grammar'],
       ['fl', '💬', 'Functional language', 'Useful phrases for speaking and writing.', c.id + ':fl-0'],
       ['reading', '🔍', 'Reading', c.reading.map(function (r) { return r.title; }).join(' · '), null, 'reading'],
-      ['writing', '✍️', 'Writing', c.writing.map(function (w) { return w.genre; }).join(' · '), null, 'writing'],
+      ['summary', '📝', 'Main ideas & summary', 'Exam Part A: find the main ideas, then summarise in 4–5 sentences.', null, 'summary'],
+      ['writing', '✍️', 'Writing: 5-paragraph essays', c.writing.map(function (w) { return w.genre; }).join(' · '), null, 'essays'],
       ['maze/grammar', '🧭', 'Grammar MAZE', c.maze.title.replace(/^Grammar MAZE:\s*/, '') + ' · 8 minutes in Exam mode', c.id + ':grammar-maze'],
       ['check/after', '🏆', 'Final check', 'Do this at the end of the chapter and compare with your Start check.', c.id + ':check-after']
     ];
     var g = h('div', { class: 'grid' });
     sec.forEach(function (s) {
-      var isDone = s[4] ? done(s[4]) : allDone(c, s[5]);
+      var isDone = s[4] ? done(s[4]) : s[5] === 'summary' ? (c.summary || []).every(function (x) { return done(c.id + ':summary-' + x.id); }) : s[5] === 'essays' ? c.writing.every(function (x) { return done(c.id + ':writing-' + x.id); }) : allDone(c, s[5]);
       var card = h('button', { class: 'card click', type: 'button' }, '<div class="ic">' + s[1] + '</div><h3>' + esc(s[2]) + (isDone ? ' <span class="chip done">✔ done</span>' : '') + '</h3><p>' + esc(s[3]) + '</p>');
       card.onclick = function () { go('#' + c.id + '/' + s[0]); };
       g.appendChild(card);
@@ -335,10 +337,52 @@
     draw();
   }
 
-  /* ---------- writing ---------- */
+  /* ---------- shared: level picker, paragraph editor, models ---------- */
+  var LEVELS = [
+    { n: 1, name: 'Level 1 · Guided', desc: 'Sentence starters for every paragraph and a word bank.' },
+    { n: 2, name: 'Level 2 · Supported', desc: 'A paragraph plan and useful linking words.' },
+    { n: 3, name: 'Level 3 · Independent', desc: 'Just the task, like the real exam.' }
+  ];
+  var SUM_DESC = ['Sentence starters for each of your sentences.', 'Tips on how to build the summary.', 'Just the task, like the real exam.'];
+  function levelPicker(cur, onPick, descs) {
+    var g = h('div', { class: 'levels' });
+    LEVELS.forEach(function (l, i) {
+      var b = h('button', { type: 'button', class: cur === l.n ? 'on' : '' }, '<b>' + esc(l.name) + '</b><span>' + esc(descs ? descs[i] : l.desc) + '</span>');
+      b.onclick = function () { onPick(l.n); };
+      g.appendChild(b);
+    });
+    return g;
+  }
+  function vocabOf(c) { return c.vocab.words.map(function (w) { return w.w.replace(/\s*\(.*\)$/, ''); }); }
+  function modelsBox(c, models, notes, paraLabels, openLevel) {
+    var wrap = h('div', { class: 'card', style: 'margin:12px 0' }, '<h3>📖 Model answers at 3 levels</h3><div class="legend"><mark class="lk">linking words</mark> &nbsp; <mark class="vc">chapter vocabulary</mark></div>');
+    var tabs = h('div', { class: 'tabs' }), body = h('div', { class: 'model' });
+    function show(n) {
+      tabs.querySelectorAll('button').forEach(function (b, i) { b.classList.toggle('on', i + 1 === n); });
+      var paras = models[n - 1];
+      body.innerHTML = paras.map(function (p, i) { return '<p>' + (paraLabels && paraLabels[i] ? '<span class="pl">' + esc(paraLabels[i]) + '</span>' : '') + T2.highlight(p, vocabOf(c)) + '</p>'; }).join('') +
+        '<p class="small">' + paras.join(' ').split(/\s+/).length + ' words</p>';
+      body.querySelector('p').prepend(T2.listenBtn(paras.join(' ')));
+    }
+    ['Level 1 model', 'Level 2 model', 'Level 3 model'].forEach(function (t, i) {
+      var b = h('button', { type: 'button' }, t); b.onclick = function () { show(i + 1); }; tabs.appendChild(b);
+    });
+    wrap.appendChild(tabs); wrap.appendChild(body);
+    if (notes && notes.length) wrap.appendChild(h('div', { class: 'better' }, '<b>What makes it better?</b><ul>' + notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>'));
+    show(openLevel || 3);
+    return wrap;
+  }
+  var NEXT_TIP = {
+    1: 'To reach Level 2: write a clear thesis that mentions all 3 points, start each body paragraph with a topic sentence, and add one example to each paragraph.',
+    2: 'To reach Level 3: vary your sentences (although…, not only… but also…), use more chapter vocabulary, and answer the opposite view in one paragraph.',
+    3: 'Excellent! Keep checking spelling and punctuation, and try the task in Exam mode to practise your timing.'
+  };
+
+  /* ---------- writing: 5-paragraph essays ---------- */
+  var PARA = ['Introduction', 'Body paragraph 1', 'Body paragraph 2', 'Body paragraph 3', 'Conclusion'];
   function writingView(c, item) {
     app.appendChild(crumbs([['Term 2', '#'], [c.short, '#' + c.id], ['Writing']]));
-    app.appendChild(h('h2', null, '✍️ Writing'));
+    app.appendChild(h('h2', null, '✍️ Writing (5-paragraph essays)'));
     var w = null;
     var tabs = h('div', { class: 'tabs' });
     c.writing.forEach(function (x) {
@@ -349,9 +393,11 @@
     });
     app.appendChild(tabs);
     if (!w) {
+      app.appendChild(h('div', { class: 'box' }, '<b>Every essay has 5 paragraphs:</b> an introduction with a thesis statement, one body paragraph for each of the 3 prompts, and a conclusion. Use linking words to connect your ideas.'));
       var g = h('div', { class: 'grid' });
       c.writing.forEach(function (x) {
-        var card = h('button', { class: 'card click', type: 'button' }, '<span class="chip">' + esc(x.genre) + '</span><h3>' + esc(x.title) + '</h3><p>' + x.minWords + '–' + x.maxWords + ' words · ' + x.minutes + ' min in Exam mode</p>');
+        var b = store.data.best[c.id + ':writing-' + x.id];
+        var card = h('button', { class: 'card click', type: 'button' }, '<span class="chip">' + esc(x.genre) + '</span><h3>' + esc(x.title) + '</h3><p>' + x.minWords + '–' + x.maxWords + ' words · ' + x.minutes + ' min in Exam mode' + (b ? '<br><b>Your best: ' + b.s + ' / ' + b.t + '</b>' : '') + '</p>');
         card.onclick = function () { go('#' + c.id + '/writing/' + x.id); };
         g.appendChild(card);
       });
@@ -363,72 +409,176 @@
     function draw() {
       panel.innerHTML = '';
       if (activeTimer) { activeTimer.remove(); activeTimer = null; }
+      var lvl = mode === 'exam' ? 3 : (store.data.levels && store.data.levels[id]) || 2;
       var top = h('div', { class: 'row', style: 'margin-bottom:10px' });
       top.appendChild(h('span', { class: 'chip' }, esc(w.genre)));
       top.appendChild(h('span', { class: 'spacer' }));
       top.appendChild(modeSwitch(draw));
       panel.appendChild(top);
-      var finished = false;
-      activeTimer = T2.timer({ minutes: mode === 'exam' ? w.minutes : 0, label: mode === 'exam' ? 'Exam mode · ' + w.minutes + ' minutes' : 'Practice mode · no time limit · time spent so far', onEnd: function () { finish(true); } });
-      panel.appendChild(activeTimer.el);
-      var lbl = label(c, 'Writing: ' + w.title + (mode === 'exam' ? ' (timed)' : ''));
-      T2.track('activity', lbl);
-      panel.appendChild(h('div', { class: 'box' }, '<b>Task</b><p style="margin:6px 0 0">' + esc(w.task) + '</p>'));
-      if (w.source) {
-        var src = h('div', { class: 'passage' }, '<h3>Text to summarise</h3><p>' + esc(w.source) + '</p>');
-        src.querySelector('h3').appendChild(T2.listenBtn(w.source));
-        panel.appendChild(src);
-      }
+      var task = h('div', { class: 'box' }, '<b>Topic</b><p style="margin:6px 0">' + esc(w.topic) + '</p><b>In your essay, write one paragraph about each of these:</b><ol class="prompts">' + w.prompts.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ol><p class="small" style="margin:8px 0 0">' + w.minWords + '–' + w.maxWords + ' words · 5 paragraphs</p>');
+      panel.appendChild(task);
       if (w.chart) panel.appendChild(h('div', { class: 'chart' }, T2.barChart(w.chart)));
       if (mode === 'practice') {
-        panel.appendChild(h('details', null, '<summary>💡 Tips before you write</summary><ul>' + w.tips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>'));
-        if (w.qs && w.qs.length) {
-          var qd = h('details', null, '<summary>🎯 Quick warm-up questions (' + w.qs.length + ')</summary>');
-          var qw = h('div', { style: 'margin-top:10px' }); qd.appendChild(qw);
-          T2.quiz(qw, { qs: w.qs, mode: 'practice', id: id + '-warmup', label: label(c, 'Writing warm-up: ' + w.title), store: store, chapter: c.id });
-          panel.appendChild(qd);
-        }
+        panel.appendChild(h('h3', null, 'Choose your level'));
+        panel.appendChild(levelPicker(lvl, function (n) { store.data.levels = store.data.levels || {}; store.data.levels[id] = n; store.save(); draw(); }));
       }
-      if (SITE.paperWriting) panel.appendChild(h('div', { class: 'note' }, '📝 In the real exam, you write this part on paper. You can write on paper with the timer, or type here to practise.'));
-      var box = T2.writingBox(panel, { id: id, store: store, min: w.minWords, max: w.maxWords });
+      activeTimer = T2.timer({ minutes: mode === 'exam' ? w.minutes : 0, label: mode === 'exam' ? 'Exam mode · ' + w.minutes + ' minutes' : 'Practice mode · no time limit · time spent so far', onEnd: function () { finish(true); } });
+      panel.appendChild(activeTimer.el);
+      var lbl = label(c, 'Writing: ' + w.title + (mode === 'exam' ? ' (timed)' : ' (Level ' + lvl + ')'));
+      T2.track('activity', lbl);
+      if (lvl < 3) {
+        panel.appendChild(h('div', { class: 'box' }, '<b>🎯 Writing your thesis statement</b><p style="margin:6px 0 0">' + esc(w.thesisTip) + '</p>' + (lvl === 1 ? '<p style="margin:6px 0 0"><i>Example: ' + esc(w.thesisExample) + '</i></p>' : '')));
+        panel.appendChild(h('div', { class: 'box' }, '<b>🔗 Linking words to use</b><div class="bank" style="margin-top:6px">' + w.bank.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>'));
+      }
+      if (SITE.paperWriting) panel.appendChild(h('div', { class: 'note' }, '📝 In the real exam, you write the essay on paper. You can write on paper with the timer, or type here to practise.'));
+      var boxes = [];
+      var finished = false;
+      if (lvl === 3) {
+        boxes.push(T2.writingBox(panel, { id: id + ':all', store: store, min: w.minWords, max: w.maxWords, placeholder: 'Write your 5 paragraphs here. Leave an empty line between paragraphs.' }));
+      } else {
+        var counter = h('div', { class: 'wc' });
+        PARA.forEach(function (pn, i) {
+          var d = h('div', { class: 'para' });
+          d.appendChild(h('label', null, esc(pn) + (i >= 1 && i <= 3 ? ': ' + esc(w.prompts[i - 1]) : '')));
+          d.appendChild(h('p', { class: 'hint' }, esc(w.plan[i])));
+          var starters = null;
+          if (lvl === 1) { starters = h('div', { class: 'starters' }); d.appendChild(starters); }
+          var b = T2.writingBox(d, { id: id + ':p' + i, store: store, placeholder: pn + '…' });
+          b.el.addEventListener('input', total);
+          if (starters) w.frame[i].forEach(function (s) {
+            var sb = h('button', { type: 'button', title: 'Add to my paragraph' }, esc(s));
+            sb.onclick = function () { b.el.value += (b.el.value && !/\s$/.test(b.el.value) ? ' ' : '') + s.replace(/…$/, '') + ' '; b.el.dispatchEvent(new Event('input')); b.el.focus(); };
+            starters.appendChild(sb);
+          });
+          d.querySelector('.wc').style.display = 'none';
+          boxes.push(b);
+          panel.appendChild(d);
+        });
+        panel.appendChild(counter);
+        function total() {
+          var n = boxes.reduce(function (a, b) { return a + b.words(); }, 0);
+          counter.textContent = 'Total: ' + n + ' words (aim for ' + w.minWords + '–' + w.maxWords + ')';
+          counter.className = 'wc' + (n >= w.minWords && n <= w.maxWords ? ' ok' : '');
+          return n;
+        }
+        total();
+      }
       var after = h('div');
-      var fin = h('button', { class: 'btn', type: 'button', style: 'margin-top:10px' }, "✔ I've finished: show me the checklist and model");
+      var fin = h('button', { class: 'btn', type: 'button', style: 'margin-top:10px' }, "✔ I've finished: mark my writing");
       fin.onclick = function () { finish(false); };
-      panel.appendChild(fin);
-      panel.appendChild(after);
+      panel.appendChild(fin); panel.appendChild(after);
       function finish(timeUp) {
         if (finished) return; finished = true;
         if (activeTimer) activeTimer.stop();
         fin.remove();
-        var n = box.words(), mins = Math.round(activeTimer ? activeTimer.elapsed() / 60 : 0);
+        var n = boxes.reduce(function (a, b) { return a + b.words(); }, 0), mins = Math.round(activeTimer ? activeTimer.elapsed() / 60 : 0);
+        if (timeUp) boxes.forEach(function (b) { b.lock(); });
+        after.appendChild(h('div', { class: 'result' }, (timeUp ? '<b>⏰ Time is up!</b><br>' : '') + 'You wrote <b>' + n + ' words</b> in about <b>' + mins + ' min</b>. Now mark your writing, then compare it with the models.'));
+        var lvlNote = h('div');
+        after.appendChild(T2.rubricBox(function (t, max) {
+          store.setBest(id, t, max);
+          T2.track('score', label(c, 'Writing rubric: ' + w.title + ' (' + n + ' words' + (mode === 'exam' ? ', timed' : ', Level ' + lvl) + ')'), t, max);
+          var near = T2.levelFromScore(t);
+          lvlNote.innerHTML = '<div class="better"><b>Your writing is closest to the Level ' + near + ' model.</b> ' + esc(NEXT_TIP[near]) + '</div>';
+          mb.replaceWith(mb = modelsBox(c, w.models, w.notes, PARA, near));
+        }));
+        after.appendChild(lvlNote);
+        var mb = modelsBox(c, w.models, w.notes, PARA, 3);
+        after.appendChild(mb);
+        var copy = h('button', { class: 'btn ghost', type: 'button' }, '📋 Copy my writing');
+        copy.onclick = function () { try { navigator.clipboard.writeText(boxes.map(function (b) { return b.text(); }).join('\n\n')); copy.textContent = 'Copied ✔'; } catch (e) {} };
+        var again = h('button', { class: 'btn ghost', type: 'button' }, '↻ Start again');
+        again.onclick = function () {
+          if (!confirm('Clear your writing and start again?')) return;
+          Object.keys(store.data.drafts).forEach(function (k) { if (k.indexOf(id + ':') === 0) delete store.data.drafts[k]; });
+          store.save(); draw();
+        };
+        var row = h('div', { class: 'row' }); row.appendChild(copy); row.appendChild(again);
+        after.appendChild(row);
+      }
+    }
+    draw();
+  }
+
+  /* ---------- main ideas & summary (exam Part A) ---------- */
+  function summaryView(c, item) {
+    app.appendChild(crumbs([['Term 2', '#'], [c.short, '#' + c.id], ['Main ideas & summary']]));
+    app.appendChild(h('h2', null, '📝 Main ideas & summary'));
+    var s = null;
+    var tabs = h('div', { class: 'tabs' });
+    c.summary.forEach(function (x) {
+      if (x.id === item) s = x;
+      var b = h('button', { type: 'button', class: x.id === item ? 'on' : '' }, esc(x.title) + (done(c.id + ':summary-' + x.id) ? ' ✔' : ''));
+      b.onclick = function () { go('#' + c.id + '/summary/' + x.id); };
+      tabs.appendChild(b);
+    });
+    app.appendChild(tabs);
+    if (!s) {
+      app.appendChild(h('div', { class: 'box' }, 'This is like <b>Part A of the writing exam</b>. First you find the main idea of each paragraph. Then you write a summary of <b>4–5 sentences</b> in your own words. Suggested time in the exam: <b>25 minutes</b>.'));
+      var g = h('div', { class: 'grid' });
+      c.summary.forEach(function (x) {
+        var card = h('button', { class: 'card click', type: 'button' }, '<span class="chip">' + esc(x.kind) + '</span><h3>' + esc(x.title) + '</h3><p>' + esc(x.task) + '</p>');
+        card.onclick = function () { go('#' + c.id + '/summary/' + x.id); };
+        g.appendChild(card);
+      });
+      app.appendChild(g);
+      return;
+    }
+    var id = c.id + ':summary-' + s.id;
+    var panel = h('div'); app.appendChild(panel);
+    function draw() {
+      panel.innerHTML = '';
+      if (activeTimer) { activeTimer.remove(); activeTimer = null; }
+      var lvl = mode === 'exam' ? 3 : (store.data.levels && store.data.levels[id]) || 2;
+      var top = h('div', { class: 'row', style: 'margin-bottom:10px' });
+      top.appendChild(h('span', { class: 'chip' }, esc(s.kind)));
+      top.appendChild(h('span', { class: 'spacer' }));
+      top.appendChild(modeSwitch(draw));
+      panel.appendChild(top);
+      activeTimer = T2.timer({ minutes: mode === 'exam' ? 25 : 0, label: mode === 'exam' ? 'Exam mode · 25 minutes' : 'Practice mode · no time limit · time spent so far', onEnd: function () { finish(true); } });
+      panel.appendChild(activeTimer.el);
+      var lbl = label(c, 'Summary: ' + s.title + (mode === 'exam' ? ' (timed)' : ' (Level ' + lvl + ')'));
+      T2.track('activity', lbl);
+      var pass = h('div', { class: 'passage' });
+      var ht = h('h3', null, esc(s.title)); ht.appendChild(T2.listenBtn(s.text.join(' ')));
+      pass.appendChild(ht);
+      s.text.forEach(function (p, i) { pass.appendChild(h('p', null, '<span class="pn">[' + (i + 1) + ']</span>' + esc(p))); });
+      panel.appendChild(pass);
+      if (mode === 'practice') {
+        panel.appendChild(h('h3', null, '<span class="step">Step 1</span>Find the main idea of each paragraph'));
+        var qw = h('div'); panel.appendChild(qw);
+        T2.quiz(qw, { qs: s.mainIdeas, mode: 'practice', id: id + '-ideas', label: label(c, 'Main ideas: ' + s.title), store: store, chapter: c.id });
+        panel.appendChild(h('h3', null, '<span class="step">Step 2</span>Write your summary'));
+        panel.appendChild(levelPicker(lvl, function (n) { store.data.levels = store.data.levels || {}; store.data.levels[id] = n; store.save(); draw(); }, SUM_DESC));
+      }
+      panel.appendChild(h('div', { class: 'box' }, '<b>Task</b><p style="margin:6px 0 0">' + esc(s.task) + '</p>'));
+      if (lvl === 1) panel.appendChild(h('div', { class: 'box' }, '<b>Sentence starters</b><ol class="prompts">' + s.frame.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>'));
+      if (lvl === 2) panel.appendChild(h('div', { class: 'box' }, '<b>How to write it</b><ul class="prompts">' + s.tips.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'));
+      var box = T2.writingBox(panel, { id: id, store: store, min: s.minWords, max: s.maxWords, placeholder: 'Write 4–5 sentences in your own words…' });
+      var after = h('div'), finished = false;
+      var fin = h('button', { class: 'btn', type: 'button', style: 'margin-top:10px' }, "✔ I've finished: check my summary");
+      fin.onclick = function () { finish(false); };
+      panel.appendChild(fin); panel.appendChild(after);
+      function finish(timeUp) {
+        if (finished) return; finished = true;
+        if (activeTimer) activeTimer.stop();
+        fin.remove();
         if (timeUp) box.lock();
-        after.appendChild(h('div', { class: 'result' }, (timeUp ? '<b>⏰ Time is up!</b><br>' : '') + 'You wrote <b>' + n + ' words</b> in about <b>' + mins + ' min</b>. Now check your work.'));
-        var cl = h('div', { class: 'card check', style: 'margin:12px 0' }, '<h3>✅ Self-check</h3><p class="small">Tick each point your writing includes. Be honest!</p>');
+        var txt = box.text().trim(), sentences = (txt.match(/[^.!?]+[.!?]+/g) || []).length, n = box.words();
+        after.appendChild(h('div', { class: 'result' }, (timeUp ? '<b>⏰ Time is up!</b><br>' : '') + 'You wrote <b>' + sentences + ' sentence' + (sentences === 1 ? '' : 's') + '</b> and <b>' + n + ' words</b>.' + (sentences && (sentences < 4 || sentences > 5) ? '<br><span class="small">Remember: the exam asks for 4–5 sentences.</span>' : '')));
+        var cl = h('div', { class: 'card check', style: 'margin:12px 0' }, '<h3>✅ Self-check</h3>');
         var ticks = [];
-        w.checklist.forEach(function (it) {
-          var l = h('label', null, '<input type="checkbox"><span>' + esc(it) + '</span>');
-          ticks.push(l.querySelector('input'));
-          cl.appendChild(l);
-        });
+        s.checklist.forEach(function (it) { var l = h('label', null, '<input type="checkbox"><span>' + esc(it) + '</span>'); ticks.push(l.querySelector('input')); cl.appendChild(l); });
         var save = h('button', { class: 'btn', type: 'button', style: 'margin-top:8px' }, 'Save my self-check');
         save.onclick = function () {
-          var s = ticks.filter(function (t) { return t.checked; }).length;
-          store.setBest(id, s, ticks.length);
-          T2.track('score', label(c, 'Writing self-check: ' + w.title + ' (' + n + ' words)'), s, ticks.length);
-          save.textContent = 'Saved: ' + s + ' / ' + ticks.length + ' ✔'; save.disabled = true;
-          model.open = true;
+          var sc = ticks.filter(function (t) { return t.checked; }).length;
+          store.setBest(id, sc, ticks.length);
+          T2.track('score', label(c, 'Summary self-check: ' + s.title + ' (' + sentences + ' sentences)'), sc, ticks.length);
+          save.textContent = 'Saved: ' + sc + ' / ' + ticks.length + ' ✔'; save.disabled = true;
         };
         cl.appendChild(save);
         after.appendChild(cl);
-        var model = h('details', null, '<summary>📖 Model answer</summary><p>' + esc(w.model) + '</p>');
-        model.querySelector('summary').after(T2.listenBtn(w.model));
-        after.appendChild(model);
-        var copy = h('button', { class: 'btn ghost', type: 'button' }, '📋 Copy my writing');
-        copy.onclick = function () { try { navigator.clipboard.writeText(box.text()); copy.textContent = 'Copied ✔'; } catch (e) {} };
-        var again = h('button', { class: 'btn ghost', type: 'button' }, '↻ Start again');
-        again.onclick = function () { if (confirm('Clear your text and start again?')) { store.data.drafts[id] = ''; store.save(); draw(); } };
-        var row = h('div', { class: 'row' }); row.appendChild(copy); row.appendChild(again);
-        after.appendChild(row);
+        after.appendChild(modelsBox(c, s.models.map(function (m) { return [m]; }), s.notes, null, 3));
       }
     }
     draw();

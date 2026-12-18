@@ -197,30 +197,149 @@ window.T2_CHAPTERS.push({
     }
   ],
 
-  writing: [
+  summary: [
     {
-      id: "w1", title: "Opinion paragraph: virtual communities", genre: "Opinion paragraph", minutes: 35, minWords: 120, maxWords: 180,
-      task: "Are virtual communities as valuable as real-life communities? Write an opinion paragraph (120–180 words). Give reasons and examples to support your viewpoint.",
-      tips: ["State your opinion clearly in the topic sentence.", "Give at least two reasons with examples.", "You can mention the other side and then explain why you disagree.", "Use modals: young people should / could …", "Finish with a concluding sentence."],
-      checklist: ["My topic sentence states my opinion.", "I gave at least two reasons with examples.", "I mentioned the opposite view.", "I used linkers (firstly, however, in addition, therefore).", "I used at least two modals.", "I wrote a concluding sentence.", "My paragraph is 120–180 words."],
-      model: "In my opinion, virtual communities can be useful, but they are not as valuable as real-life communities. Firstly, online groups help us find people with the same interests. For example, my cousin improved her drawing skills by sharing her work in an online art group. However, real-life communities give us something the internet cannot: physical help and genuine contact. When my grandmother was ill, our neighbours brought food and visited her every day, and no online friend could do that. In addition, people often behave more kindly face to face, because they can see how their words affect others. Some people argue that online friends can be just as close as real ones. While this might be true for a few people, most online relationships stay quite shallow. Therefore, I believe young people should enjoy virtual communities but never let them replace the people around them.",
-      qs: [
-        { q: "Which sentence mentions the opposite view?", o: ["Some people argue that online friends can be just as close as real ones.", "Firstly, online groups are useful.", "My neighbours brought food."], a: 0, why: "“Some people argue…” introduces the other side." },
-        { q: "Which linker introduces a contrasting point?", o: ["However", "For example", "In addition"], a: 0, why: "However = contrast." },
-        { q: "What is the purpose of the last sentence?", o: ["To restate the writer's opinion", "To start a new topic", "To give a new example"], a: 0, why: "A concluding sentence restates the opinion." }
-      ]
+      id: "s1", title: "Learning Together Online", kind: "Summarise the main ideas", minWords: 50, maxWords: 100,
+      text: [
+        "Online study groups have become popular among secondary students. In these virtual communities, students from different schools, and even different countries, meet on video calls or message boards to help each other with schoolwork.",
+        "The main benefit is support. When a student is stuck on a maths problem late at night, someone in the group can usually explain it. Members also share useful resources, such as notes, videos and past papers.",
+        "Study groups can also build confidence. Shy students who rarely speak in class often feel more comfortable asking questions online, and explaining a topic to others helps them understand it better themselves.",
+        "However, online groups need clear rules to work well. Experts advise students to keep conversations focused on learning, protect their personal information and avoid spending so long online that they lose sleep."
+      ],
+      mainIdeas: [
+        { q: "What is the main idea of paragraph 1?", o: ["Online study groups are popular and connect students from many places.", "Video calls are expensive.", "Students should change schools."], a: 0, why: "It introduces what online study groups are." },
+        { q: "What is the main idea of paragraph 2?", o: ["Maths is difficult.", "Members support each other and share resources.", "Students study too late."], a: 1, why: "It describes support and shared resources." },
+        { q: "What is the main idea of paragraph 3?", o: ["Shy students should speak more in class.", "Teachers explain topics badly.", "Study groups help students become more confident."], a: 2, why: "It focuses on building confidence." },
+        { q: "What is the main idea of paragraph 4?", o: ["Online groups need rules to be safe and useful.", "Students need more sleep.", "Experts dislike study groups."], a: 0, why: "It gives advice on rules." }
+      ],
+      task: "Read the text. Summarise its main ideas in 4–5 sentences, using your own words.",
+      frame: ["The text describes…", "One advantage is that…", "In addition, study groups…", "However, students should…"],
+      tips: ["Write one sentence for the main idea of each paragraph.", "Leave out examples like ‘maths problem’ or ‘past papers’.", "Use synonyms: popular → common, support → help.", "Connect ideas with: in addition, moreover, however.", "Do not add your own opinion."],
+      checklist: ["I wrote 4–5 sentences.", "I included the main idea of every paragraph.", "I used my own words.", "I used at least two linking words.", "I left out small details and examples.", "I did not add my own opinion."],
+      models: [
+        "The text is about online study groups. Students help each other and share things. Shy students can ask questions online. Students need rules in these groups.",
+        "The text describes online study groups, where students from different places help each other with schoolwork. One advantage is that members support each other and share useful materials. In addition, these groups help shy students feel more confident. However, students should follow clear rules to stay safe and focused.",
+        "The text explains that online study groups are increasingly common, connecting students across schools and countries. Their main advantage is the support and resources that members offer one another. Moreover, they can boost the confidence of quieter students, who find it easier to participate and learn by explaining ideas to others. Nevertheless, these virtual communities only work well when students follow rules about focus, privacy and screen time."
+      ],
+      notes: ["Level 1 has the main ideas but very short sentences and no linkers.", "Level 2 joins ideas with linkers and gives one sentence for each paragraph.", "Level 3 paraphrases skilfully (increasingly common, boost the confidence) and uses chapter words (virtual communities, participate, resources)."]
     },
     {
-      id: "w2", title: "Reflective recount: a community experience", genre: "Recount", minutes: 35, minWords: 120, maxWords: 180,
-      task: "Write a recount (120–180 words) about a time you helped someone in your community or took part in a community event. Describe what happened in order, how you felt and why you felt that way.",
-      tips: ["Begin by setting the scene: when, where, who.", "Describe the events in order using sequencing words (first, then, after that, finally).", "Use the past continuous for background actions (I was walking…) and the past simple for main events.", "Describe your feelings and give reasons.", "End by reflecting: what did you learn?"],
-      checklist: ["I set the scene (when, where, who).", "My events are in a clear order.", "I used the past continuous at least twice.", "I described my feelings and the reasons for them.", "I ended with a reflection.", "My recount is 120–180 words."],
-      model: "Last Ramadan, I volunteered with my school at an iftar tent near our local mosque. When I arrived, the other volunteers were already setting up long tables, and I felt nervous because I didn't know anyone. First, a team leader showed me how to pack the meal boxes. While we were working, I started chatting with two students from another school, and soon we were laughing together. After that, we served dates and water to hundreds of workers who were waiting for the call to prayer. I was surprised by how grateful everyone was, and I felt proud because our small effort made their evening better. Finally, we cleaned the tent and said goodbye to our new friends. Looking back, that evening taught me that helping others also brings happiness to the helper. I now volunteer every month, and I encourage my friends to join me.",
-      qs: [
-        { q: "Which sentence sets the scene?", o: ["Last Ramadan, I volunteered at an iftar tent near our mosque.", "Finally, we cleaned the tent.", "I felt proud."], a: 0, why: "It gives when, where and what." },
-        { q: "Which sentence uses the past continuous for background?", o: ["The volunteers were setting up tables when I arrived.", "We served dates.", "I volunteer every month."], a: 0, why: "were + -ing for an action in progress." },
-        { q: "What should the final part of a reflective recount include?", o: ["What you learned from the experience", "A list of ingredients", "Directions to the place"], a: 0, why: "Reflection = what the experience taught you." }
-      ]
+      id: "s2", title: "Should Community Service Be Compulsory?", kind: "Summarise the arguments", minWords: 50, maxWords: 100,
+      text: [
+        "Some schools now require every student to complete a number of hours of community service before they graduate. Students might volunteer at a shelter, help at a fundraiser or support elderly neighbours.",
+        "Supporters say this is an excellent idea. Volunteering teaches responsibility and teamwork, and it gives young people the opportunity to understand the problems in their community. Many students who start because they have to end up continuing because they enjoy it.",
+        "Critics, however, believe that helping others should be a free choice. They argue that forced volunteering is not real volunteering, and that unwilling students may not do the work properly. Others point out that some teenagers already have heavy responsibilities at home or long study hours."
+      ],
+      mainIdeas: [
+        { q: "What is the main idea of paragraph 1?", o: ["Some schools make community service a requirement.", "Shelters need more money.", "Students graduate too early."], a: 0, why: "It introduces the rule." },
+        { q: "What is the main idea of paragraph 2?", o: ["Teamwork is difficult.", "Supporters say it builds responsibility and understanding.", "Students dislike volunteering."], a: 1, why: "It gives the arguments for." },
+        { q: "What is the main idea of paragraph 3?", o: ["Critics think volunteering should be a choice.", "Teenagers study too little.", "Volunteering is always enjoyable."], a: 0, why: "It gives the arguments against." }
+      ],
+      task: "Summarise the arguments for and against compulsory community service in 4–5 sentences. Do not give your own opinion.",
+      frame: ["The text discusses whether…", "Supporters believe that…", "They also say that…", "On the other hand, critics argue that…", "Others point out that…"],
+      tips: ["Begin by introducing the topic.", "Give the arguments FOR, then the arguments AGAINST.", "Use reporting verbs: argue, believe, claim, point out.", "Use: on the other hand, however, whereas.", "Stay neutral: no ‘I think’."],
+      checklist: ["I wrote 4–5 sentences.", "I introduced the topic in the first sentence.", "I included the arguments FOR.", "I included the arguments AGAINST.", "I used reporting verbs and contrast linkers.", "I used my own words and stayed neutral."],
+      models: [
+        "The text is about community service at school. Some people think it is good because students learn to help. Some students like it and continue. Other people think students should choose. Some students are very busy.",
+        "The text discusses whether schools should make community service compulsory. Supporters believe that volunteering teaches responsibility and helps students understand their community. They also say that many students continue because they enjoy it. On the other hand, critics argue that volunteering should be a free choice and that some teenagers are already too busy.",
+        "The text considers whether community service should be a graduation requirement. Supporters claim that it develops responsibility and teamwork while giving young people a chance to understand local problems, and they note that many students continue voluntarily. Critics, however, argue that forced volunteering loses its meaning and may be done carelessly. They also point out that some teenagers already have demanding responsibilities at home or school."
+      ],
+      notes: ["Level 2 follows the clear order: topic → for → against.", "Level 3 uses reporting verbs (claim, note, point out) and paraphrases ‘required’ as ‘a graduation requirement’.", "None of the models adds the writer's own opinion."]
+    }
+  ],
+
+  writing: [
+    {
+      id: "w1", title: "Virtual or real-life communities?", genre: "Opinion essay", minutes: 65, minWords: 180, maxWords: 260,
+      topic: "Some people believe that virtual communities are just as valuable as real-life communities. Do you agree or disagree?",
+      prompts: ["What are the benefits of virtual communities for young people?", "What can real-life communities offer that online ones cannot?", "How can young people balance their online and real-life communities?"],
+      thesisTip: "Give your opinion clearly and preview the 3 points in the prompts. You can agree, disagree or partly agree, but make your position clear.",
+      thesisExample: "In my opinion, virtual communities are useful, but they are not as valuable as real-life communities, because real communities give us physical help and genuine contact; however, young people can enjoy both if they find the right balance.",
+      plan: [
+        "Introduce the topic (how young people connect today), then give your thesis: your opinion + the 3 points.",
+        "Topic sentence about the benefits of virtual communities. Give 2 benefits with an example.",
+        "Topic sentence about what real-life communities offer. Give examples (neighbours, family, volunteering).",
+        "Topic sentence about balance. Give 2–3 practical tips using modals (should, could).",
+        "Restate your opinion in new words and sum up your 3 points."
+      ],
+      frame: [
+        ["Today, many young people…", "Some people believe that…", "In my opinion,…"],
+        ["Firstly, virtual communities…", "For example,…", "In addition,…"],
+        ["However, real-life communities…", "For instance, when…", "This is something that…"],
+        ["Finally, young people should…", "They could also…", "It is important to…"],
+        ["In conclusion,…", "Although virtual communities…,", "I believe that…"]
+      ],
+      bank: ["In my opinion", "Firstly", "In addition", "For example", "However", "On the other hand", "For instance", "Although", "should", "could", "Therefore", "In conclusion"],
+      models: [
+        [
+          "Today, many young people have friends online. Some people think online communities are as good as real ones. In my opinion, real communities are more important, but online communities are useful too.",
+          "Firstly, online communities are good. You can talk to people from other countries. You can also learn new things. For example, I learn English in an online group.",
+          "However, real communities are better. Your neighbours and family can help you. For example, when you are sick, they visit you. Online friends cannot do this.",
+          "Young people should use both. They should not stay online all day. They should spend time with family and friends.",
+          "In conclusion, online communities are useful, but real communities are more important."
+        ],
+        [
+          "Today, many teenagers spend hours every day in virtual communities, such as gaming groups and online clubs. Some people believe these communities are just as valuable as real-life ones. In my opinion, virtual communities are useful, but real-life communities are more valuable, and young people should learn to balance the two.",
+          "Firstly, virtual communities have clear benefits. They connect people with the same interests, no matter where they live. For example, my cousin improved her drawing skills by sharing her work in an online art group. In addition, these groups offer free resources and support.",
+          "However, real-life communities give us things that the internet cannot. When my grandmother was ill, our neighbours brought food and visited her every day. Moreover, people usually behave more kindly face to face, because they can see how their words affect others.",
+          "Finally, young people should balance their time carefully. They could set a daily limit for screen time and join at least one real-life activity, such as a sports club or volunteering. It is also important to never share personal information online.",
+          "In conclusion, although virtual communities can be helpful, I believe real-life communities are more valuable. If young people use both wisely, they can enjoy the best of both worlds."
+        ],
+        [
+          "Thanks to smartphones and social media, today's teenagers belong to more communities than any generation before them, from gaming networks to online study groups. Some people claim that these virtual communities are just as valuable as real-life ones. While I agree that they offer real benefits, I believe that real-life communities remain more valuable, and that young people need to balance the two carefully.",
+          "To begin with, virtual communities can be remarkable sources of support. They have no geographical limits, so a shy student in Fujairah can find others who share her passion for photography in Japan or Brazil. Furthermore, members exchange resources and encouragement, which can help young people feel that they belong.",
+          "Nevertheless, real-life communities provide something that a screen cannot: physical help and genuine connection. When a family faces a crisis, it is neighbours, relatives and local volunteers who bring meals and offer comfort. Some people argue that online friends can be just as close; however, most online relationships stay quite shallow because members never meet face to face.",
+          "Therefore, the key is balance. Teenagers should set clear limits on screen time and make sure that online activities do not replace family meals or community events. They could also use virtual networks to organise real-life action, for example, arranging a beach clean-up through a group chat.",
+          "In conclusion, virtual communities are valuable tools, but they cannot replace the warmth and practical support of real-life communities. Used with respect and responsibility, however, they can make both worlds stronger."
+        ]
+      ],
+      notes: ["Level 1 answers all 3 prompts in 5 paragraphs, but the reasons are short and repeated.", "Level 2 has a clear thesis, topic sentences and a real example in each body paragraph.", "Level 3 answers the opposite view (‘Some people argue… however…’), uses chapter vocabulary (geographical, belong, networks, responsibility) and varied sentences (While I agree…, Used with respect…)."]
+    },
+    {
+      id: "w2", title: "A time I helped my community", genre: "Reflective recount", minutes: 65, minWords: 180, maxWords: 260,
+      topic: "Write about a time when you helped someone in your community or took part in a community event.",
+      prompts: ["What happened, and where and when did it happen?", "How did you feel during the experience, and why?", "What did you learn, and how has it changed you?"],
+      thesisTip: "A recount is not an opinion essay, so your thesis introduces the experience and tells the reader the 3 points you will focus on: what happened, how you felt and what you learned.",
+      thesisExample: "Last Ramadan, I volunteered at an iftar tent near our mosque, and it was an evening that taught me how much small acts of kindness can change people's lives, including my own.",
+      plan: [
+        "Set the scene briefly (when, where, who) and write a thesis that introduces the experience and why it was important.",
+        "Describe what happened in order. Use the past continuous for background (we were setting up…) and the past simple for main events.",
+        "Describe your feelings at the start and later, and explain why they changed.",
+        "Reflect: what did you learn about yourself or your community? How has it changed what you do now?",
+        "Sum up the experience in new words and end with a final thought or message to the reader."
+      ],
+      frame: [
+        ["Last …, I…", "It was an experience that…"],
+        ["When I arrived,…", "First,…", "While we were…,", "After that,…"],
+        ["At first, I felt…", "because…", "However, later I felt…"],
+        ["This experience taught me that…", "Since then, I…"],
+        ["Looking back,…", "I would encourage…"]
+      ],
+      bank: ["Last year", "When I arrived", "First", "While", "After that", "Finally", "At first", "However", "because", "Since then", "Looking back", "In the end"],
+      models: [
+        [
+          "Last year, I helped at a beach clean-up with my class. It was a good day.",
+          "We went to the beach in the morning. We collected plastic bottles and bags. We worked for three hours. Then we had lunch.",
+          "At first, I was tired. The weather was hot. Later, I was happy because the beach was clean.",
+          "I learned that we must keep our beach clean. Now I do not throw rubbish.",
+          "In the end, it was a great day. I want to do it again."
+        ],
+        [
+          "Last Ramadan, I volunteered at an iftar tent near our local mosque. It was an evening that taught me how small acts of kindness can make a big difference.",
+          "When I arrived, the other volunteers were already setting up long tables. First, a team leader showed me how to pack the meal boxes. While we were working, I started chatting with two students from another school. After that, we served dates and water to hundreds of workers who were waiting for the call to prayer.",
+          "At first, I felt nervous because I did not know anyone. However, my feelings changed quickly. I felt proud when I saw how grateful everyone was, and I was happy that our small effort made their evening better.",
+          "This experience taught me that helping others also brings happiness to the helper. Since then, I have volunteered every month, and I have encouraged my friends to join me.",
+          "Looking back, that evening was one of the best experiences of my year. I would encourage every student to volunteer in their community."
+        ],
+        [
+          "Last Ramadan, I spent an evening volunteering at an iftar tent near our local mosque. I expected it to be a simple duty, but it turned out to be an experience that changed the way I see my community and myself.",
+          "When I arrived, the tent was already full of activity: volunteers were setting up long tables, while others were carrying boxes of food from a van. After a team leader explained the routine, I joined a group that was packing meal boxes. While we were working, I got to know two girls from another school, and before long we were laughing like old friends. Just before sunset, we served dates and water to hundreds of workers who were waiting patiently for the call to prayer.",
+          "At first, I felt nervous and slightly out of place, because I had never volunteered before and did not know anyone. However, as the evening went on, my nerves were replaced by a deep sense of pride. Seeing the grateful smiles of people who had worked all day in the heat made me realise how much our small effort meant to them.",
+          "This experience taught me that belonging to a community is not only about receiving support but also about giving it. Since that evening, I have volunteered at the food bank every month, and I have even started a group chat to help other young volunteers organise visits.",
+          "Looking back, I am grateful that I said yes that evening. It showed me that anyone, at any age, can make a real difference, and I would encourage every student to find an opportunity to help in their own community."
+        ]
+      ],
+      notes: ["Level 1 tells the story in order, but it gives few details and the feelings are not explained.", "Level 2 uses sequencing words and the past continuous (were setting up, were working), and explains why the feelings changed.", "Level 3 adds vivid detail, long well-linked sentences, chapter vocabulary (belonging, opportunity, volunteer, support) and a deeper reflection."]
     }
   ],
 

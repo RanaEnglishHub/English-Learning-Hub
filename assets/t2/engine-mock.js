@@ -66,7 +66,7 @@
     var rt = readingTotal(m), r = store.data.best[m.id + ':reading'], w = store.data.best[m.id + ':writing'];
     var rc = h('button', { class: 'card click', type: 'button' }, '<div class="ic">📖</div><h3>Reading paper</h3><p>' + m.reading.minutes + ' minutes · ' + rt + ' marks<br>2 reading texts · grammar MAZE · vocabulary MAZE</p>' + (r ? '<p style="margin-top:6px"><span class="chip done">Best: ' + r.s + ' / ' + r.t + '</span></p>' : ''));
     rc.onclick = function () { go('#' + m.id + '/reading'); };
-    var wc = h('button', { class: 'card click', type: 'button' }, '<div class="ic">✍️</div><h3>Writing paper</h3><p>' + m.writing.minutes + ' minutes<br>' + m.writing.parts.map(function (p) { return esc(p.part + ': ' + p.title); }).join(' · ') + '</p>' + (w ? '<p style="margin-top:6px"><span class="chip done">Self-check best: ' + w.s + ' / ' + w.t + '</span></p>' : ''));
+    var wc = h('button', { class: 'card click', type: 'button' }, '<div class="ic">✍️</div><h3>Writing paper</h3><p>' + m.writing.minutes + ' minutes<br>' + m.writing.parts.map(function (p) { return esc(p.part + ': ' + p.title); }).join(' · ') + '</p>' + (w ? '<p style="margin-top:6px"><span class="chip done">Writing best: ' + w.s + ' / ' + w.t + '</span></p>' : ''));
     wc.onclick = function () { go('#' + m.id + '/writing'); };
     g.appendChild(rc); g.appendChild(wc);
     app.appendChild(g);
@@ -186,7 +186,7 @@
         var sec = h('div', { class: 'card', style: 'margin-bottom:16px' });
         sec.appendChild(h('h3', null, esc(p.part + ': ' + p.title) + ' <span class="chip">about ' + p.suggested + ' min · ' + p.minWords + '–' + p.maxWords + ' words</span>'));
         if (p.source) sec.appendChild(h('div', { class: 'passage', style: 'background:#FBF9FE' }, '<p>' + esc(p.source) + '</p>'));
-        sec.appendChild(h('div', { class: 'box' }, '<b>Task</b><p style="margin:6px 0 0">' + esc(p.task) + '</p>'));
+        sec.appendChild(h('div', { class: 'box' }, '<b>Task</b><p style="margin:6px 0 0">' + esc(p.task) + '</p>' + (p.prompts ? '<ol class="prompts">' + p.prompts.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' : '')));
         boxes.push(T2.writingBox(sec, { id: m.id + ':w' + i, store: store, min: p.minWords, max: p.maxWords, placeholder: SITE.paperWriting ? 'Type here, or write on paper…' : 'Type your answer here…' }));
         var af = h('div'); sec.appendChild(af); afters.push(af);
         app.appendChild(sec);
@@ -198,28 +198,32 @@
       function finish(timeUp) {
         if (done) return; done = true; running = false;
         var used = Math.round(timer.elapsed() / 60); timer.stop(); fin.remove(); timer.el.querySelector('.lbl').textContent = 'Finished ✔';
-        var ticks = [];
+        var marks = {};
+        function saveAll() {
+          var total = 0, max = 0, words = boxes.map(function (b) { return b.words(); }).join(' + ');
+          Object.keys(marks).forEach(function (k) { total += marks[k][0]; max += marks[k][1]; });
+          store.setBest(m.id + ':writing', total, max);
+          T2.track('score', lbl + ' (' + Math.min(used, mins) + ' min, ' + words + ' words)', total, max);
+        }
         m.writing.parts.forEach(function (p, i) {
           if (timeUp) boxes[i].lock();
           var af = afters[i];
           af.appendChild(h('p', { class: 'small' }, 'You wrote <b>' + boxes[i].words() + ' words</b>.'));
-          var cl = h('div', { class: 'check box' }, '<b>✅ Self-check</b>');
-          p.checklist.forEach(function (it) { var l = h('label', null, '<input type="checkbox"><span>' + esc(it) + '</span>'); ticks.push(l.querySelector('input')); cl.appendChild(l); });
-          af.appendChild(cl);
+          if (p.rubric) {
+            af.appendChild(T2.rubricBox(function (t, max) { marks[i] = [t, max]; saveAll(); }));
+          } else {
+            var cl = h('div', { class: 'check box' }, '<b>✅ Self-check</b>'), ticks = [];
+            p.checklist.forEach(function (it) { var l = h('label', null, '<input type="checkbox"><span>' + esc(it) + '</span>'); ticks.push(l.querySelector('input')); cl.appendChild(l); });
+            var sv = h('button', { class: 'btn', type: 'button', style: 'margin-top:8px' }, 'Save my self-check');
+            sv.onclick = function () { var s = ticks.filter(function (t) { return t.checked; }).length; marks[i] = [s, ticks.length]; sv.textContent = 'Saved: ' + s + ' / ' + ticks.length + ' ✔'; sv.disabled = true; saveAll(); };
+            cl.appendChild(sv);
+            af.appendChild(cl);
+          }
           var md = h('details', null, '<summary>📖 Model answer</summary>' + esc(p.model).split('\n\n').map(function (x) { return '<p>' + x + '</p>'; }).join(''));
           af.appendChild(md);
         });
-        var res = h('div', { class: 'result' }, (timeUp ? '<b>⏰ Time is up!</b><br>' : '') + 'Time used: about <b>' + Math.min(used, mins) + ' of ' + mins + ' minutes</b>.<br>Now tick the self-check for each part and compare your writing with the model answers.');
-        var save = h('button', { class: 'btn', type: 'button', style: 'margin-top:10px' }, 'Save my self-check');
-        save.onclick = function () {
-          var s = ticks.filter(function (t) { return t.checked; }).length;
-          store.setBest(m.id + ':writing', s, ticks.length);
-          var words = boxes.map(function (b) { return b.words(); }).join(' + ');
-          T2.track('score', lbl + ' self-check (' + Math.min(used, mins) + ' min, ' + words + ' words)', s, ticks.length);
-          save.textContent = 'Saved: ' + s + ' / ' + ticks.length + ' ✔'; save.disabled = true;
-        };
-        app.appendChild(res); app.appendChild(save);
-        timer.el.after(h('div', { class: 'note' }, '⬇ Scroll down to each part to see your self-check and the model answer. Then press <b>Save my self-check</b> at the bottom.'));
+        app.appendChild(h('div', { class: 'result' }, (timeUp ? '<b>⏰ Time is up!</b><br>' : '') + 'Time used: about <b>' + Math.min(used, mins) + ' of ' + mins + ' minutes</b>.<br>Mark each part (Part B with the Ministry rubric out of 25) and compare your writing with the model answers.'));
+        timer.el.after(h('div', { class: 'note' }, '⬇ Scroll down to each part to mark your writing and see the model answer.'));
       }
     }
   }

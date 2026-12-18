@@ -224,44 +224,152 @@ window.T2_CHAPTERS.push({
     }
   ],
 
+  summary: [
+    {
+      id: "s1", title: "Why Breakfast Matters", kind: "Summarise the main ideas", minWords: 50, maxWords: 100,
+      text: [
+        "Many teenagers skip breakfast on school days. Some wake up too late, while others say they are simply not hungry early in the morning.",
+        "However, doctors explain that breakfast gives the brain the energy it needs after a long night without food. Students who eat a healthy breakfast usually concentrate better and remember more in their first lessons.",
+        "Skipping breakfast can also lead to unhealthy choices later in the day. Hungry students often buy sweet snacks or fizzy drinks at break time, which give a quick burst of energy but leave them tired soon afterwards.",
+        "Fortunately, a nutritious breakfast does not need to take long. Yoghurt with fruit, an egg sandwich or a bowl of oats can be prepared in less than five minutes. Some schools are also helping by opening their canteens earlier and selling cheap, healthy breakfast options."
+      ],
+      mainIdeas: [
+        { q: "What is the main idea of paragraph 1?", o: ["Many teenagers do not eat breakfast, for different reasons.", "Teenagers sleep too much.", "Breakfast is the most expensive meal."], a: 0, why: "Paragraph 1 says many teenagers skip breakfast and gives two reasons." },
+        { q: "What is the main idea of paragraph 2?", o: ["Doctors work long hours.", "Breakfast helps students concentrate and learn.", "The brain needs sleep."], a: 1, why: "It explains how breakfast helps the brain." },
+        { q: "What is the main idea of paragraph 3?", o: ["Fizzy drinks are popular.", "Break time is too short.", "Skipping breakfast leads to unhealthy snacking."], a: 2, why: "It links skipping breakfast to sweet snacks later." },
+        { q: "What is the main idea of paragraph 4?", o: ["A healthy breakfast is quick to make, and schools can help.", "Oats are the best breakfast.", "Canteens should close early."], a: 0, why: "It gives quick ideas and describes how schools help." }
+      ],
+      task: "Read the text. Summarise its main ideas in 4–5 sentences, using your own words.",
+      frame: ["The text explains that many teenagers…", "This is a problem because breakfast…", "In addition, students who skip breakfast often…", "However, a healthy breakfast can…", "Finally, some schools…"],
+      tips: ["Write one sentence for the main idea of each paragraph.", "Leave out small details such as the exact foods.", "Change the words: use synonyms and different sentence patterns.", "Connect your sentences with linkers: however, in addition, as a result.", "Do not add your own opinion."],
+      checklist: ["I wrote 4–5 sentences.", "I included the main idea of every paragraph.", "I used my own words, not copied sentences.", "I used at least two linking words.", "I left out small details and examples.", "I did not add my own opinion."],
+      models: [
+        "The text says that many teenagers do not eat breakfast. Breakfast is important for the brain. Students who do not eat breakfast often buy sweets later. A healthy breakfast is quick to make, and some schools sell breakfast early.",
+        "The text explains that many teenagers skip breakfast because they get up late or are not hungry. However, breakfast is important because it helps students focus in class. As a result, students who miss it often choose unhealthy snacks later. In addition, a healthy breakfast can be made in a few minutes, and some schools now open their canteens earlier.",
+        "According to the text, a large number of teenagers miss breakfast, either because they wake up late or have no appetite in the morning. This is a concern, since a morning meal provides the energy the brain needs to concentrate. Furthermore, students who skip it are more likely to rely on sugary snacks, which leave them tired later. Fortunately, a nutritious breakfast takes only minutes to prepare, and schools can support students by offering affordable, healthy options earlier in the day."
+      ],
+      notes: ["Level 2 uses linkers (however, as a result, in addition) to connect the ideas.", "Level 3 paraphrases more (‘have no appetite’, ‘rely on sugary snacks’) instead of repeating the text's words.", "All three models keep to the main ideas and leave out details like ‘yoghurt with fruit’."]
+    },
+    {
+      id: "s2", title: "Should Menus Show Calories?", kind: "Summarise the arguments", minWords: 50, maxWords: 100,
+      text: [
+        "In several countries, restaurants and cafés must now show the number of calories next to each item on their menus. The aim is to help customers make healthier choices when they eat out.",
+        "Supporters believe this information is useful. They argue that many people have no idea how many calories a meal contains, and that seeing the numbers encourages them to choose smaller portions or lighter dishes. Some restaurants have even changed their recipes to make their meals look better on the menu.",
+        "Opponents disagree. They say that calories are only one part of a balanced diet, and that a low-calorie snack can still be full of sugar or additives. Small cafés also complain that measuring every dish is expensive and takes a lot of time.",
+        "Others worry about the effect on young people. They fear that constantly counting calories could make some teenagers anxious about food instead of helping them enjoy healthy, balanced meals."
+      ],
+      mainIdeas: [
+        { q: "What is the main idea of paragraph 1?", o: ["Some countries require menus to show calories.", "Restaurants are becoming more expensive.", "People eat out too often."], a: 0, why: "It introduces the rule and its aim." },
+        { q: "What is the main idea of paragraph 2?", o: ["Recipes are secret.", "Supporters say calorie information leads to healthier choices.", "Portions are too small."], a: 1, why: "It gives the supporters' arguments." },
+        { q: "What is the main idea of paragraph 3?", o: ["Cafés sell too many snacks.", "Sugar is worse than fat.", "Opponents say calories are not the whole story and the rule is costly."], a: 2, why: "It gives two arguments against." },
+        { q: "What is the main idea of paragraph 4?", o: ["Counting calories might make some teenagers anxious.", "Teenagers do not eat out.", "Balanced meals are boring."], a: 0, why: "It explains a worry about young people." }
+      ],
+      task: "Summarise the arguments for and against showing calories on menus in 4–5 sentences. Do not give your own opinion.",
+      frame: ["The text discusses whether…", "Supporters believe that…", "They also point out that…", "On the other hand, opponents argue that…", "Some people are also worried that…"],
+      tips: ["Begin with one sentence that introduces the topic.", "Write 1–2 sentences for the arguments FOR and 1–2 for the arguments AGAINST.", "Use reporting verbs: argue, believe, claim, point out, worry.", "Use contrast linkers: however, on the other hand, whereas.", "Stay neutral: no ‘I think’."],
+      checklist: ["I wrote 4–5 sentences.", "I introduced the topic in the first sentence.", "I included the arguments FOR.", "I included the arguments AGAINST.", "I used reporting verbs and contrast linkers.", "I used my own words and stayed neutral."],
+      models: [
+        "The text is about showing calories on menus. Some people think it is a good idea because customers can choose healthier food. Some restaurants changed their recipes. Other people do not agree because calories are not everything. Also, some think teenagers may worry about food.",
+        "The text discusses whether restaurants should show calories on their menus. Supporters believe that this helps customers choose lighter meals, and some restaurants have even made their recipes healthier. On the other hand, opponents argue that calories are only one part of a balanced diet and that measuring every dish costs small cafés a lot. In addition, some people worry that counting calories could make teenagers anxious about food.",
+        "The text examines the debate over displaying calories on restaurant menus. Supporters claim that the numbers raise awareness and encourage customers to order lighter dishes, while also pushing restaurants to improve their recipes. Opponents, however, point out that a low-calorie item can still be unhealthy and that the rule is expensive for small businesses. Furthermore, critics are concerned that focusing on calories may cause anxiety about food among young people."
+      ],
+      notes: ["Level 1 gives the ideas but repeats ‘some people’ and uses few linkers.", "Level 2 organises the summary clearly: topic → for → against → extra worry.", "Level 3 uses reporting verbs (claim, point out, are concerned) and chapter words (raise awareness)."]
+    }
+  ],
+
   writing: [
     {
-      id: "w1", title: "Write a summary", genre: "Summary (4–5 sentences)", minutes: 25, minWords: 50, maxWords: 90,
-      source: "Many teenagers today skip breakfast because they wake up late or are not hungry in the morning. However, doctors say breakfast gives the brain the energy it needs to concentrate. Students who skip it often feel tired and buy sugary snacks later in the day. A quick, healthy breakfast, such as yoghurt with fruit or an egg sandwich, takes less than five minutes to prepare. Schools can also help by opening canteens earlier and offering cheap, nutritious options.",
-      task: "Read the text in the box. Summarise the main ideas in 4–5 sentences, using your own words. Use at least one linker (however, as a result, therefore, in addition).",
-      tips: ["Find the main idea of each sentence and ignore small details.", "Change the words: use synonyms and different sentence structures.", "Do not add your own opinion in a summary.", "Begin with the topic: “The text explains that…”"],
-      checklist: ["I wrote 4–5 sentences.", "I included all the main ideas.", "I used my own words, not copied sentences.", "I used at least one linker.", "I did not add my own opinion.", "I checked spelling and punctuation."],
-      model: "The text explains that many teenagers miss breakfast because they get up late or are not hungry. However, breakfast is important because it helps the brain to focus. As a result, students who do not eat in the morning often feel tired and choose unhealthy snacks. A healthy breakfast can be made very quickly. In addition, schools can support students by opening the canteen earlier and selling nutritious food.",
-      qs: [
-        { q: "Which sentence is best for a summary?", o: ["I think breakfast is the best meal.", "The text explains why breakfast is important.", "Yesterday I ate eggs for breakfast."], a: 1, why: "A summary reports the text's ideas, not your opinion or experience." },
-        { q: "What should you leave out of a summary?", o: ["The main ideas", "Small details and examples", "The topic of the text"], a: 1, why: "Summaries keep main ideas and leave out details." },
-        { q: "Which is the best paraphrase of “students who skip it often feel tired”?", o: ["Students who skip it often feel tired.", "Missing breakfast can make students exhausted.", "Tired students skip it often."], a: 1, why: "It keeps the meaning but uses different words." }
-      ]
+      id: "w1", title: "Fast food in school canteens", genre: "Opinion essay", minutes: 65, minWords: 180, maxWords: 260,
+      topic: "Schools should stop selling fast food and sugary drinks in their canteens. Do you agree or disagree?",
+      prompts: ["How does canteen food affect students' health and learning?", "What role should schools play in building healthy eating habits?", "What healthy alternatives could school canteens offer?"],
+      thesisTip: "In an opinion essay, your thesis statement gives your opinion clearly and previews the 3 points you will write about. Put it at the end of your introduction.",
+      thesisExample: "In my opinion, schools should stop selling fast food because it harms students' health and learning, schools have a duty to teach healthy habits, and there are tasty, healthy alternatives.",
+      plan: [
+        "Hook the reader with a general sentence about the topic, then give your thesis: your opinion + the 3 points.",
+        "Topic sentence about health and learning. Explain how fast food and sugary drinks affect students. Add an example.",
+        "Topic sentence about the school's role. Explain why schools should set a good example. Add an example.",
+        "Topic sentence about alternatives. Suggest 2–3 healthy options and explain why students would like them.",
+        "Restate your opinion in new words and sum up your 3 points. End with a final thought."
+      ],
+      frame: [
+        ["Nowadays, many school canteens sell…", "In my opinion, schools should…", "because…"],
+        ["Firstly, fast food and sugary drinks…", "For example,…", "As a result, students…"],
+        ["Secondly, schools should…", "This is because…", "If the canteen sells…, it…"],
+        ["Finally, canteens could offer…", "such as…", "These options are…"],
+        ["In conclusion,…", "To sum up,…", "I strongly believe that…"]
+      ],
+      bank: ["In my opinion", "Firstly", "Secondly", "Finally", "In addition", "Moreover", "For example", "such as", "However", "As a result", "Therefore", "In conclusion"],
+      models: [
+        [
+          "Many school canteens sell fast food and fizzy drinks. In my opinion, schools should stop selling them because they are bad for students, schools must teach good habits, and there is healthy food we can buy.",
+          "Firstly, fast food is not healthy. It has a lot of salt, sugar and fat. For example, a fizzy drink has a lot of sugar. Students who eat this food feel tired in class.",
+          "Secondly, schools should teach students to eat well. Teachers tell us to eat healthy food. However, the canteen sells burgers and chips. This is not a good example.",
+          "Finally, canteens can sell other food. They can sell sandwiches, fruit and water. This food is cheap and tasty.",
+          "In conclusion, I think schools should stop selling fast food. Healthy food is better for students and helps them learn."
+        ],
+        [
+          "Nowadays, many students buy burgers, crisps and fizzy drinks in their school canteen every day. In my opinion, schools should stop selling fast food and sugary drinks because they harm students' health, schools have a duty to build healthy habits, and canteens can offer tasty, healthy alternatives.",
+          "Firstly, fast food affects both health and learning. It is high in salt, sugar and fat, but low in vitamins and fibre. For example, one can of fizzy drink contains about seven teaspoons of sugar. As a result, students may gain weight and find it difficult to concentrate in the afternoon.",
+          "Secondly, schools should set a good example. Teachers explain the importance of a balanced diet in lessons. However, if the canteen sells chocolate and chips, it sends the wrong message. Therefore, the food in the canteen should match what students learn in class.",
+          "Finally, canteens could offer many healthy options, such as chicken wraps, fruit packs, yoghurt and fresh juice. These foods are nutritious and, if prices are low, students will happily buy them.",
+          "In conclusion, I strongly believe that school canteens should stop selling fast food and sugary drinks. Healthier food would help students feel better, learn more and build good habits for life."
+        ],
+        [
+          "Every day, thousands of students spend their break money on burgers, crisps and sugary drinks. Although these snacks are popular and convenient, I firmly believe that schools should stop selling them, because they damage students' health and learning, they contradict what schools teach, and there are plenty of nutritious alternatives that students would enjoy.",
+          "Firstly, the food students eat at school has a direct effect on their bodies and minds. Fast food is high in calories, salt and fat, yet low in fibre, vitamins and minerals. For instance, a single can of fizzy drink can contain seven teaspoons of sugar, which can lead to tooth decay and sudden tiredness. Consequently, students who rely on these snacks often struggle to concentrate in afternoon lessons.",
+          "Moreover, schools have a responsibility to build healthy habits, not only through lessons but also through their actions. It makes little sense for a science teacher to explain the value of a balanced diet while the canteen sells chocolate bars next door. If schools are serious about raising awareness, the menu must match the message.",
+          "Some people argue that students will simply refuse healthier food. However, canteens could offer tasty and affordable alternatives, such as grilled chicken wraps, homemade pizza with vegetables, fruit packs and fresh smoothies. When students are involved in choosing the menu, they are far more likely to buy these options.",
+          "To sum up, removing fast food and sugary drinks from school canteens would protect students' health, improve their learning and show that schools truly practise what they teach. It is a small change that could shape healthy habits for life."
+        ]
+      ],
+      notes: ["Level 1 has 5 paragraphs and answers all 3 prompts, but the sentences are short and similar.", "Level 2 adds clear topic sentences, an example in each body paragraph and more linkers (as a result, however, therefore).", "Level 3 uses a stronger thesis, varied sentences (Although…, not only… but also…), chapter vocabulary (calories, tooth decay, raise awareness) and answers the opposite view in paragraph 4."]
     },
     {
-      id: "w2", title: "Describe a bar chart", genre: "Describing trends", minutes: 30, minWords: 90, maxWords: 140,
+      id: "w2", title: "Report on a bar chart", genre: "Chart report", minutes: 65, minWords: 180, maxWords: 260,
       chart: { title: "Snacks bought in the school canteen per week", unit: "number of items", labels: ["September", "October", "November", "December"], series: [ { name: "Crisps", values: [320, 300, 220, 150] }, { name: "Fruit packs", values: [60, 90, 170, 240] } ] },
-      task: "The chart shows the number of crisps and fruit packs bought in a school canteen from September to December. Write a paragraph (90–140 words) describing the main trends and key information. Compare the two snacks.",
-      tips: ["Start with an overview: what does the chart show?", "Describe the main trend for each snack (increase / decrease).", "Use numbers to support your description.", "Compare: … whereas …, by contrast, …", "Use comparatives: higher than, much lower than."],
-      checklist: ["I began with an overview sentence.", "I described the trend of both snacks.", "I included numbers from the chart.", "I used comparison language.", "I used verbs like increased / decreased / fell / rose.", "My paragraph is 90–140 words."],
-      model: "The bar chart shows how many crisps and fruit packs students bought in the school canteen each week from September to December. Overall, sales of crisps decreased, whereas sales of fruit packs increased steadily. In September, students bought 320 packets of crisps but only 60 fruit packs. Crisp sales fell slightly in October and then dropped sharply to 150 in December. By contrast, fruit pack sales rose from 60 to 240 over the same period. By December, fruit packs were much more popular than crisps. This suggests that students' eating habits became healthier during the term.",
-      qs: [
-        { q: "Which is the best overview sentence?", o: ["Crisps are tasty.", "Overall, crisp sales fell while fruit sales rose.", "In October, 300 crisps were sold."], a: 1, why: "An overview describes the main trends in general." },
-        { q: "Fruit pack sales went from 60 to 240. They…", o: ["increased sharply", "remained stable", "fell slightly"], a: 0, why: "A large rise = increased sharply." },
-        { q: "Which sentence compares the two snacks?", o: ["Crisp sales fell, whereas fruit sales rose.", "Crisps were sold.", "December is the last month."], a: 0, why: "“Whereas” compares two trends." }
-      ]
-    },
-    {
-      id: "w3", title: "Write an opinion paragraph", genre: "Opinion paragraph", minutes: 35, minWords: 120, maxWords: 180,
-      task: "Should schools stop selling fast food and sugary drinks in their canteens? Write an opinion paragraph (120–180 words). Give at least two reasons with examples to support your viewpoint.",
-      tips: ["Begin with a clear topic sentence that states your opinion.", "Give two or three reasons, each with an example or explanation.", "Use opinion phrases: In my opinion, I strongly believe…", "Use modals: schools should…, students don't have to…", "End with a concluding sentence that repeats your opinion in new words."],
-      checklist: ["My topic sentence clearly states my opinion.", "I gave at least two reasons.", "Each reason has an example or explanation.", "I used linkers (firstly, in addition, however, therefore).", "I used at least two modals (should, must, don't have to).", "I wrote a concluding sentence.", "My paragraph is 120–180 words."],
-      model: "In my opinion, schools should stop selling fast food and sugary drinks in their canteens. Firstly, students spend many hours at school, so the food they eat there has a big effect on their health. For example, a can of fizzy drink contains about seven teaspoons of sugar, which can lead to tooth decay and weight gain. Secondly, schools should teach good habits, not only in lessons but also through their actions. If the canteen sells crisps and chocolate, it sends the wrong message. In addition, healthy food does not have to be boring or expensive. Canteens could offer tasty wraps, fresh juice and fruit packs at low prices. Some students might complain at first; however, they will soon get used to the change. Therefore, I strongly believe that removing fast food from school canteens is a simple but powerful way to protect young people's health.",
-      qs: [
-        { q: "What should the first sentence of an opinion paragraph do?", o: ["Tell a story", "State your opinion clearly", "Ask the reader a question only"], a: 1, why: "The topic sentence gives your viewpoint." },
-        { q: "Which sentence supports a reason with an example?", o: ["Fast food is bad.", "For example, one burger meal can contain more than 1,000 calories.", "I like pizza."], a: 1, why: "It gives specific evidence." },
-        { q: "Which is the best concluding sentence?", o: ["Therefore, healthier canteens would benefit every student.", "Pizza is from Italy.", "Some people like fast food."], a: 0, why: "It restates the opinion in new words." }
-      ]
+      topic: "The bar chart shows the number of crisps and fruit packs bought each week in a school canteen from September to December. Write a report describing and explaining the information.",
+      prompts: ["How did crisp sales change from September to December?", "How did fruit pack sales change over the same period?", "What might explain these changes, and what should the canteen do next?"],
+      thesisTip: "In a report, the introduction says what the chart shows. Your ‘thesis’ is an overview sentence that gives the main trend and mentions the 3 points you will describe.",
+      thesisExample: "Overall, crisp sales fell while fruit pack sales rose steadily, which suggests that students' eating habits became healthier.",
+      plan: [
+        "Say what the chart shows (what, where, when). Then write an overview sentence with the main trends.",
+        "Describe crisp sales with numbers: start, change, end. Use: fell slightly, dropped sharply.",
+        "Describe fruit pack sales with numbers and compare them with crisps. Use: rose, increased steadily, whereas.",
+        "Give possible reasons for the changes and suggest what the canteen should do next.",
+        "Sum up the main trend in new words and give a final comment."
+      ],
+      frame: [
+        ["The bar chart shows…", "from September to December.", "Overall,…"],
+        ["In September, students bought…", "In October, crisp sales fell slightly to…", "By December,…"],
+        ["By contrast, fruit pack sales…", "rose from … to …", "whereas…"],
+        ["One possible reason is that…", "In addition,…", "The canteen should…"],
+        ["To sum up,…", "This shows that…"]
+      ],
+      bank: ["Overall", "In September", "By December", "increased sharply", "rose steadily", "fell slightly", "dropped sharply", "By contrast", "whereas", "One reason is that", "As a result", "To sum up"],
+      models: [
+        [
+          "The bar chart shows how many crisps and fruit packs students bought from September to December. Crisp sales went down and fruit sales went up.",
+          "In September, students bought 320 crisps. In October, they bought 300. Then it was 220 in November and 150 in December.",
+          "Fruit packs were 60 in September. They went up to 90, then 170. In December, they were 240. This is more than crisps.",
+          "Maybe students learned about healthy food. The canteen should sell more fruit.",
+          "To sum up, students bought fewer crisps and more fruit. This is good."
+        ],
+        [
+          "The bar chart shows the number of crisps and fruit packs bought each week in a school canteen from September to December. Overall, crisp sales decreased, whereas fruit pack sales increased steadily.",
+          "In September, students bought 320 packets of crisps. This number fell slightly to 300 in October. After that, it dropped sharply to 220 in November and reached only 150 in December.",
+          "By contrast, fruit pack sales rose every month. They started at just 60 in September and increased to 90 in October. Then they almost doubled to 170, and by December they reached 240, which was higher than crisp sales.",
+          "One possible reason for these changes is that the school taught students about healthy eating. In addition, the canteen may have made fruit cheaper. The canteen should continue to offer low prices and add more healthy snacks.",
+          "To sum up, the chart shows that students chose healthier snacks during the term. This suggests that their eating habits improved."
+        ],
+        [
+          "The bar chart compares the weekly number of crisps and fruit packs sold in a school canteen over four months, from September to December. Overall, the two snacks followed opposite trends: crisp sales declined steadily, while fruit packs became more and more popular.",
+          "Crisps began the term as the clear favourite, with 320 packets sold per week in September. Sales fell slightly to 300 in October, but then dropped sharply to 220 in November. By December, they had more than halved, reaching only 150.",
+          "Fruit packs, by contrast, rose every single month. Starting from a low of 60 in September, sales increased gradually to 90 in October before almost doubling to 170 in November. In December, fruit packs overtook crisps for the first time, with 240 sold per week.",
+          "These changes may be the result of a healthy-eating campaign that raised awareness of the link between crisps and too much salt. Furthermore, lower prices or more attractive packaging could have encouraged students to choose fruit. Therefore, the canteen should keep fruit affordable and consider removing some ultra-processed snacks altogether.",
+          "In short, the data shows a clear shift towards healthier snacks during the term. If the school continues its efforts, this positive trend is likely to grow in the new year."
+        ]
+      ],
+      notes: ["Level 1 gives the numbers but lists them without describing the trend.", "Level 2 starts with an overview and uses trend language (fell slightly, dropped sharply, rose steadily).", "Level 3 compares the two snacks precisely (more than halved, overtook), uses chapter vocabulary (raised awareness, ultra-processed) and gives well-linked reasons."]
     }
   ],
 
