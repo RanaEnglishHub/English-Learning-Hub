@@ -75,6 +75,19 @@ window.T2_CHAPTERS.push({
           { q: "First ___ the butter, then add the flour.", o: ["melt", "gain", "skip"], a: 0, why: "You heat butter to make it liquid: melt." },
           { q: "Stir the ___ until it is smooth.", o: ["mixture", "portion", "fibre"], a: 0, why: "A mixture = things mixed together." }
         ]
+      },
+      {
+        title: "Word forms and collocations",
+        qs: [
+          { q: "Lentils are very ___ (nutrition).", o: ["nutritious", "nutrition", "nutritionist"], a: 0, why: "Adjective: nutritious." },
+          { q: "A ___ (nutrition) planned our new menu.", o: ["nutritionist", "nutritious", "nutritional"], a: 0, why: "Person: nutritionist." },
+          { q: "Sugar ___ (consume) has increased.", o: ["consumption", "consumer", "consuming"], a: 0, why: "Noun: consumption." },
+          { q: "Which collocation is correct?", o: ["a balanced diet", "a balance diet", "a balancing diet"], a: 0, why: "balanced diet." },
+          { q: "Which collocation is correct?", o: ["raise awareness", "rise awareness", "make awareness"], a: 0, why: "raise awareness." },
+          { q: "I need to ___ down on fried food.", o: ["cut", "take", "put"], a: 0, why: "cut down on." },
+          { q: "Fresh food has a high nutritional ___.", o: ["value", "price", "number"], a: 0, why: "nutritional value." },
+          { q: "Packaged food is ___ (convenience) but often unhealthy.", o: ["convenient", "convenience", "conveniently"], a: 0, why: "Adjective: convenient." }
+        ]
       }
     ],
     maze: {
@@ -94,67 +107,219 @@ window.T2_CHAPTERS.push({
   grammar: [
     {
       id: "linkers", title: "Adverbial linkers", ref: "G.2.5",
-      rule: "Use linkers to connect ideas between sentences. Addition: in addition, moreover, also. Contrast: however, on the other hand. Result: therefore, as a result, so. Example: for example, for instance. Put a comma after the linker at the start of a sentence.",
-      ex: ["Fast food is cheap. However, it is often unhealthy.", "Many families work long hours. As a result, they buy more convenience food.", "Fresh fruit is nutritious. In addition, it is a good source of fibre."],
-      qs: [
-        { q: "Sugary drinks taste good. ___, they can cause tooth decay.", o: ["However", "Therefore", "For example"], a: 0, why: "Contrast between a good point and a bad point." },
-        { q: "Packaged food lasts a long time. ___, it is useful for busy families.", o: ["On the other hand", "Therefore", "However"], a: 1, why: "The second sentence is a result of the first." },
-        { q: "Some foods are high in protein, ___ eggs, fish and beans.", o: ["for example", "however", "as a result"], a: 0, why: "Eggs, fish and beans are examples." },
-        { q: "Vegetables are full of vitamins. ___, they contain very few calories.", o: ["Moreover", "However", "As a result"], a: 0, why: "Adding another positive point: moreover / in addition." },
-        { q: "He skipped breakfast every day. ___, he felt tired at school.", o: ["For instance", "As a result", "Moreover"], a: 1, why: "Feeling tired is the result of skipping breakfast." },
-        { q: "Which sentence uses the linker correctly?", o: ["Fast food is popular, however it is unhealthy.", "Fast food is popular. However, it is unhealthy.", "Fast food is popular. However it, is unhealthy."], a: 1, why: "Start a new sentence with “However” and put a comma after it." }
+      rule: "Linkers connect ideas between sentences. Addition: in addition, moreover, also, furthermore. Contrast: however, on the other hand, nevertheless. Result: therefore, as a result, consequently. Example: for example, for instance. At the start of a sentence, put a comma after the linker.",
+      ex: ["Fast food is cheap. However, it is often unhealthy.", "Many parents work long hours. As a result, they buy more convenience food.", "Fresh fruit is nutritious. In addition, it is a good source of fibre."],
+      levels: [
+        [
+          { q: "Which linker shows CONTRAST?", o: ["however", "moreover", "therefore"], a: 0, why: "However introduces an opposite idea." },
+          { q: "Which linker shows a RESULT?", o: ["for example", "as a result", "in addition"], a: 1, why: "As a result shows what happens because of something." },
+          { q: "Which linker ADDS a similar idea?", o: ["on the other hand", "consequently", "moreover"], a: 2, why: "Moreover adds another point." },
+          { q: "Which linker introduces an EXAMPLE?", o: ["for instance", "nevertheless", "therefore"], a: 0, why: "For instance = for example." },
+          { q: "‘Therefore’ has the same meaning as…", o: ["however", "for this reason / so", "also"], a: 1, why: "Therefore shows a result or conclusion." },
+          { q: "Where do we usually put a comma with ‘However’ at the start of a sentence?", o: ["Before it", "After it", "No comma"], a: 1, why: "However, it is unhealthy." }
+        ],
+        [
+          { q: "Sugary drinks taste good. ___, they can cause tooth decay.", o: ["However", "Therefore", "For example"], a: 0, why: "A positive idea, then a negative one: contrast." },
+          { q: "Packaged food lasts a long time. ___, it is useful for busy families.", o: ["On the other hand", "Therefore", "However"], a: 1, why: "The second idea is a result of the first." },
+          { q: "Some foods are rich in protein, ___ eggs, fish and beans.", o: ["for example", "however", "as a result"], a: 0, why: "Eggs, fish and beans are examples." },
+          { q: "Vegetables are full of vitamins. ___, they contain very few calories.", o: ["Moreover", "However", "As a result"], a: 0, why: "Adding another positive point." },
+          { q: "He skipped breakfast every day. ___, he felt tired at school.", o: ["For instance", "As a result", "Moreover"], a: 1, why: "Feeling tired is the result." },
+          { q: "Home cooking takes time. ___, it is healthier and cheaper.", o: ["Nevertheless", "Consequently", "For example"], a: 0, why: "Nevertheless = in spite of this (contrast)." }
+        ],
+        [
+          { q: "Choose the correctly punctuated sentence.", o: ["Fast food is popular, however it is unhealthy.", "Fast food is popular. However, it is unhealthy.", "Fast food is popular. However it, is unhealthy."], a: 1, why: "New sentence + comma after However." },
+          { q: "Find the mistake: ‘Fruit is cheap. Therefore, many students prefer crisps.’", o: ["The linker should be ‘However’", "There should be no comma", "‘Fruit’ should be ‘Fruits’"], a: 0, why: "Preferring crisps is not a result of cheap fruit; it is a contrast." },
+          { q: "Which sentence uses ‘for example’ correctly?", o: ["Many snacks are salty, for example crisps and salted nuts.", "Crisps are salty, for example I don't eat them.", "For example, therefore, crisps are salty."], a: 0, why: "For example is followed by examples of the idea before it." },
+          { q: "Choose the best linker: ‘The canteen offered cheaper fruit. ___, fruit sales doubled.’", o: ["Consequently", "In addition", "However"], a: 0, why: "Sales doubling is the consequence." },
+          { q: "Which sentence is correct?", o: ["Moreover, fresh juice is expensive, so it is healthy.", "Fresh juice is healthy. Moreover, it tastes delicious.", "Fresh juice is healthy. Moreover it but tastes delicious."], a: 1, why: "Moreover adds a second positive point." },
+          { q: "Replace ‘so’ with a formal linker: ‘Sugar damages teeth, so dentists advise less.’", o: ["Sugar damages teeth. Therefore, dentists advise eating less of it.", "Sugar damages teeth. However, dentists advise eating less of it.", "Sugar damages teeth. For example, dentists advise less."], a: 0, why: "Therefore = so, in formal writing." }
+        ]
       ]
     },
     {
       id: "quantifiers", title: "Quantifiers and proportions", ref: "G.7.5",
-      rule: "Use quantifiers to report survey results. All / most / many / a lot of / some / a few / few / none of. Use many / a few / few with countable nouns; much / a little / little with uncountable nouns. Proportions: seven out of ten students, 70 percent of students, half of the class, a quarter of the boys.",
+      rule: "Use quantifiers to report survey results: all / almost all / most / many / a lot of / some / a few / few / none of. Use many / a few / few with countable nouns; much / a little / little with uncountable nouns. Proportions: seven out of ten students, 70 percent of students, half of the class, a quarter of the boys.",
       ex: ["Most students (80%) eat lunch at school.", "Only a few students drink coffee.", "Seven out of ten students skip breakfast at least once a week."],
-      qs: [
-        { q: "In our survey, 95% of students like fruit. ___ students like fruit.", o: ["Almost all", "A few", "None of the"], a: 0, why: "95% is almost everyone." },
-        { q: "Only 3 students out of 40 drink coffee. ___ students drink coffee.", o: ["Most", "Very few", "Many"], a: 1, why: "3 out of 40 is a very small number." },
-        { q: "How ___ sugar do you add to your tea?", o: ["many", "much", "few"], a: 1, why: "Sugar is uncountable: how much." },
-        { q: "There are ___ healthy snacks in the vending machine — only two.", o: ["a few", "a little", "much"], a: 0, why: "Snacks are countable and the number is small: a few." },
-        { q: "30 out of 60 students walk to school. That is ___ of the students.", o: ["a quarter", "half", "most"], a: 1, why: "30 out of 60 = 50% = half." },
-        { q: "Choose the correct sentence.", o: ["Seven of ten student eat dates.", "Seven out of ten students eat dates.", "Seven out ten students eats dates."], a: 1, why: "The pattern is “seven out of ten + plural noun + plural verb”." }
+      levels: [
+        [
+          { q: "95% of students like fruit. ___ students like fruit.", o: ["Almost all", "A few", "None of the"], a: 0, why: "95% is almost everyone." },
+          { q: "3 out of 40 students drink coffee. ___ students drink coffee.", o: ["Most", "Very few", "Many"], a: 1, why: "3 out of 40 is a very small number." },
+          { q: "50% of the class = ___ of the class.", o: ["a quarter", "half", "most"], a: 1, why: "50% = half." },
+          { q: "25% = ___", o: ["a quarter", "a half", "a third"], a: 0, why: "25% = one quarter." },
+          { q: "Which quantifier goes with UNCOUNTABLE nouns (sugar, water)?", o: ["many", "much", "a few"], a: 1, why: "much sugar, much water." },
+          { q: "0 students out of 30 = ___ the students.", o: ["none of", "a few of", "some of"], a: 0, why: "Zero = none." }
+        ],
+        [
+          { q: "How ___ sugar do you add to your tea?", o: ["many", "much", "few"], a: 1, why: "Sugar is uncountable." },
+          { q: "There are ___ healthy snacks in the machine: only two.", o: ["a few", "a little", "much"], a: 0, why: "Countable, small number." },
+          { q: "I only drink ___ juice, about half a glass.", o: ["a few", "a little", "many"], a: 1, why: "Juice is uncountable, small amount." },
+          { q: "How ___ portions of vegetables do you eat a day?", o: ["much", "many", "little"], a: 1, why: "Portions are countable." },
+          { q: "Seven ___ ten students eat dates every day.", o: ["of", "out of", "from"], a: 1, why: "The pattern is ‘seven out of ten’." },
+          { q: "___ of the students (60%) prefer water.", o: ["Most", "Few", "None"], a: 0, why: "60% is more than half: most." }
+        ],
+        [
+          { q: "Choose the correct sentence.", o: ["Seven of ten student eat dates.", "Seven out of ten students eat dates.", "Seven out ten students eats dates."], a: 1, why: "seven out of ten + plural noun + plural verb." },
+          { q: "Find the mistake: ‘There isn't many milk in the fridge.’", o: ["many → much", "isn't → aren't", "milk → milks"], a: 0, why: "Milk is uncountable: much." },
+          { q: "Find the mistake: ‘Few student skip lunch.’", o: ["Few → Little", "student → students", "skip → skips"], a: 1, why: "Few + plural noun." },
+          { q: "Which sentence describes 72% best?", o: ["Most students eat breakfast.", "A few students eat breakfast.", "Half of the students eat breakfast."], a: 0, why: "72% is the majority." },
+          { q: "Choose the correct sentence.", o: ["A quarter of the students walks to school.", "A quarter of the students walk to school.", "A quarter of student walk to school."], a: 1, why: "‘students’ is plural, so the verb is ‘walk’." },
+          { q: "‘Few students like spinach’ means…", o: ["a good number of students like it", "not many students like it", "no students like it"], a: 1, why: "‘Few’ (without ‘a’) has a negative meaning: not many." }
+        ]
       ]
     },
     {
       id: "comparatives", title: "Comparing foods: comparatives", ref: "G.1.2",
-      rule: "Short adjectives: add -er (cheaper, healthier). Long adjectives: more / less + adjective (more nutritious, less expensive). Irregular: good → better, bad → worse. Use “than” after the comparative. To make a comparison stronger: much / far + comparative. Equal: as + adjective + as.",
+      rule: "Short adjectives: add -er (cheaper, healthier). Long adjectives: more / less + adjective (more nutritious, less expensive). Irregular: good → better, bad → worse. Use ‘than’ after the comparative. Make a difference bigger with much / far: far healthier. Equal: as + adjective + as; not as … as.",
       ex: ["Water is healthier than fizzy drinks.", "Homemade food is far more nutritious than packaged food.", "Brown rice is not as soft as white rice."],
-      qs: [
-        { q: "Grilled fish is ___ than fried fish.", o: ["healthy", "healthier", "more healthier"], a: 1, why: "Healthy → healthier (y → ier)." },
-        { q: "Fresh juice is ___ nutritious than fizzy drinks.", o: ["much more", "more much", "most"], a: 0, why: "Use “much” before “more” to make the comparison stronger." },
-        { q: "Fast food is ___ for your health than home cooking.", o: ["badder", "worse", "more bad"], a: 1, why: "Bad → worse (irregular)." },
-        { q: "Packaged snacks are ___ expensive than fruit in some shops.", o: ["less", "fewer", "least"], a: 0, why: "Less + long adjective + than." },
-        { q: "Dates are as sweet ___ sweets, but they are healthier.", o: ["than", "as", "like"], a: 1, why: "The pattern is as + adjective + as." },
-        { q: "Which sentence is correct?", o: ["Vegetables are more cheaper than meat.", "Vegetables are cheaper than meat.", "Vegetables are cheaper that meat."], a: 1, why: "Cheap → cheaper; no “more”; use “than”." }
+      levels: [
+        [
+          { q: "cheap → ___", o: ["cheaper", "more cheap", "cheapper"], a: 0, why: "Short adjective + -er." },
+          { q: "healthy → ___", o: ["healthier", "more healthy", "healthyer"], a: 0, why: "y → ier." },
+          { q: "nutritious → ___", o: ["nutritiouser", "more nutritious", "most nutritious"], a: 1, why: "Long adjective: more + adjective." },
+          { q: "good → ___", o: ["gooder", "better", "best"], a: 1, why: "Irregular: good → better." },
+          { q: "bad → ___", o: ["worse", "badder", "worst"], a: 0, why: "Irregular: bad → worse." },
+          { q: "big → ___", o: ["biger", "bigger", "more big"], a: 1, why: "Double the final consonant: bigger." }
+        ],
+        [
+          { q: "Grilled fish is ___ than fried fish.", o: ["healthy", "healthier", "more healthier"], a: 1, why: "Comparative + than." },
+          { q: "Fresh juice is ___ nutritious than fizzy drinks.", o: ["much more", "more much", "most"], a: 0, why: "much + more." },
+          { q: "Fast food is ___ for your health than home cooking.", o: ["badder", "worse", "more bad"], a: 1, why: "bad → worse." },
+          { q: "Fruit is ___ expensive than sweets in our canteen.", o: ["less", "fewer", "least"], a: 0, why: "less + adjective + than." },
+          { q: "Dates are as sweet ___ sweets.", o: ["than", "as", "like"], a: 1, why: "as … as." },
+          { q: "Our canteen portions are ___ than last year's.", o: ["smaller", "more small", "smallest"], a: 0, why: "small → smaller." }
+        ],
+        [
+          { q: "Choose the correct sentence.", o: ["Vegetables are more cheaper than meat.", "Vegetables are cheaper than meat.", "Vegetables are cheaper that meat."], a: 1, why: "cheap → cheaper; use than." },
+          { q: "Find the mistake: ‘Water is more better than juice.’", o: ["more better → better", "than → that", "is → are"], a: 0, why: "Better is already comparative." },
+          { q: "Which sentence means the same as ‘Crisps are less healthy than nuts’?", o: ["Nuts are healthier than crisps.", "Crisps are healthier than nuts.", "Crisps are as healthy as nuts."], a: 0, why: "If crisps are less healthy, nuts are healthier." },
+          { q: "Which sentence is correct?", o: ["White bread is not as nutritious as brown bread.", "White bread is not as nutritious than brown bread.", "White bread is not so nutritious like brown bread."], a: 0, why: "not as … as." },
+          { q: "Choose the strongest comparison.", o: ["Water is a bit healthier than cola.", "Water is far healthier than cola.", "Water is healthy than cola."], a: 1, why: "far / much make the difference bigger." },
+          { q: "Find the mistake: ‘Home meals are more tastier and cheaper.’", o: ["more tastier → tastier", "cheaper → more cheap", "meals → meal"], a: 0, why: "tasty → tastier (no more)." }
+        ]
       ]
     },
     {
-      id: "modals", title: "Modals for advice and rules", ref: "G.8.1",
-      rule: "Present modals + base verb. Advice: should / shouldn't, ought to. Strong obligation or rules: must / mustn't, have to. No obligation: don't have to. Possibility: can, might. Never add “to” after should, must, can or might.",
-      ex: ["You should drink water instead of fizzy drinks.", "Students mustn't bring energy drinks to school.", "You don't have to avoid sweets completely; just eat them less often."],
-      qs: [
-        { q: "You ___ eat more vegetables. They are good for you.", o: ["should", "mustn't", "don't have to"], a: 0, why: "Giving advice: should." },
-        { q: "Students ___ bring fizzy drinks to school. It's a school rule.", o: ["mustn't", "don't have to", "might"], a: 0, why: "A rule that forbids something: mustn't." },
-        { q: "You ___ stop eating sweets completely. Just eat smaller portions.", o: ["mustn't", "don't have to", "should to"], a: 1, why: "It is not necessary: don't have to." },
-        { q: "Too much sugar ___ cause health problems later in life.", o: ["might", "must to", "shoulds"], a: 0, why: "Possibility: might + base verb." },
-        { q: "Choose the correct sentence.", o: ["You should to cut down on salt.", "You should cut down on salt.", "You should cutting down on salt."], a: 1, why: "Should + base verb, without “to”." },
-        { q: "Athletes ___ eat enough carbohydrates before a race — it is necessary.", o: ["have to", "might", "don't have to"], a: 0, why: "Necessity: have to." }
+      id: "advice", title: "Modals for advice: should / ought to", ref: "G.8.1",
+      rule: "Use should / shouldn't + base verb to give advice. ‘Ought to’ means the same as ‘should’ (ought to + base verb). Never put ‘to’ after should, and never add -s: She should eat (not shoulds / should to).",
+      ex: ["You should drink water instead of fizzy drinks.", "Teenagers shouldn't skip breakfast.", "We ought to eat more vegetables."],
+      levels: [
+        [
+          { q: "Which sentence gives advice?", o: ["You should eat more fruit.", "You ate fruit.", "You are eating fruit."], a: 0, why: "should + base verb = advice." },
+          { q: "‘You ought to rest’ means…", o: ["You should rest.", "You can't rest.", "You rested."], a: 0, why: "ought to = should." },
+          { q: "‘You shouldn't drink energy drinks’ means it is…", o: ["a good idea", "not a good idea", "impossible"], a: 1, why: "shouldn't = it's not a good idea." },
+          { q: "After ‘should’ we use…", o: ["the base verb (eat)", "to + verb (to eat)", "verb + -ing (eating)"], a: 0, why: "should eat." },
+          { q: "Which is correct?", o: ["He shoulds sleep.", "He should sleep.", "He should to sleep."], a: 1, why: "No -s, no to." },
+          { q: "The negative of ‘should’ is…", o: ["don't should", "shouldn't", "not should"], a: 1, why: "should not = shouldn't." }
+        ],
+        [
+          { q: "You look tired. You ___ go to bed earlier.", o: ["should", "shouldn't", "ought"], a: 0, why: "Advice: should." },
+          { q: "You ___ eat so many sweets. They are bad for your teeth.", o: ["should", "shouldn't", "ought to"], a: 1, why: "Negative advice." },
+          { q: "We ___ to cut down on salt.", o: ["should", "ought", "must"], a: 1, why: "ought + to." },
+          { q: "___ I take a snack to school?", o: ["Should", "Ought", "Do should"], a: 0, why: "Question: Should + subject + verb." },
+          { q: "Athletes ___ eat enough carbohydrates before a race.", o: ["should", "shouldn't", "ought"], a: 0, why: "Advice: should." },
+          { q: "Parents ___ give young children coffee.", o: ["should", "shouldn't", "ought to"], a: 1, why: "It's not a good idea." }
+        ],
+        [
+          { q: "Find the mistake: ‘You should to cut down on sugar.’", o: ["should to → should", "cut → cuts", "on → of"], a: 0, why: "No ‘to’ after should." },
+          { q: "Find the mistake: ‘She shoulds drink more water.’", o: ["shoulds → should", "drink → drinks", "more → much"], a: 0, why: "Modals have no -s." },
+          { q: "Choose the best advice for a friend who always feels hungry at 10 a.m.", o: ["You should eat a healthy breakfast.", "You should skipping breakfast.", "You ought eat breakfast."], a: 0, why: "Correct form and sensible advice." },
+          { q: "Which sentence is correct?", o: ["You oughtn't to eat late at night.", "You don't ought eat late.", "You ought not eat late."], a: 0, why: "ought not to / oughtn't to + base verb." },
+          { q: "Choose the correct question.", o: ["Should we to buy fruit?", "Should we buy fruit?", "Do we should buy fruit?"], a: 1, why: "Should + subject + base verb." },
+          { q: "Which sentence is the strongest advice?", o: ["Maybe you could try fruit.", "You really should eat more fruit.", "You ate fruit."], a: 1, why: "‘really should’ makes the advice stronger." }
+        ]
       ]
     },
     {
-      id: "imperatives", title: "Imperatives and sequencing for recipes", ref: "G.4.3 · G.2.2",
-      rule: "Use imperatives (base verb, no subject) to give instructions: Beat the eggs. Don't add salt. Use sequencing adverbs to show the order: First, Next, Then, After that, Finally.",
-      ex: ["First, wash the vegetables carefully.", "Then, fry the onions until they are golden.", "Finally, serve the soup hot with fresh bread."],
-      qs: [
-        { q: "___ the eggs and the sugar together for two minutes.", o: ["Beat", "Beats", "Beating"], a: 0, why: "Imperative = base verb." },
-        { q: "___ the oil too hot, or it will burn.", o: ["Don't get", "Not get", "Doesn't get"], a: 0, why: "Negative imperative: Don't + base verb." },
-        { q: "Put the steps in order: wash, cut, fry, serve. Which word starts the last step?", o: ["First", "Next", "Finally"], a: 2, why: "“Finally” introduces the last step." },
-        { q: "___, add the rice and stir for one minute.", o: ["Next", "Moreover", "However"], a: 0, why: "Sequencing word: Next." },
-        { q: "Which sentence is an instruction?", o: ["She melts the butter.", "Melt the butter slowly.", "The butter is melting."], a: 1, why: "An instruction uses the base verb with no subject." },
-        { q: "___ the mixture into small balls, then fry them.", o: ["Shape", "Shapes", "Shaped"], a: 0, why: "Imperative = base verb: Shape." }
+      id: "rules", title: "Modals for rules: must / have to / don't have to", ref: "G.8.1",
+      rule: "must / have to + base verb = it is necessary (a rule). mustn't = it is not allowed. don't have to = it is not necessary (you can choose). Use has to with he / she / it.",
+      ex: ["Students must wash their hands before lunch.", "You mustn't bring energy drinks to school.", "You don't have to stop eating sweets completely."],
+      levels: [
+        [
+          { q: "‘You mustn't bring fizzy drinks’ means…", o: ["It is not allowed.", "It is not necessary.", "It is a good idea."], a: 0, why: "mustn't = prohibition." },
+          { q: "‘You don't have to bring lunch’ means…", o: ["It is not allowed.", "It is not necessary.", "You must bring lunch."], a: 1, why: "don't have to = no obligation." },
+          { q: "Which sentence states a rule?", o: ["Students must wear a uniform.", "Students might wear a uniform.", "Students could wear a uniform."], a: 0, why: "must = rule." },
+          { q: "With ‘she’ we say…", o: ["she have to", "she has to", "she haves to"], a: 1, why: "she has to." },
+          { q: "‘must’ and ‘have to’ both mean…", o: ["it is necessary", "it is possible", "it is forbidden"], a: 0, why: "Obligation." },
+          { q: "Which is NOT allowed?", o: ["You mustn't run in the canteen.", "You don't have to run in the canteen.", "You can run in the canteen."], a: 0, why: "mustn't = not allowed." }
+        ],
+        [
+          { q: "Students ___ bring energy drinks to school. It's a rule.", o: ["mustn't", "don't have to", "might"], a: 0, why: "Prohibition." },
+          { q: "You ___ stop eating sweets completely. Just eat less.", o: ["mustn't", "don't have to", "must"], a: 1, why: "Not necessary." },
+          { q: "My brother ___ follow a special diet because he plays football.", o: ["has to", "have to", "must to"], a: 0, why: "he/she + has to." },
+          { q: "Visitors ___ sign in at reception.", o: ["must", "mustn't", "don't have to"], a: 0, why: "A rule." },
+          { q: "It's a free day: we ___ wear our uniform.", o: ["mustn't", "don't have to", "has to"], a: 1, why: "Not necessary." },
+          { q: "You ___ eat food in the library. It's not allowed.", o: ["don't have to", "mustn't", "have to"], a: 1, why: "Not allowed." }
+        ],
+        [
+          { q: "Find the mistake: ‘Students must to wash their hands.’", o: ["must to → must", "wash → washes", "their → there"], a: 0, why: "must + base verb." },
+          { q: "Find the mistake: ‘She have to cook dinner.’", o: ["have → has", "cook → cooks", "dinner → diner"], a: 0, why: "she has to." },
+          { q: "Which sentence means ‘It is not necessary to bring a lunchbox’?", o: ["You mustn't bring a lunchbox.", "You don't have to bring a lunchbox.", "You must bring a lunchbox."], a: 1, why: "don't have to = not necessary." },
+          { q: "Choose the correct question.", o: ["Do we have to bring water?", "Do we must bring water?", "Have we to bring water?"], a: 0, why: "Do + subject + have to." },
+          { q: "Which is the best canteen rule?", o: ["Students mustn't leave rubbish on the tables.", "Students don't have to leave rubbish.", "Students must leaving rubbish."], a: 0, why: "Clear prohibition, correct form." },
+          { q: "Choose the sentence with the correct meaning: water is free, so…", o: ["you don't have to pay for it.", "you mustn't pay for it.", "you must pay for it."], a: 0, why: "Paying is not necessary." }
+        ]
+      ]
+    },
+    {
+      id: "imperatives", title: "Imperatives for instructions", ref: "G.4.3",
+      rule: "Use the imperative (base verb, no subject) to give instructions, for example in a recipe: Beat the eggs. Add the flour. Negative: Don't + base verb. Add ‘please’ to be polite: Please wash your hands.",
+      ex: ["Melt the butter over a low heat.", "Don't add too much salt.", "Serve the soup hot."],
+      levels: [
+        [
+          { q: "Which sentence is an instruction?", o: ["She melts the butter.", "Melt the butter.", "The butter is melting."], a: 1, why: "Base verb, no subject." },
+          { q: "The negative imperative is…", o: ["Don't fry it.", "Not fry it.", "No fry it."], a: 0, why: "Don't + base verb." },
+          { q: "Which word is in the imperative?", o: ["mixes", "mix", "mixing"], a: 1, why: "Base verb." },
+          { q: "Imperatives are often used in…", o: ["recipes", "stories about the past", "news reports"], a: 0, why: "Recipes give instructions." },
+          { q: "Which is polite?", o: ["Please pass the salt.", "Passes the salt.", "Passing the salt."], a: 0, why: "Please + imperative." },
+          { q: "‘Stir the soup’: the verb is…", o: ["stir", "soup", "the"], a: 0, why: "Stir is the instruction verb." }
+        ],
+        [
+          { q: "___ the eggs and the sugar together.", o: ["Beat", "Beats", "Beating"], a: 0, why: "Base verb." },
+          { q: "___ the oil too hot, or it will burn.", o: ["Don't get", "Not get", "Doesn't get"], a: 0, why: "Don't + base verb." },
+          { q: "___ the mixture into small balls.", o: ["Shape", "Shapes", "Shaped"], a: 0, why: "Base verb." },
+          { q: "___ the dish with fresh herbs.", o: ["Serve", "Serving", "Served"], a: 0, why: "Base verb." },
+          { q: "___ touch the pan. It's very hot!", o: ["Don't", "Doesn't", "Not"], a: 0, why: "Don't + verb." },
+          { q: "___ the vegetables before you cut them.", o: ["Wash", "Washes", "To wash"], a: 0, why: "Base verb." }
+        ],
+        [
+          { q: "Find the mistake: ‘Fries the onions until golden.’", o: ["Fries → Fry", "onions → onion", "until → since"], a: 0, why: "Imperative = base verb." },
+          { q: "Find the mistake: ‘No add salt to the dough.’", o: ["No add → Don't add", "salt → salts", "dough → doughs"], a: 0, why: "Negative imperative: Don't." },
+          { q: "Choose the correct recipe step.", o: ["You must to pour the milk.", "Pour the milk slowly.", "Pouring the milk slowly."], a: 1, why: "Clear imperative." },
+          { q: "Which instruction is correct?", o: ["Not leave the oven on.", "Don't leave the oven on.", "Doesn't leave the oven on."], a: 1, why: "Don't + base verb." },
+          { q: "Change into an instruction: ‘You should cut the bread.’", o: ["Cut the bread.", "Cutting the bread.", "Cuts the bread."], a: 0, why: "Base verb only." },
+          { q: "Which sentence is a polite instruction?", o: ["Please wait for the cake to cool.", "Waits for the cake to cool.", "Please waiting for the cake."], a: 0, why: "Please + base verb." }
+        ]
+      ]
+    },
+    {
+      id: "sequencing", title: "Sequencing adverbs", ref: "G.2.2",
+      rule: "Sequencing adverbs show the order of steps or events: First, / First of all, → Then, / Next, / After that, → Finally, / Lastly. Put a comma after them at the start of a sentence. Use them in recipes, processes, presentations and stories.",
+      ex: ["First, wash the vegetables.", "After that, fry the onions.", "Finally, serve the soup with bread."],
+      levels: [
+        [
+          { q: "Which word starts the FIRST step?", o: ["First", "Finally", "After that"], a: 0, why: "First introduces step 1." },
+          { q: "Which word introduces the LAST step?", o: ["Next", "Finally", "Then"], a: 1, why: "Finally = the last step." },
+          { q: "Which word means the same as ‘Next’?", o: ["Then", "First", "Lastly"], a: 0, why: "Then / Next = the following step." },
+          { q: "‘Lastly’ means…", o: ["finally", "at the beginning", "quickly"], a: 0, why: "Lastly = finally." },
+          { q: "Where is the comma? ‘After that ___ add the rice.’", o: ["After that, add the rice.", "After, that add the rice.", "After that add, the rice."], a: 0, why: "Comma after the sequencing phrase." },
+          { q: "Sequencing words are useful for…", o: ["describing a process", "comparing prices", "giving opinions"], a: 0, why: "They show order." }
+        ],
+        [
+          { q: "___, wash the rice. Then, put it in a pan.", o: ["First", "Finally", "After that"], a: 0, why: "The first step." },
+          { q: "Add the water. ___, cook for twenty minutes.", o: ["Next", "First", "Lastly of all"], a: 0, why: "A middle step." },
+          { q: "___, serve the rice with grilled chicken.", o: ["Finally", "First", "Next of all"], a: 0, why: "The last step." },
+          { q: "Wash the fruit. ___ that, cut it into pieces.", o: ["After", "Before", "Finally"], a: 0, why: "After that." },
+          { q: "First of all, melt the butter. ___, add the sugar.", o: ["Then", "Finally", "First"], a: 0, why: "Then = next step." },
+          { q: "Which order is correct?", o: ["First → Next → Finally", "Finally → First → Next", "Next → Finally → First"], a: 0, why: "Beginning → middle → end." }
+        ],
+        [
+          { q: "Find the mistake: ‘Finally, wash your hands. First, serve the food.’", o: ["The order of First and Finally is wrong", "wash → washes", "No mistake"], a: 0, why: "Washing hands comes first." },
+          { q: "Choose the correctly punctuated sentence.", o: ["Next add the eggs.", "Next, add the eggs.", "Next add, the eggs."], a: 1, why: "Comma after Next." },
+          { q: "Which sequence describes making tea correctly?", o: ["First, boil the water. Then, add the tea. Finally, pour it into a cup.", "First, pour it into a cup. Then, boil the water.", "Finally, boil the water. First, add the tea."], a: 0, why: "Logical order." },
+          { q: "Which is NOT a sequencing word?", o: ["After that", "However", "Lastly"], a: 1, why: "However shows contrast." },
+          { q: "Choose the best word: ‘We chopped the vegetables. ___, we added them to the soup.’", o: ["After that", "First of all", "In conclusion"], a: 0, why: "The next event." },
+          { q: "Find the mistake: ‘First, of all, preheat the oven.’", o: ["Remove the comma after First", "oven → ovens", "preheat → preheats"], a: 0, why: "First of all, (one phrase, one comma)." }
+        ]
       ]
     }
   ],
@@ -220,6 +385,26 @@ window.T2_CHAPTERS.push({
         { q: "What does the report say about students who eat family meals regularly?", o: ["They eat more vegetables", "They skip breakfast more often", "They drink more fizzy drinks", "They buy more snacks"], a: 0, why: "Paragraph 4: they reported eating more vegetables." },
         { q: "Why should the canteen open earlier?", o: ["To sell more crisps", "So students who skip breakfast can eat healthily", "So teachers can have breakfast", "To prepare traditional dishes"], a: 1, why: "Recommendation 1 links opening earlier to students who skip breakfast." },
         { q: "Which heading best describes the last paragraph?", o: ["Problems with the canteen", "Ideas for improvement", "History of the survey", "Favourite traditional dishes"], a: 1, why: "The paragraph gives three suggestions for change." }
+      ]
+    },
+    {
+      id: "r3", title: "Harees: A Dish with a Story", type: "Informational text with a process", skill: "Sequence, details and main argument", minutes: 22,
+      text: [
+        "Every region in the world has dishes that tell the story of its people. In the UAE, one of the oldest and most loved is harees, a simple mixture of wheat and meat that is cooked slowly for many hours. It is served during Ramadan, at weddings and on Eid, and many families say that no celebration feels complete without it.",
+        "Harees has only a few ingredients: wheat, meat (usually lamb or chicken), water, salt and a little ghee. However, the preparation needs patience. First, the wheat is soaked in water overnight so that it becomes soft. Next, it is placed in a large pot with the meat and water and cooked over a low heat for up to eight hours. During this time, the mixture must be stirred regularly so that it does not stick. Finally, it is beaten with a wooden spoon until it becomes smooth and thick, and it is served with melted ghee on top.",
+        "In the past, harees was cooked in clay pots buried in hot sand, and neighbours often prepared it together. Women would take turns stirring the pot, sharing news and stories as they worked. In this way, the dish was not only food but also a way of bringing the community together.",
+        "Nutritionists point out that harees is a well-balanced dish. The wheat is a good source of fibre and carbohydrates, while the meat provides protein. Because it contains no additives and very little fat, it is far healthier than many modern convenience foods.",
+        "Today, busy families can buy ready-made harees in supermarkets. Some people believe this is a positive change, as it keeps the tradition alive. Others feel that something important is lost when the dish is no longer prepared at home. Perhaps the answer is to enjoy the convenience on ordinary days but to keep cooking harees together on special occasions, just as our grandparents did."
+      ],
+      qs: [
+        { q: "What is the main idea of the text?", o: ["Harees is a traditional dish with cultural and nutritional value.", "Harees is difficult to buy in supermarkets.", "Wheat is the most important food in the world.", "Clay pots are better than modern pots."], a: 0, why: "The text covers its history, preparation, nutrition and place in culture." },
+        { q: "When is harees usually served?", o: ["Only at breakfast", "During Ramadan, at weddings and on Eid", "Only in restaurants", "Every day at school"], a: 1, why: "Paragraph 1." },
+        { q: "What is done FIRST when preparing harees?", o: ["The meat is beaten.", "The wheat is soaked overnight.", "Ghee is melted.", "The mixture is served."], a: 1, why: "First, the wheat is soaked." },
+        { q: "Why must the mixture be stirred regularly?", o: ["So that it does not stick", "So that it cooks faster", "To add more water", "To make it sweet"], a: 0, why: "Paragraph 2." },
+        { q: "What does paragraph 3 suggest about harees in the past?", o: ["It brought neighbours together.", "It was cooked only by men.", "It was very expensive.", "It was eaten alone."], a: 0, why: "It was a way of bringing the community together." },
+        { q: "According to nutritionists, why is harees healthy?", o: ["It is full of sugar.", "It is balanced, with fibre, protein and few additives.", "It is fried in oil.", "It contains many vitamins from fruit."], a: 1, why: "Paragraph 4." },
+        { q: "The word ‘patience’ in paragraph 2 is closest in meaning to…", o: ["the ability to wait calmly", "a special ingredient", "a type of pot", "a quick method"], a: 0, why: "Cooking for eight hours needs patience." },
+        { q: "What is the writer's view on ready-made harees?", o: ["It should be banned.", "It is useful on ordinary days, but cooking it together still matters.", "It is better than homemade.", "The writer has no opinion."], a: 1, why: "The last sentence offers a balanced solution." }
       ]
     }
   ],

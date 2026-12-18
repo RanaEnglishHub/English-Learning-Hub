@@ -14,7 +14,10 @@
     var a = [{ id: c.id + ':check-before', kind: 'check', name: 'Start check' }];
     c.vocab.sets.forEach(function (s, i) { a.push({ id: c.id + ':vocab-' + i, kind: 'vocab', name: s.title }); });
     a.push({ id: c.id + ':vocab-maze', kind: 'vocab', name: c.vocab.maze.title });
-    c.grammar.forEach(function (g) { a.push({ id: c.id + ':grammar-' + g.id, kind: 'grammar', name: g.title }); });
+    c.grammar.forEach(function (g) {
+      if (g.levels) g.levels.forEach(function (_, i) { a.push({ id: c.id + ':grammar-' + g.id + '-L' + (i + 1), kind: 'grammar', name: g.title + ' · Level ' + (i + 1) }); });
+      else a.push({ id: c.id + ':grammar-' + g.id, kind: 'grammar', name: g.title });
+    });
     a.push({ id: c.id + ':grammar-maze', kind: 'grammar', name: c.maze.title });
     c.functional.forEach(function (f, i) { a.push({ id: c.id + ':fl-' + i, kind: 'fl', name: f.title }); });
     c.reading.forEach(function (r) { a.push({ id: c.id + ':reading-' + r.id, kind: 'reading', name: r.title }); });
@@ -74,12 +77,13 @@
     var parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
     if (!parts.length) return home();
     if (parts[0] === 'mistakes') return mistakes();
+    if (parts[0] === 'review') return reviewView(parts[1], parts[2]);
     var c = chapter(parts[0]);
     if (!c) return home();
     if (!parts[1]) return chapterHome(c);
-    var view = parts[1], item = parts[2];
+    var view = parts[1], item = parts[2], extra = parts[3];
     var views = { summary: summaryView, check: checkView, vocab: vocabView, grammar: grammarView, fl: flView, reading: readingView, writing: writingView, maze: mazeView };
-    (views[view] || chapterHome)(c, item);
+    (views[view] || chapterHome)(c, item, extra);
   }
 
   /* ---------- home ---------- */
@@ -96,6 +100,11 @@
       card.onclick = function () { T2.track('activity', label(c, 'Chapter opened')); go('#' + c.id); };
       g.appendChild(card);
     });
+    if (window.T2_REVIEW && T2_REVIEW.length) {
+      var rv = h('button', { class: 'card click', type: 'button' }, '<div class="ic">🔄</div><h3>Grammar from earlier</h3><p>' + esc(T2_REVIEW.map(function (x) { return x.title; }).join(' · ')) + '</p>');
+      rv.onclick = function () { go('#review'); };
+      g.appendChild(rv);
+    }
     var n = store.data.mistakes.length;
     var mc = h('button', { class: 'card click', type: 'button' }, '<div class="ic">🔁</div><h3>Review my mistakes</h3><p>' +
       (n ? 'You have <b>' + n + '</b> question' + (n > 1 ? 's' : '') + ' to review. Answer them correctly to clear them.' : 'No mistakes saved yet. Wrong answers from any activity appear here.') + '</p>');
@@ -217,15 +226,49 @@
     }
   }
 
-  /* ---------- grammar ---------- */
-  function grammarView(c, item) {
+  /* ---------- grammar (3 levels per topic) ---------- */
+  var GLEVELS = ['Level 1 · Understand', 'Level 2 · Use', 'Level 3 · Exam challenge'];
+  function grammarDone(prefix, g) {
+    if (!g.levels) return done(prefix + g.id);
+    return g.levels.every(function (_, i) { return done(prefix + g.id + '-L' + (i + 1)); });
+  }
+  function grammarTopic(container, g, prefix, lbl, chapterId, lvlItem, hashBase) {
+    var r = h('div', { class: 'rule' }, '<span class="chip">' + esc(g.ref) + '</span><h3>' + esc(g.title) + '</h3><p>' + esc(g.rule) + '</p><b>Examples</b><ul>' + g.ex.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join('') + '</ul>');
+    r.querySelector('b').after(T2.listenBtn(g.ex.join(' ')));
+    container.appendChild(r);
+    var levels = g.levels || [g.qs];
+    var li = Math.max(0, Math.min(levels.length - 1, (+lvlItem || 1) - 1));
+    if (levels.length > 1) {
+      var lt = h('div', { class: 'tabs' });
+      levels.forEach(function (_, i) {
+        var id = prefix + g.id + '-L' + (i + 1);
+        var b = h('button', { type: 'button', class: i === li ? 'on' : '' }, esc(GLEVELS[i]) + (done(id) ? ' ✔' : ''));
+        b.onclick = function () { go(hashBase + '/' + (i + 1)); };
+        lt.appendChild(b);
+      });
+      container.appendChild(lt);
+    } else container.appendChild(h('h3', null, 'Practice'));
+    var w = h('div'); container.appendChild(w);
+    var qid = g.levels ? prefix + g.id + '-L' + (li + 1) : prefix + g.id;
+    var l2 = lbl + (g.levels ? ' · Level ' + (li + 1) : '');
+    T2.track('activity', l2);
+    T2.quiz(w, { qs: levels[li], mode: 'practice', id: qid, label: l2, store: store, chapter: chapterId,
+      onDone: function (sc, t) {
+        if (li < levels.length - 1 && sc / t >= 0.6) {
+          var nx = h('button', { class: 'btn', type: 'button', style: 'margin-top:10px' }, 'Next: ' + GLEVELS[li + 1] + ' →');
+          nx.onclick = function () { go(hashBase + '/' + (li + 2)); };
+          w.appendChild(nx);
+        }
+      } });
+  }
+  function grammarView(c, item, lvl) {
     app.appendChild(crumbs([['Term 2', '#'], [c.short, '#' + c.id], ['Grammar']]));
     app.appendChild(h('h2', null, '🧩 Grammar'));
     var tabs = h('div', { class: 'tabs' });
     var g = null;
     c.grammar.forEach(function (x) {
       if (x.id === item) g = x;
-      var b = h('button', { type: 'button', class: x.id === item ? 'on' : '' }, esc(x.title) + (done(c.id + ':grammar-' + x.id) ? ' ✔' : ''));
+      var b = h('button', { type: 'button', class: x.id === item ? 'on' : '' }, esc(x.title) + (grammarDone(c.id + ':grammar-', x) ? ' ✔' : ''));
       b.onclick = function () { go('#' + c.id + '/grammar/' + x.id); };
       tabs.appendChild(b);
     });
@@ -233,14 +276,26 @@
     mb.onclick = function () { go('#' + c.id + '/maze/grammar'); };
     tabs.appendChild(mb);
     app.appendChild(tabs);
-    if (!g) { app.appendChild(h('p', { class: 'small' }, 'Choose a grammar topic above.')); return; }
-    var r = h('div', { class: 'rule' }, '<span class="chip">' + esc(g.ref) + '</span><h3>' + esc(g.title) + '</h3><p>' + esc(g.rule) + '</p><b>Examples</b><ul>' + g.ex.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join('') + '</ul>');
-    r.querySelector('b').after(T2.listenBtn(g.ex.join(' ')));
-    app.appendChild(r);
-    app.appendChild(h('h3', null, 'Practice'));
-    var w = h('div'); app.appendChild(w);
-    T2.track('activity', label(c, 'Grammar: ' + g.title));
-    T2.quiz(w, { qs: g.qs, mode: 'practice', id: c.id + ':grammar-' + g.id, label: label(c, 'Grammar: ' + g.title), store: store, chapter: c.id });
+    if (!g) { app.appendChild(h('p', { class: 'small' }, 'Choose a grammar topic above. Each topic has 3 levels: <b>Understand</b>, <b>Use</b> and <b>Exam challenge</b>.')); return; }
+    grammarTopic(app, g, c.id + ':grammar-', label(c, 'Grammar: ' + g.title), c.id, lvl, '#' + c.id + '/grammar/' + g.id);
+  }
+
+  /* ---------- grammar from earlier (review) ---------- */
+  function reviewView(item, lvl) {
+    var R = window.T2_REVIEW || [];
+    app.appendChild(crumbs([['Term 2', '#'], ['Grammar from earlier']]));
+    app.appendChild(h('h2', null, '🔄 Grammar from earlier'));
+    app.appendChild(h('p', { class: 'small' }, 'Grammar you studied before that you still need this term and in the exam.'));
+    var tabs = h('div', { class: 'tabs' }), g = null;
+    R.forEach(function (x) {
+      if (x.id === item) g = x;
+      var b = h('button', { type: 'button', class: x.id === item ? 'on' : '' }, esc(x.title) + (grammarDone('review:', x) ? ' ✔' : ''));
+      b.onclick = function () { go('#review/' + x.id); };
+      tabs.appendChild(b);
+    });
+    app.appendChild(tabs);
+    if (!g) return;
+    grammarTopic(app, g, 'review:', 'T2 · Review · ' + g.title, 'review', lvl, '#review/' + g.id);
   }
 
   /* ---------- functional language ---------- */
@@ -603,14 +658,14 @@
       tabs.innerHTML = ''; panel.innerHTML = '';
       keys.forEach(function (k) {
         var c = chapter(k);
-        var b = h('button', { type: 'button', class: k === cur ? 'on' : '' }, esc(c ? c.short : 'Other') + ' (' + byCh[k].length + ')');
+        var b = h('button', { type: 'button', class: k === cur ? 'on' : '' }, esc(c ? c.short : k === 'review' ? 'Grammar from earlier' : 'Other') + ' (' + byCh[k].length + ')');
         b.onclick = function () { cur = k; draw(); };
         tabs.appendChild(b);
       });
       var list = byCh[cur];
       T2.track('activity', 'T2 · Review my mistakes');
       T2.quiz(panel, {
-        qs: list.map(function (m) { return { q: m.q + (m.source ? '  (' + m.source.replace(/^T2 · Ch\d · /, '') + ')' : ''), o: m.o, a: m.a, why: m.why }; }),
+        qs: list.map(function (m) { return { q: m.q + (m.source ? '  (' + m.source.replace(/^T2 · (Ch\d|Review) · /, '') + ')' : ''), o: m.o, a: m.a, why: m.why }; }),
         mode: 'practice', label: 'T2 · Review my mistakes', noRetry: true,
         onAnswer: function (i, ok) { if (ok) store.removeMistake(list[i].key); },
         onDone: function () {

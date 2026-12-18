@@ -75,6 +75,19 @@ window.T2_CHAPTERS.push({
           { q: "Talking to strangers online can be a ___.", o: ["risk", "landmark", "route"], a: 0, why: "Risk = possibility of something bad." },
           { q: "The website has excellent free ___ for learning English.", o: ["resources", "intersections", "neighbours"], a: 0, why: "Useful materials = resources." }
         ]
+      },
+      {
+        title: "Word forms and collocations",
+        qs: [
+          { q: "She does ___ (volunteer) work every weekend.", o: ["voluntary", "volunteer", "volunteering"], a: 0, why: "Adjective: voluntary work." },
+          { q: "Thank you for your ___ (participate) in the event.", o: ["participation", "participate", "participant"], a: 0, why: "Noun: participation." },
+          { q: "Online games let players ___ (interaction) with others.", o: ["interact", "interaction", "interactive"], a: 0, why: "Verb: interact." },
+          { q: "It is our ___ (responsible) to protect the environment.", o: ["responsibility", "responsible", "responsibly"], a: 0, why: "Noun: responsibility." },
+          { q: "Which collocation is correct?", o: ["do community service", "make community service", "take community service"], a: 0, why: "do community service." },
+          { q: "Which collocation is correct?", o: ["raise money for charity", "rise money for charity", "make money to charity"], a: 0, why: "raise money for." },
+          { q: "Volunteering is a great ___ to learn new skills.", o: ["opportunity", "risk", "route"], a: 0, why: "an opportunity to." },
+          { q: "Social media can help people stay ___.", o: ["connected", "connection", "connect"], a: 0, why: "Adjective: stay connected." }
+        ]
       }
     ],
     maze: {
@@ -94,41 +107,126 @@ window.T2_CHAPTERS.push({
   grammar: [
     {
       id: "prepositions", title: "Prepositions of place", ref: "G.12.1",
-      rule: "Use prepositions to describe where things are: next to, opposite / across from, between … and …, behind, in front of, near, on the corner of, at the end of, on the left / right. Use “on” for streets (on Al Wasl Road) and “at” for exact points (at the traffic lights).",
+      rule: "Prepositions describe where things are: next to, opposite / across from, between … and …, behind, in front of, near, on the corner of, at the end of, on the left / right. Use ‘on’ for streets (on Al Wasl Road), ‘at’ for exact points (at the traffic lights) and ‘in’ for areas (in the city centre).",
       ex: ["The café is opposite the park.", "The clinic is between the school and the bank.", "The bus stop is on the corner of King Street and Palm Road."],
-      qs: [
-        { q: "The bakery is ___ the pharmacy — they share a wall.", o: ["next to", "opposite", "behind of"], a: 0, why: "Side by side = next to." },
-        { q: "The park is ___ the road from the school. You can see it from the gate.", o: ["across", "between", "in"], a: 0, why: "On the other side of the road = across (the road) from." },
-        { q: "The library is ___ the museum and the post office.", o: ["between", "among", "opposite"], a: 0, why: "Between + two places." },
-        { q: "Turn left ___ the traffic lights.", o: ["at", "on", "in"], a: 0, why: "At + an exact point." },
-        { q: "The mall is ___ Sheikh Zayed Road.", o: ["on", "at", "in front"], a: 0, why: "On + a street name." },
-        { q: "Choose the correct sentence.", o: ["The car park is behind of the hospital.", "The car park is behind the hospital.", "The car park is at behind the hospital."], a: 1, why: "“Behind” is not followed by “of”." }
+      levels: [
+        [
+          { q: "Two buildings side by side are ___ each other.", o: ["next to", "opposite", "behind"], a: 0, why: "Side by side = next to." },
+          { q: "On the other side of the road, facing you = ___", o: ["opposite", "between", "inside"], a: 0, why: "Opposite / across from." },
+          { q: "In the middle of two places = ___", o: ["between", "behind", "near"], a: 0, why: "between A and B." },
+          { q: "Which preposition do we use with street names?", o: ["on", "at", "in"], a: 0, why: "on King Street." },
+          { q: "Which preposition do we use with an exact point (the traffic lights)?", o: ["at", "on", "in"], a: 0, why: "at the traffic lights." },
+          { q: "The opposite of ‘in front of’ is…", o: ["behind", "next to", "near"], a: 0, why: "behind." }
+        ],
+        [
+          { q: "The library is ___ the museum and the post office.", o: ["between", "among", "opposite"], a: 0, why: "between + two places." },
+          { q: "Turn left ___ the roundabout.", o: ["at", "on", "in"], a: 0, why: "Exact point." },
+          { q: "The mall is ___ Sheikh Zayed Road.", o: ["on", "at", "in front"], a: 0, why: "Street name." },
+          { q: "Our school is ___ the city centre.", o: ["in", "on", "at"], a: 0, why: "Area: in." },
+          { q: "The car park is ___ the hospital. You can't see it from the road.", o: ["behind", "in front of", "opposite"], a: 0, why: "At the back = behind." },
+          { q: "The pharmacy is ___ the end of the street.", o: ["at", "on", "in"], a: 0, why: "at the end of." }
+        ],
+        [
+          { q: "Find the mistake: ‘The bank is behind of the mosque.’", o: ["behind of → behind", "bank → banks", "mosque → mosques"], a: 0, why: "No ‘of’ after behind." },
+          { q: "Find the mistake: ‘The shop is in the corner of Palm Road and King Street.’", o: ["in → on", "shop → shops", "Road → road"], a: 0, why: "Streets: on the corner of." },
+          { q: "Choose the correct sentence.", o: ["The park is across from the school.", "The park is across of the school.", "The park is across the from school."], a: 0, why: "across from." },
+          { q: "Choose the correct sentence.", o: ["The café is next the bakery.", "The café is next to the bakery.", "The café is next of the bakery."], a: 1, why: "next to." },
+          { q: "Which description is clearest for a visitor?", o: ["It's near.", "It's on the left, opposite the big mosque.", "It's somewhere there."], a: 1, why: "It gives a landmark and direction." },
+          { q: "Find the mistake: ‘The clinic is between the school or the bank.’", o: ["or → and", "between → among", "clinic → clinics"], a: 0, why: "between A and B." }
+        ]
       ]
     },
     {
-      id: "modals4", title: "Modals for advice, ability and possibility", ref: "G.8.1",
-      rule: "Use modals + base verb to talk about help in the community. Advice: should, ought to. Possibility / suggestion: could, might. Ability: can, can't. Obligation: must, have to. Example: If you get lost, you could ask a police officer.",
-      ex: ["You should ask a counselor if you feel stressed.", "Volunteers can make a big difference.", "You must not share your password with anyone."],
-      qs: [
-        { q: "If you are lost in the mall, you ___ ask a security guard.", o: ["could", "couldn't", "must to"], a: 0, why: "Suggestion/possibility: could." },
-        { q: "Students ___ share personal information with strangers online.", o: ["mustn't", "don't have to", "can"], a: 0, why: "A strong rule: mustn't." },
-        { q: "My grandfather ___ use a smartphone, so I help him call our relatives.", o: ["can't", "mustn't", "shouldn't"], a: 0, why: "Lack of ability: can't." },
-        { q: "You ___ to respect other people's opinions in online discussions.", o: ["ought", "should", "must"], a: 0, why: "Ought + to + base verb." },
-        { q: "Volunteering ___ help you make new friends.", o: ["might", "might to", "mights"], a: 0, why: "Possibility: might + base verb." },
-        { q: "Which sentence gives advice?", o: ["You should talk to your teacher.", "You talked to your teacher.", "You are talking to your teacher."], a: 0, why: "Should + base verb gives advice." }
+      id: "modals4", title: "Modals: ability, possibility and advice", ref: "G.8.1",
+      rule: "Modals + base verb. Ability: can / can't. Possibility or suggestion: could, might. Advice: should, ought to. Obligation: must, have to. Example: If you get lost, you could ask a police officer.",
+      ex: ["Volunteers can make a big difference.", "You could ask the counselor for help.", "You must not share your password with anyone."],
+      levels: [
+        [
+          { q: "Which modal shows ABILITY?", o: ["can", "must", "should"], a: 0, why: "can = be able to." },
+          { q: "Which modal makes a SUGGESTION?", o: ["could", "mustn't", "can't"], a: 0, why: "You could… = a suggestion." },
+          { q: "‘It might rain’ means…", o: ["it is possible", "it is certain", "it is not allowed"], a: 0, why: "might = possibility." },
+          { q: "‘I can't swim’ is about…", o: ["ability", "advice", "a rule"], a: 0, why: "can't = no ability." },
+          { q: "Which modal gives a STRONG rule?", o: ["must", "might", "could"], a: 0, why: "must = obligation." },
+          { q: "After a modal we use…", o: ["the base verb", "to + verb", "verb + -ed"], a: 0, why: "can help, might help." }
+        ],
+        [
+          { q: "If you are lost in the mall, you ___ ask a security guard.", o: ["could", "couldn't", "must to"], a: 0, why: "Suggestion." },
+          { q: "My grandfather ___ use a smartphone, so I help him.", o: ["can't", "mustn't", "shouldn't"], a: 0, why: "No ability." },
+          { q: "Volunteering ___ help you make new friends.", o: ["might", "might to", "mights"], a: 0, why: "Possibility." },
+          { q: "Students ___ share personal information with strangers online.", o: ["mustn't", "don't have to", "can"], a: 0, why: "Strong rule." },
+          { q: "If you feel stressed, you ___ talk to the school counselor.", o: ["should", "can't", "mustn't"], a: 0, why: "Advice." },
+          { q: "___ you help me carry these boxes?", o: ["Could", "Must", "Should to"], a: 0, why: "Polite request: Could you…?" }
+        ],
+        [
+          { q: "Find the mistake: ‘You can to join the club.’", o: ["can to → can", "join → joins", "club → clubs"], a: 0, why: "can + base verb." },
+          { q: "Find the mistake: ‘She cans speak three languages.’", o: ["cans → can", "speak → speaks", "three → third"], a: 0, why: "Modals have no -s." },
+          { q: "Choose the best advice for someone who is lonely at a new school.", o: ["You could join a club or volunteer.", "You must to stay home.", "You might joining a club."], a: 0, why: "Correct form and helpful." },
+          { q: "Which sentence shows the weakest possibility?", o: ["It might be closed.", "It must be closed.", "It is closed."], a: 0, why: "might = less certain." },
+          { q: "Choose the correct question.", o: ["Can I to use your phone?", "Can I use your phone?", "Do I can use your phone?"], a: 1, why: "Can + subject + base verb." },
+          { q: "Which sentence is correct?", o: ["You ought to respect other people's opinions.", "You ought respect other opinions.", "You should to respect other opinions."], a: 0, why: "ought to + base verb." }
+        ]
       ]
     },
     {
-      id: "pastcont", title: "Past continuous", ref: "G.14.3",
-      rule: "Form: was / were + verb-ing. Use it for an action in progress at a time in the past (At 8 pm, I was studying) and for a longer action interrupted by a shorter one in the past simple (I was walking home when I saw the accident). Use “while” with the longer action and “when” with the shorter action.",
-      ex: ["We were packing food boxes when the volunteers arrived.", "While she was chatting online, her phone battery died.", "At 10 a.m. yesterday, the students were cleaning the beach."],
-      qs: [
-        { q: "I ___ the dishes when my friend called.", o: ["was washing", "washed", "were washing"], a: 0, why: "Longer action in progress: was + -ing (with I)." },
-        { q: "They ___ the park when it started to rain.", o: ["were cleaning", "was cleaning", "cleaning"], a: 0, why: "They + were + -ing." },
-        { q: "While we were walking to the souq, we ___ an old friend.", o: ["met", "were meeting", "meet"], a: 0, why: "Short interrupting action: past simple." },
-        { q: "What ___ you doing at 9 o'clock last night?", o: ["were", "was", "did"], a: 0, why: "Question form: were + you + -ing." },
-        { q: "She was reading ___ the fire alarm rang.", o: ["when", "while", "during"], a: 0, why: "“When” introduces the short action." },
-        { q: "Choose the correct sentence.", o: ["I was help at the shelter yesterday.", "I was helping at the shelter at 4 p.m. yesterday.", "I were helping at the shelter."], a: 1, why: "was + -ing, with a time in progress." }
+      id: "pastcont", title: "Past continuous: form and use", ref: "G.14.3",
+      rule: "Form: was / were + verb-ing. I / he / she / it was working; you / we / they were working. Negative: wasn't / weren't + -ing. Question: Was she working? Use it for an action in progress at a time in the past: At 8 p.m. yesterday, I was studying.",
+      ex: ["At 10 a.m. yesterday, the students were cleaning the beach.", "She wasn't listening to the teacher.", "What were you doing at 9 o'clock last night?"],
+      levels: [
+        [
+          { q: "The past continuous is formed with…", o: ["was / were + -ing", "did + verb", "have + past participle"], a: 0, why: "was/were + -ing." },
+          { q: "I ___ reading.", o: ["was", "were", "am"], a: 0, why: "I was." },
+          { q: "They ___ playing football.", o: ["were", "was", "is"], a: 0, why: "They were." },
+          { q: "Which sentence is in the past continuous?", o: ["We were walking home.", "We walked home.", "We walk home."], a: 0, why: "were + walking." },
+          { q: "The negative of ‘He was sleeping’ is…", o: ["He wasn't sleeping.", "He didn't sleeping.", "He not was sleeping."], a: 0, why: "wasn't + -ing." },
+          { q: "We use it for an action…", o: ["in progress at a time in the past", "that happens every day", "in the future"], a: 0, why: "Ongoing past action." }
+        ],
+        [
+          { q: "At 4 p.m. yesterday, I ___ at the shelter.", o: ["was helping", "were helping", "helped at"], a: 0, why: "I was + -ing." },
+          { q: "What ___ you doing at 9 o'clock last night?", o: ["were", "was", "did"], a: 0, why: "were + you." },
+          { q: "My friends ___ for me outside the mall.", o: ["were waiting", "was waiting", "waiting"], a: 0, why: "They were waiting." },
+          { q: "She ___ (not) listening during the lesson.", o: ["wasn't", "weren't", "didn't"], a: 0, why: "She wasn't." },
+          { q: "___ your brother volunteering last weekend?", o: ["Was", "Were", "Did"], a: 0, why: "Was + he/she." },
+          { q: "This time last year, we ___ in Al Ain.", o: ["were living", "was living", "are living"], a: 0, why: "we were + -ing." }
+        ],
+        [
+          { q: "Find the mistake: ‘I was help at the shelter yesterday.’", o: ["help → helping", "was → were", "yesterday → tomorrow"], a: 0, why: "was + -ing." },
+          { q: "Find the mistake: ‘They was playing chess.’", o: ["was → were", "playing → play", "chess → chesses"], a: 0, why: "They were." },
+          { q: "Choose the correct question.", o: ["Were you study at 8 p.m.?", "Were you studying at 8 p.m.?", "Did you studying at 8 p.m.?"], a: 1, why: "Were + subject + -ing." },
+          { q: "Which sentence is correct?", o: ["We weren't chatting online at midnight.", "We wasn't chatting online.", "We didn't chatting online."], a: 0, why: "we weren't + -ing." },
+          { q: "Find the mistake: ‘At 7 a.m., the volunteers were set up the tables.’", o: ["set → setting", "were → was", "tables → table"], a: 0, why: "were + setting." },
+          { q: "Which sentence describes an action in progress?", o: ["At noon, she was cooking lunch.", "She cooks lunch every day.", "She will cook lunch."], a: 0, why: "Past continuous with a time." }
+        ]
+      ]
+    },
+    {
+      id: "whenwhile", title: "Past continuous and past simple: when / while", ref: "G.14.3",
+      rule: "Use the past continuous for a longer background action and the past simple for a shorter action that interrupts it. Use ‘while’ before the longer action and ‘when’ before the shorter action: I was walking home when I saw the accident. / While I was walking home, I saw the accident.",
+      ex: ["We were packing food boxes when the volunteers arrived.", "While she was chatting online, her phone battery died.", "When the fire alarm rang, we were having lunch."],
+      levels: [
+        [
+          { q: "In ‘I was reading when the phone rang’, the LONGER action is…", o: ["was reading", "rang", "the phone"], a: 0, why: "Past continuous = longer action." },
+          { q: "In the same sentence, the SHORT action is…", o: ["the phone rang", "I was reading", "when"], a: 0, why: "Past simple = short action." },
+          { q: "‘While’ usually comes before…", o: ["the longer action", "the shorter action", "the end of the sentence"], a: 0, why: "While + past continuous." },
+          { q: "‘When’ often comes before…", o: ["the shorter action", "the longer action", "a future action"], a: 0, why: "When + past simple." },
+          { q: "Which tense is used for an interrupting action?", o: ["past simple", "past continuous", "present simple"], a: 0, why: "Short action: past simple." },
+          { q: "Which sentence is correct?", o: ["I was walking when it started to rain.", "I walked when it was start to rain.", "I was walk when it rained."], a: 0, why: "Long + short action." }
+        ],
+        [
+          { q: "I ___ the dishes when my friend called.", o: ["was washing", "washed", "were washing"], a: 0, why: "Longer action." },
+          { q: "They were cleaning the park when it ___ to rain.", o: ["started", "was starting", "starts"], a: 0, why: "Short action." },
+          { q: "While we were walking to the souq, we ___ an old friend.", o: ["met", "were meeting", "meet"], a: 0, why: "Short action after While clause." },
+          { q: "She was reading ___ the fire alarm rang.", o: ["when", "while", "during"], a: 0, why: "when + short action." },
+          { q: "___ I was waiting for the bus, I read the news.", o: ["While", "When", "During"], a: 0, why: "While + longer action." },
+          { q: "The lights went out while we ___ dinner.", o: ["were having", "had", "have"], a: 0, why: "Longer background action." }
+        ],
+        [
+          { q: "Find the mistake: ‘While I walked home, I was seeing an accident.’", o: ["walked → was walking; was seeing → saw", "home → house", "No mistake"], a: 0, why: "Longer action: past continuous; short action: past simple." },
+          { q: "Find the mistake: ‘When we were play chess, Uncle Saeed laughed.’", o: ["play → playing", "laughed → laughing", "When → While"], a: 0, why: "were + playing." },
+          { q: "Choose the correct sentence.", o: ["I was volunteering at the centre when I met Umm Khalid.", "I volunteered at the centre while I was meet Umm Khalid.", "I was volunteer when I met her."], a: 0, why: "Correct long + short pattern." },
+          { q: "Choose the best way to join: ‘She was studying.’ + ‘Her brother came home.’", o: ["She was studying when her brother came home.", "She studied when her brother was coming home studying.", "While she studied when her brother came."], a: 0, why: "Long action + when + short action." },
+          { q: "Which sentence is correct?", o: ["While the teacher was explaining, a student fell asleep.", "While the teacher explained, a student was fall asleep.", "When the teacher was explaining while a student fell."], a: 0, why: "While + past continuous, past simple." },
+          { q: "Find the mistake: ‘It was raining when we were arriving at the beach.’", o: ["were arriving → arrived", "was raining → rained", "No mistake"], a: 0, why: "Arriving is the short action: past simple." }
+        ]
       ]
     }
   ],
@@ -193,6 +291,26 @@ window.T2_CHAPTERS.push({
         { q: "Which statement about the writer's online life is true?", o: ["They deleted all social media", "They used it to connect young volunteers", "They stopped talking to online friends", "They never used it again"], a: 1, why: "They started a group chat for volunteers." },
         { q: "What does “gradually” mean in paragraph 3?", o: ["suddenly", "slowly, over time", "never", "angrily"], a: 1, why: "Gradually = little by little." },
         { q: "What will the writer probably do next?", o: ["Stop volunteering", "Teach chess to a new volunteer", "Move to another country", "Become a fisherman"], a: 1, why: "Uncle Saeed says “Now you are ready to teach the next volunteer.”" }
+      ]
+    },
+    {
+      id: "r3", title: "Who Can Help? A Guide for Teenagers", type: "Informational guide", skill: "Specific information and purpose", minutes: 22,
+      text: [
+        "Everyone faces problems sometimes: a disagreement with a friend, stress before exams, or feeling lonely in a new school. Asking for help is not a sign of weakness. In fact, knowing who to ask is an important life skill. This guide explains where young people can find support in their community.",
+        "Family is usually the first place to turn. Parents, older brothers and sisters, and grandparents know you well and want the best for you. Even if you think they will not understand, try choosing a calm moment and explaining how you feel. You might be surprised by how much they can help.",
+        "At school, there are many people whose job is to support you. Teachers can help with schoolwork, and the school counselor is trained to listen to personal worries and give confidential advice. If you feel that someone is bullying you, either in person or online, you should report it to a trusted adult immediately.",
+        "Outside school and home, the wider community offers support too. Doctors and nurses can help with health problems, while social workers support families facing difficulties. In an emergency, you should call the police or an ambulance straight away. Neighbours can also be a valuable source of help, especially for elderly people who live alone.",
+        "Finally, remember that you can be a source of help as well. Listening to a classmate who is having a bad day, or volunteering at a community centre, makes your community stronger. When people support one another, everyone feels that they belong."
+      ],
+      qs: [
+        { q: "What is the main purpose of the guide?", o: ["To tell teenagers where they can find help", "To advertise a counseling company", "To describe a school timetable", "To explain how to become a doctor"], a: 0, why: "Paragraph 1 states the purpose." },
+        { q: "According to the guide, asking for help is…", o: ["a sign of weakness", "an important life skill", "only for adults", "unnecessary"], a: 1, why: "Paragraph 1." },
+        { q: "What advice does the writer give about talking to family?", o: ["Choose a calm moment and explain your feelings.", "Only talk to them by text.", "Never talk about problems at home.", "Wait until you are angry."], a: 0, why: "Paragraph 2." },
+        { q: "Who gives confidential advice at school?", o: ["The canteen staff", "The school counselor", "The bus driver", "Classmates"], a: 1, why: "Paragraph 3." },
+        { q: "What should you do if someone bullies you online?", o: ["Ignore it forever", "Report it to a trusted adult immediately", "Bully them back", "Delete your account only"], a: 1, why: "Paragraph 3." },
+        { q: "Who supports families facing difficulties?", o: ["social workers", "landmarks", "shop owners", "athletes"], a: 0, why: "Paragraph 4." },
+        { q: "The word ‘confidential’ in paragraph 3 means…", o: ["kept private", "very loud", "expensive", "written in a book"], a: 0, why: "Confidential advice is kept private." },
+        { q: "What is the message of the last paragraph?", o: ["Teenagers can also help others and build community.", "Only adults can help.", "Volunteering is a waste of time.", "Communities do not need young people."], a: 0, why: "‘You can be a source of help as well.’" }
       ]
     }
   ],
