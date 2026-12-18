@@ -264,13 +264,13 @@ window.T2_CHAPTERS.push({
       ],
       qs: [
         { q: "How did governments traditionally judge success?", o: ["Mainly by economic growth", "By happiness surveys", "By life expectancy only", "By the number of parks"], a: 0, why: "Paragraph 1." },
-        { q: "How do researchers measure well-being directly?", o: ["People rate their lives from 0 to 10.", "Doctors examine people.", "Governments count incomes.", "People write essays."], a: 0, why: "Paragraph 2." },
+        { q: "How do researchers measure well-being directly?", o: ["People rate their lives from 0 to 10.", "Doctors examine people.", "Governments compare average incomes with life expectancy in each country.", "People write essays."], a: 0, why: "Paragraph 2." },
         { q: "What happens to the link between income and happiness once basic needs are met?", o: ["It weakens.", "It becomes stronger.", "It disappears completely.", "It reverses."], a: 0, why: "Paragraph 3." },
         { q: "Which factor is NOT listed in paragraph 2?", o: ["Weather", "Social support", "Generosity", "Trust"], a: 0, why: "Weather is not mentioned." },
-        { q: "Why do the Nordic countries rank highly?", o: ["Strong safety nets, trust and solidarity", "They have the most money", "They have warm weather", "They have no taxes"], a: 0, why: "Paragraph 3." },
-        { q: "What is one criticism of happiness rankings?", o: ["The concept of happiness differs between cultures.", "The surveys are too short.", "Only rich countries take part.", "The scale is too large."], a: 0, why: "Paragraph 4." },
-        { q: "The word ‘essence’ in paragraph 4 means…", o: ["the most important quality", "a type of perfume", "a measurement", "a policy"], a: 0, why: "Core meaning." },
-        { q: "What is the main point of the last paragraph?", o: ["Governments increasingly use well-being as a policy goal.", "Happiness surveys should stop.", "The UAE has no well-being policy.", "Data is useless for planning."], a: 0, why: "Paragraph 5." }
+        { q: "Why do the Nordic countries rank highly?", o: ["Strong safety nets, trust and solidarity", "They have the highest incomes and the most money in the world", "They have warm weather", "They have no taxes"], a: 0, why: "Paragraph 3." },
+        { q: "What is one criticism of happiness rankings?", o: ["The concept of happiness differs between cultures.", "The surveys are too short.", "Only rich countries with strong safety nets are allowed to take part in the surveys.", "The scale is too large."], a: 0, why: "Paragraph 4." },
+        { q: "The word ‘essence’ in paragraph 4 means…", o: ["the most important quality", "a type of perfume", "a measurement used to compare happiness between countries", "a policy"], a: 0, why: "Core meaning." },
+        { q: "What is the main point of the last paragraph?", o: ["Governments increasingly use well-being as a policy goal.", "Happiness surveys should stop.", "The UAE and other countries have decided that happiness is too vague to measure or plan for.", "Data is useless for planning."], a: 0, why: "Paragraph 5." }
       ]
     },
     {
@@ -283,14 +283,14 @@ window.T2_CHAPTERS.push({
         "Interestingly, a home does not need to be permanent. For centuries, Bedouin families carried their homes with them in the form of portable tents, yet these were filled with the same sense of warmth and hospitality as any stone house. What makes a home, it seems, is not the walls themselves but the security, identity and relationships they contain."
       ],
       qs: [
-        { q: "What is the difference between a house and a home, according to paragraph 1?", o: ["A home includes feelings of security, identity and sharing.", "A home is bigger.", "A house is more expensive.", "There is no difference."], a: 0, why: "Paragraph 1." },
+        { q: "What is the difference between a house and a home, according to paragraph 1?", o: ["A home includes feelings of security, identity and sharing.", "A home is bigger.", "A house is more expensive because it is built from stone, wood and concrete materials.", "There is no difference."], a: 0, why: "Paragraph 1." },
         { q: "What was traditionally the centre of the home?", o: ["The hearth", "The kitchen table", "The garden", "The roof"], a: 0, why: "Paragraph 2." },
-        { q: "Why is the majlis mentioned?", o: ["As a modern example of a gathering place", "As an example of a fireplace", "To describe a type of tent", "To show that homes are cold"], a: 0, why: "Paragraph 2." },
-        { q: "According to paragraph 3, why do personal objects matter?", o: ["They remind us of relationships and experiences.", "They are expensive.", "They make rooms larger.", "They are required by architects."], a: 0, why: "Paragraph 3." },
-        { q: "The word ‘tangible’ in paragraph 3 means…", o: ["real and able to be touched", "invisible", "temporary", "imaginary"], a: 0, why: "Physical objects." },
-        { q: "Which design feature is linked to lower stress?", o: ["Natural light and plants", "Dark colours", "Small windows", "Loud music"], a: 0, why: "Paragraph 4." },
+        { q: "Why is the majlis mentioned?", o: ["As a modern example of a gathering place", "As an example of a traditional fireplace used to keep families warm in winter", "To describe a type of tent", "To show that homes are cold"], a: 0, why: "Paragraph 2." },
+        { q: "According to paragraph 3, why do personal objects matter?", o: ["They remind us of relationships and experiences.", "They are expensive.", "They make rooms larger.", "They are required by architects who design modern homes for families with children."], a: 0, why: "Paragraph 3." },
+        { q: "The word ‘tangible’ in paragraph 3 means…", o: ["real and able to be touched", "invisible", "temporary and easy to replace with something new", "imaginary"], a: 0, why: "Physical objects." },
+        { q: "Which design feature is linked to lower stress?", o: ["Natural light and plants", "Dark colours", "Small windows that keep rooms dark and private", "Loud music"], a: 0, why: "Paragraph 4." },
         { q: "What point does the example of Bedouin tents support?", o: ["A home does not need to be permanent.", "Tents are uncomfortable.", "Stone houses are better.", "Bedouin families did not have homes."], a: 0, why: "Paragraph 5." },
-        { q: "What is the writer's main conclusion?", o: ["Security, identity and relationships make a home.", "Expensive materials make a home.", "Fireplaces are essential.", "Homes must be large."], a: 0, why: "Last sentence." }
+        { q: "What is the writer's main conclusion?", o: ["Security, identity and relationships make a home.", "Expensive materials and a permanent building are what make a house a real home.", "Fireplaces are essential.", "Homes must be large."], a: 0, why: "Last sentence." }
       ]
     },
     {
@@ -303,14 +303,14 @@ window.T2_CHAPTERS.push({
         "I am sure there will be other happy days in my life: graduations, weddings, new jobs. But nothing will ever replace the feeling of that day, when our family was complete again. It was, quite simply, unforgettable."
       ],
       qs: [
-        { q: "Why had the writer been dreaming about this day?", o: ["Her brother was coming home after six years abroad.", "It was her graduation.", "She was travelling to Ireland.", "It was her birthday."], a: 0, why: "Paragraph 1." },
-        { q: "What does the father's behaviour at the airport suggest?", o: ["He was excited, even though he rarely shows emotion.", "He was bored.", "He was angry about the delay.", "He did not want to be there."], a: 0, why: "He kept checking the board." },
-        { q: "Why did Ahmed burst out laughing?", o: ["He saw his sister's banner.", "He heard a joke.", "His father fell.", "He forgot his bag."], a: 0, why: "Paragraph 3." },
-        { q: "‘At that moment he was just my brother again’ suggests that…", o: ["her feeling of distance disappeared", "he had a new name", "he left immediately", "she was disappointed"], a: 0, why: "His laugh made him familiar." },
-        { q: "Which tense is used in ‘I had been worrying for years’?", o: ["past perfect continuous", "present perfect", "past simple", "future"], a: 0, why: "had been + -ing." },
-        { q: "What had the writer been worrying about?", o: ["That Ahmed might change and forget the family", "That the plane would be late", "That nobody would come", "That she would fail her exams"], a: 0, why: "Paragraph 4." },
-        { q: "Which word best describes the writer's feelings in the final paragraph?", o: ["joyful and grateful", "anxious", "bitter", "confused"], a: 0, why: "Unforgettable, family complete." },
-        { q: "Which text feature makes the narrative vivid?", o: ["Specific sensory details and dialogue-like moments", "Statistics and charts", "A list of instructions", "Headings and bullet points"], a: 0, why: "Banner, beard, clapping, loud house." }
+        { q: "Why had the writer been dreaming about this day?", o: ["Her brother was coming home after six years abroad.", "It was her graduation day, and her whole family was coming to the ceremony.", "She was travelling to Ireland.", "It was her birthday."], a: 0, why: "Paragraph 1." },
+        { q: "What does the father's behaviour at the airport suggest?", o: ["He was excited, even though he rarely shows emotion.", "He was bored.", "He was angry because the flight was delayed and the family had arrived too early.", "He did not want to be there."], a: 0, why: "He kept checking the board." },
+        { q: "Why did Ahmed burst out laughing?", o: ["He saw his sister's banner.", "He heard a joke.", "His father had fallen asleep while they were waiting at the arrivals board.", "He forgot his bag."], a: 0, why: "Paragraph 3." },
+        { q: "‘At that moment he was just my brother again’ suggests that…", o: ["her feeling of distance disappeared", "he had a new name", "he left immediately to see his friends from medical school", "she was disappointed"], a: 0, why: "His laugh made him familiar." },
+        { q: "Which tense is used in ‘I had been worrying for years’?", o: ["past perfect continuous", "present perfect continuous", "past simple", "future"], a: 0, why: "had been + -ing." },
+        { q: "What had the writer been worrying about?", o: ["That Ahmed might change and forget the family", "That the plane would be late", "That nobody would come", "That she would fail her exams because she couldn't sleep for a whole week"], a: 0, why: "Paragraph 4." },
+        { q: "Which word best describes the writer's feelings in the final paragraph?", o: ["joyful and grateful", "anxious", "bitter and disappointed about the years apart", "confused"], a: 0, why: "Unforgettable, family complete." },
+        { q: "Which text feature makes the narrative vivid?", o: ["Specific sensory details and dialogue-like moments", "Statistics, charts and facts about medical students who study abroad", "A list of instructions", "Headings and bullet points"], a: 0, why: "Banner, beard, clapping, loud house." }
       ]
     }
   ],

@@ -260,13 +260,13 @@ window.T2_CHAPTERS.push({
         "Elsewhere, the annual city marathon, which attracted a record 15,000 runners, was won by Kenyan athlete Grace Wanjiru in a time of 2 hours 24 minutes. The fastest Emirati woman, Hessa Al Mansoori, finished ninth, setting a new national record."
       ],
       qs: [
-        { q: "Why was Al Rayan's win surprising?", o: ["They hadn't won a game in five weeks.", "They were the league leaders.", "They played away.", "They had no striker."], a: 0, why: "Paragraph 1." },
-        { q: "Who scored the first goal of the match?", o: ["Khalid Saeed of Al Noor", "Omar Haddad", "The goalkeeper", "Maryam Al Ali"], a: 0, why: "Paragraph 2." },
-        { q: "What do we learn about Omar Haddad?", o: ["He came from the club's youth academy.", "He is the team captain.", "He is 25 years old.", "He scored a header."], a: 0, why: "Paragraph 2." },
+        { q: "Why was Al Rayan's win surprising?", o: ["They hadn't won a game in five weeks.", "They were the league leaders.", "They played away from home in front of their rivals' fans after a long journey.", "They had no striker."], a: 0, why: "Paragraph 1." },
+        { q: "Who scored the first goal of the match?", o: ["Khalid Saeed of Al Noor", "Omar Haddad, with a shot from outside the penalty area", "The goalkeeper", "Maryam Al Ali"], a: 0, why: "Paragraph 2." },
+        { q: "What do we learn about Omar Haddad?", o: ["He came from the club's youth academy.", "He is the team captain and has played for the club for many seasons.", "He is 25 years old.", "He scored a header."], a: 0, why: "Paragraph 2." },
         { q: "When did Haddad score the winning goal?", o: ["In the 89th minute", "In the 12th minute", "Before half-time", "In extra time"], a: 0, why: "Paragraph 3." },
-        { q: "What does ‘tense’ mean in paragraph 3?", o: ["nervous and exciting", "boring", "relaxed", "short"], a: 0, why: "Full of tension." },
+        { q: "What does ‘tense’ mean in paragraph 3?", o: ["nervous and exciting", "boring", "relaxed and slow, with few chances to score", "short"], a: 0, why: "Full of tension." },
         { q: "How many points did Maryam Al Ali score?", o: ["24", "78", "65", "13"], a: 0, why: "Paragraph 4." },
-        { q: "What was special about this year's marathon?", o: ["It attracted a record number of runners.", "It was cancelled.", "An Emirati woman won.", "It was the first marathon."], a: 0, why: "Paragraph 5." },
+        { q: "What was special about this year's marathon?", o: ["It attracted a record number of runners.", "It was cancelled.", "An Emirati woman won the race and set a new world record.", "It was the first marathon."], a: 0, why: "Paragraph 5." },
         { q: "What did Hessa Al Mansoori achieve?", o: ["A new national record", "First place", "The fastest time overall", "A gold medal"], a: 0, why: "Paragraph 5." }
       ]
     },
@@ -280,14 +280,14 @@ window.T2_CHAPTERS.push({
         "Despite the debate, esports is becoming part of mainstream sport. Some universities offer esports scholarships, and esports events have been included in several international multi-sport competitions. For many young people, it has become not only a hobby but a possible career."
       ],
       qs: [
-        { q: "How has the global esports audience changed since 2015?", o: ["It has grown from about 200 million to over 600 million.", "It has fallen.", "It has stayed the same.", "It has doubled to 400 million."], a: 0, why: "Paragraph 2." },
+        { q: "How has the global esports audience changed since 2015?", o: ["It has grown from about 200 million to over 600 million.", "It has fallen.", "It has stayed the same.", "It has doubled from 300 million to 600 million, mainly because of viewers in Europe and America."], a: 0, why: "Paragraph 2." },
         { q: "What proportion of viewers are regular fans?", o: ["About half", "About a quarter", "Almost all", "Very few"], a: 0, why: "Paragraph 2." },
         { q: "Which region is one of the fastest-growing?", o: ["The Middle East", "Europe", "South America", "Antarctica"], a: 0, why: "Paragraph 2." },
         { q: "How long do many professional players practise each day?", o: ["8–10 hours", "1–2 hours", "15 hours", "30 minutes"], a: 0, why: "Paragraph 3." },
-        { q: "Who supports esports teams financially?", o: ["Sponsors such as technology and drinks companies", "Schools", "Governments only", "Spectators"], a: 0, why: "Paragraph 3." },
-        { q: "What health concern is mentioned?", o: ["A sedentary lifestyle and eye strain", "Broken bones", "Sunburn", "Hearing loss"], a: 0, why: "Paragraph 4." },
-        { q: "How have teams responded to health criticism?", o: ["By adding daily exercise to training", "By stopping tournaments", "By playing less", "By ignoring it"], a: 0, why: "Paragraph 4." },
-        { q: "What is the main idea of the last paragraph?", o: ["Esports is becoming part of mainstream sport.", "Esports will disappear.", "Universities ban esports.", "Esports is only a hobby."], a: 0, why: "Paragraph 5." }
+        { q: "Who supports esports teams financially?", o: ["Sponsors such as technology and drinks companies", "Schools", "Governments only, through special sports programmes for young people and universities", "Spectators"], a: 0, why: "Paragraph 3." },
+        { q: "What health concern is mentioned?", o: ["A sedentary lifestyle and eye strain", "Broken bones and injuries caused by playing for too many hours", "Sunburn", "Hearing loss"], a: 0, why: "Paragraph 4." },
+        { q: "How have teams responded to health criticism?", o: ["By adding daily exercise to training", "By stopping all tournaments until scientists can study the health effects of gaming", "By playing less", "By ignoring it"], a: 0, why: "Paragraph 4." },
+        { q: "What is the main idea of the last paragraph?", o: ["Esports is becoming part of mainstream sport.", "Esports will disappear.", "Universities have started to ban esports because students spend too much time playing.", "Esports is only a hobby."], a: 0, why: "Paragraph 5." }
       ]
     },
     {
@@ -300,14 +300,14 @@ window.T2_CHAPTERS.push({
         "I know that many people think extreme sports are irresponsible. I disagree. I believe that, with proper training and respect for nature, they teach courage and discipline better than any classroom. Wish me luck. I'll post again from the summit!"
       ],
       qs: [
-        { q: "Where is the writer writing the blog post?", o: ["In a mountain hut at 4,000 metres", "In her school library", "At home in Oman", "At the summit"], a: 0, why: "Paragraph 1." },
-        { q: "How did the writer discover climbing?", o: ["On an indoor climbing wall during a holiday", "At school", "From a friend's blog", "On television"], a: 0, why: "Paragraph 2." },
-        { q: "Which statement is an OPINION?", o: ["Climbing is the most complete sport there is.", "Mont Blanc is 4,808 metres high.", "She runs three times a week.", "The final section requires crampons."], a: 0, why: "‘In my opinion’." },
+        { q: "Where is the writer writing the blog post?", o: ["In a mountain hut at 4,000 metres", "In her school library", "At home in Oman, after returning from a family holiday in the mountains", "At the summit"], a: 0, why: "Paragraph 1." },
+        { q: "How did the writer discover climbing?", o: ["On an indoor climbing wall during a holiday", "At school", "From reading a friend's blog about climbing the highest mountains in Europe", "On television"], a: 0, why: "Paragraph 2." },
+        { q: "Which statement is an OPINION?", o: ["Climbing is the most complete sport there is.", "Mont Blanc is 4,808 metres high.", "She runs three times a week.", "The final section of the climb requires special equipment, including crampons and ropes."], a: 0, why: "‘In my opinion’." },
         { q: "Which statement is a FACT?", o: ["Mont Blanc is the highest mountain in Western Europe.", "Extreme sports teach courage better than any classroom.", "Climbing is the best sport.", "Classrooms are boring."], a: 0, why: "Can be checked." },
         { q: "Why are climbers often injured, according to the writer?", o: ["They are poorly prepared.", "Mountains are too high.", "Equipment is too expensive.", "They climb alone."], a: 0, why: "Paragraph 3." },
         { q: "What does the writer say about determination?", o: ["It means continuing despite fear.", "It means never feeling afraid.", "It is not important.", "It is only physical."], a: 0, why: "Paragraph 4." },
         { q: "The word ‘exhausted’ in paragraph 4 means…", o: ["extremely tired", "very excited", "slightly cold", "lost"], a: 0, why: "Extremely tired." },
-        { q: "What is the writer's attitude to extreme sports?", o: ["Positive, if done with training and respect", "Completely negative", "Uninterested", "Afraid"], a: 0, why: "Paragraph 5." }
+        { q: "What is the writer's attitude to extreme sports?", o: ["Positive, if done with training and respect", "Completely negative, because so many climbers are injured every year on the mountain", "Uninterested", "Afraid"], a: 0, why: "Paragraph 5." }
       ]
     }
   ],

@@ -270,14 +270,14 @@ window.T2_CHAPTERS.push({
         "Today I am studying engineering, and I coach a team of ten-year-olds on Saturday mornings. Last week, one of them complained about our passing drills. I smiled, and I heard myself say, \"The game is built on the boring parts.\" I did not achieve my childhood dream, but I gained something more valuable: the habits that will help me achieve the next one."
       ],
       qs: [
-        { q: "What was the writer's childhood ambition?", o: ["To become an engineer", "To play for the national football team", "To become a coach", "To study abroad"], a: 1, why: "Paragraph 1." },
-        { q: "How did the writer feel about the repeated drills at first?", o: ["Frustrated and bored", "Excited", "Proud", "Calm"], a: 0, why: "\"I thought I would scream.\"" },
-        { q: "What does Mr Saleh mean by ‘The game is built on the boring parts’?", o: ["Basic skills are the foundation of success.", "Football is a boring sport.", "Matches are less important than rest.", "Players should stop complaining."], a: 0, why: "The fundamentals matter most." },
-        { q: "How did the writer's view of Mr Saleh's criticism change?", o: ["From resentment to understanding it as respect", "From respect to anger", "It never changed", "From fear to boredom"], a: 0, why: "Paragraph 3." },
+        { q: "What was the writer's childhood ambition?", o: ["To become an engineer", "To play for the national football team", "To become a football coach who trains young children in his town", "To study abroad"], a: 1, why: "Paragraph 1." },
+        { q: "How did the writer feel about the repeated drills at first?", o: ["Frustrated and bored", "Excited", "Proud that he was improving faster than the other players", "Calm"], a: 0, why: "\"I thought I would scream.\"" },
+        { q: "What does Mr Saleh mean by ‘The game is built on the boring parts’?", o: ["Basic skills are the foundation of success.", "Football is a boring sport.", "Matches are less important than rest, so players should train less often.", "Players should stop complaining."], a: 0, why: "The fundamentals matter most." },
+        { q: "How did the writer's view of Mr Saleh's criticism change?", o: ["From resentment to understanding it as respect", "From respect to anger", "It never changed", "From fear of his coach to boredom with football and with training altogether"], a: 0, why: "Paragraph 3." },
         { q: "What ended the writer's hopes of a professional career?", o: ["A knee injury", "Poor grades", "His coach", "Lack of interest"], a: 0, why: "Paragraph 4." },
         { q: "Which word best describes the tone of the final paragraph?", o: ["reflective and positive", "bitter and angry", "humorous and careless", "anxious"], a: 0, why: "The writer looks back with gratitude." },
-        { q: "What does the writer imply by repeating Mr Saleh's words to his own team?", o: ["He has come to share his coach's beliefs.", "He wants to tease the children.", "He disagrees with Mr Saleh.", "He has forgotten his past."], a: 0, why: "He now teaches the same lesson." },
-        { q: "What is the writer's main message?", o: ["Failing to reach a dream can still teach valuable lessons.", "Children should not have ambitions.", "Coaches should never criticise.", "Football is more important than study."], a: 0, why: "Last paragraph." }
+        { q: "What does the writer imply by repeating Mr Saleh's words to his own team?", o: ["He has come to share his coach's beliefs.", "He wants to tease the children.", "He disagrees with Mr Saleh.", "He has forgotten how much he hated the drills when he was a young player himself."], a: 0, why: "He now teaches the same lesson." },
+        { q: "What is the writer's main message?", o: ["Failing to reach a dream can still teach valuable lessons.", "Children should not have ambitions.", "Coaches should never criticise.", "Football teaches more important lessons than any subject at school or university."], a: 0, why: "Last paragraph." }
       ]
     },
     {
@@ -290,12 +290,12 @@ window.T2_CHAPTERS.push({
         "Human activity is now testing these delicate balances. As sea ice retreats and habitats shrink, animals are forced to compete more intensely for less space. Some scientists warn that the loss of a single cooperative species could have catastrophic effects on many others. Understanding how animals compete and cooperate may therefore help us protect them, and remind us that working together is one of nature's most successful strategies."
       ],
       qs: [
-        { q: "What is the main point of the article?", o: ["Cooperation is as important as competition in nature.", "Penguins are the strongest animals.", "Competition no longer exists in nature.", "Coral reefs are disappearing."], a: 0, why: "Paragraph 1 states the main idea." },
-        { q: "Why do male emperor penguins huddle together?", o: ["To share heat and save energy", "To hunt fish", "To fight for territory", "To find mates"], a: 0, why: "Paragraph 2." },
+        { q: "What is the main point of the article?", o: ["Cooperation is as important as competition in nature.", "Penguins are the strongest animals.", "Competition no longer exists in nature because animals have learned to share resources.", "Coral reefs are disappearing."], a: 0, why: "Paragraph 1 states the main idea." },
+        { q: "Why do male emperor penguins huddle together?", o: ["To share heat and save energy", "To hunt fish", "To fight for territory", "To find mates and protect their territory from rival groups"], a: 0, why: "Paragraph 2." },
         { q: "How do penguins make the huddle fair?", o: ["They take turns on the cold edge.", "The strongest stay in the centre.", "They leave the group at night.", "Females protect the males."], a: 0, why: "Paragraph 2." },
-        { q: "How do oxpeckers and buffalo both benefit?", o: ["Buffalo are cleaned and birds are fed.", "Birds protect buffalo from lions.", "Buffalo carry birds to water.", "Both eat the same grass."], a: 0, why: "Paragraph 3." },
+        { q: "How do oxpeckers and buffalo both benefit?", o: ["Buffalo are cleaned and birds are fed.", "Birds protect buffalo from lions.", "Buffalo carry the birds to rivers, where both can find water and food.", "Both eat the same grass."], a: 0, why: "Paragraph 3." },
         { q: "The word ‘teem’ in paragraph 3 means…", o: ["be full of", "be empty of", "move away from", "fight with"], a: 0, why: "Reefs are full of life." },
-        { q: "According to paragraph 4, how can competition benefit an ecosystem?", o: ["It makes animals spread out and use different resources.", "It reduces the number of species.", "It ends cooperation.", "It makes animals migrate less."], a: 0, why: "Paragraph 4." },
+        { q: "According to paragraph 4, how can competition benefit an ecosystem?", o: ["It makes animals spread out and use different resources.", "It reduces the number of species.", "It ends cooperation.", "It makes animals migrate less often and stay in the same area for the whole year."], a: 0, why: "Paragraph 4." },
         { q: "What problem is described in the last paragraph?", o: ["Shrinking habitats increase competition.", "Animals are becoming too cooperative.", "Penguins are moving to warmer areas.", "Scientists disagree about penguins."], a: 0, why: "Paragraph 5." },
         { q: "What is the writer's attitude towards cooperation in nature?", o: ["admiring", "doubtful", "uninterested", "critical"], a: 0, why: "‘one of nature's most successful strategies’." }
       ]
@@ -310,14 +310,14 @@ window.T2_CHAPTERS.push({
         "Last year, the company reported a net profit of 1.4 billion dollars, a slight decrease from the year before. The chairman explained that the fall was partly due to investment in sustainability. \"Complying with environmental standards costs money in the short term,\" he said, \"but customers increasingly choose brands they can trust.\" Whether other global retailers follow this example remains to be seen."
       ],
       qs: [
-        { q: "What was the founder's original idea?", o: ["To sell affordable, well-designed furniture", "To build luxury hotels", "To sell wood to other companies", "To design kitchens only"], a: 0, why: "Paragraph 1." },
-        { q: "How many retail outlets does Homeline have today?", o: ["more than 450", "60", "1,965", "about 100"], a: 0, why: "Paragraph 1." },
-        { q: "What happened in the 1980s?", o: ["The company diversified and expanded abroad.", "The company closed its first store.", "The founder retired.", "Sales fell by half."], a: 0, why: "Paragraph 2." },
-        { q: "Why does the company use regional warehouses?", o: ["To reduce costs and respond quickly to demand", "To store old furniture", "To employ more staff", "To avoid paying taxes"], a: 0, why: "Paragraph 3." },
-        { q: "What criticism have environmental groups made?", o: ["Cheap furniture encourages people to throw items away.", "The furniture is too expensive.", "The stores are too small.", "The company sells too few products."], a: 0, why: "Paragraph 4." },
-        { q: "Which is one of Homeline's 2030 targets?", o: ["Power all stores with renewable energy", "Double its prices", "Close half its stores", "Stop selling kitchenware"], a: 0, why: "Paragraph 4." },
-        { q: "Why did net profit fall slightly last year, according to the chairman?", o: ["Investment in sustainability", "Fewer customers", "Higher taxes", "A fire in a warehouse"], a: 0, why: "Paragraph 5." },
-        { q: "What can we infer from the chairman's comment about customers?", o: ["Being responsible can be good for business in the long term.", "Customers do not care about the environment.", "Profits will never recover.", "The company will stop being green."], a: 0, why: "Customers choose brands they trust." }
+        { q: "What was the founder's original idea?", o: ["To sell affordable, well-designed furniture", "To build luxury hotels", "To sell high-quality wood to other furniture companies across the region", "To design kitchens only"], a: 0, why: "Paragraph 1." },
+        { q: "How many retail outlets does Homeline have today?", o: ["more than 450", "60", "1,965", "about 100, mostly in its home country"], a: 0, why: "Paragraph 1." },
+        { q: "What happened in the 1980s?", o: ["The company diversified and expanded abroad.", "The company closed its first store.", "The founder retired, and his children took control of the company's distribution.", "Sales fell by half."], a: 0, why: "Paragraph 2." },
+        { q: "Why does the company use regional warehouses?", o: ["To reduce costs and respond quickly to demand", "To store old furniture", "To employ more staff", "To avoid paying taxes in each country and to store unsold furniture for later sales"], a: 0, why: "Paragraph 3." },
+        { q: "What criticism have environmental groups made?", o: ["Cheap furniture encourages people to throw items away.", "The furniture is too expensive.", "The stores are too small to display all the products, so customers must order online.", "The company sells too few products."], a: 0, why: "Paragraph 4." },
+        { q: "Which is one of Homeline's 2030 targets?", o: ["Power all stores with renewable energy", "Double its prices", "Close half its stores", "Stop selling kitchenware and textiles to focus only on large furniture"], a: 0, why: "Paragraph 4." },
+        { q: "Why did net profit fall slightly last year, according to the chairman?", o: ["Investment in sustainability", "Fewer customers", "Higher taxes", "A fire in one of its largest regional warehouses"], a: 0, why: "Paragraph 5." },
+        { q: "What can we infer from the chairman's comment about customers?", o: ["Being responsible can be good for business in the long term.", "Customers do not care about the environment.", "Profits will never recover, so the company will have to close many of its outlets around the world.", "The company will stop being green."], a: 0, why: "Customers choose brands they trust." }
       ]
     }
   ],

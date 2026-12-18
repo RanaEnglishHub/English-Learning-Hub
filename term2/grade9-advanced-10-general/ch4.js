@@ -263,14 +263,14 @@ window.T2_CHAPTERS.push({
         "In the end, virtual communities are tools. Like any tool, they can be used well or badly. When we use them with respect and responsibility, they can connect us to the world and to each other."
       ],
       qs: [
-        { q: "What is the article mainly about?", o: ["How to become a famous gamer", "The advantages and disadvantages of virtual communities", "The history of the internet", "Why young people should stop using phones"], a: 1, why: "The article presents benefits, risks and advice." },
+        { q: "What is the article mainly about?", o: ["How to become a famous gamer", "The advantages and disadvantages of virtual communities", "The history of the internet", "Why young people should stop using phones and only meet friends in real life"], a: 1, why: "The article presents benefits, risks and advice." },
         { q: "According to paragraph 1, what brings members of a virtual community together?", o: ["Living in the same street", "A shared interest", "Going to the same school", "Being the same age"], a: 1, why: "They meet online because they share an interest." },
-        { q: "Which is NOT mentioned as an advantage of virtual communities?", o: ["They have no geographical limits", "They offer study resources", "They help shy students feel they belong", "They are always free of false information"], a: 3, why: "Paragraph 3 says some users spread false information." },
-        { q: "The word “geographical” in paragraph 2 refers to…", o: ["places and distance", "school subjects", "personal feelings", "computer games"], a: 0, why: "No geographical limits = distance and location don't matter." },
-        { q: "Why do some people behave unkindly online, according to the article?", o: ["They think nobody can see them", "They are tired", "They are paid to do it", "They don't understand English"], a: 0, why: "Paragraph 3: they think nobody can see them." },
-        { q: "What is the main idea of paragraph 4?", o: ["Advice for staying safe online", "The dangers of gaming", "How to make friends in Japan", "Why social media is useless"], a: 0, why: "It lists safety tips." },
-        { q: "What does the writer mean by “virtual communities are tools”?", o: ["They are only for building things", "Their effect depends on how we use them", "They are always dangerous", "They will replace real communities"], a: 1, why: "Tools can be used well or badly." },
-        { q: "What is the writer's overall attitude to virtual communities?", o: ["Completely negative", "Balanced: useful if used responsibly", "Not interested", "Completely positive with no risks"], a: 1, why: "The writer shows both sides and ends positively with conditions." }
+        { q: "Which is NOT mentioned as an advantage of virtual communities?", o: ["They have no geographical limits", "They offer study resources", "They help shy or different students to feel that they finally belong somewhere", "They are always free of false information"], a: 3, why: "Paragraph 3 says some users spread false information." },
+        { q: "The word “geographical” in paragraph 2 refers to…", o: ["places and distance", "school subjects", "personal feelings and emotions shared with other members", "computer games"], a: 0, why: "No geographical limits = distance and location don't matter." },
+        { q: "Why do some people behave unkindly online, according to the article?", o: ["They think nobody can see them", "They are tired", "They are paid to do it", "They don't understand the language well and misread messages"], a: 0, why: "Paragraph 3: they think nobody can see them." },
+        { q: "What is the main idea of paragraph 4?", o: ["Advice for staying safe online", "The dangers of gaming", "How to make friends with students in Japan or Brazil", "Why social media is useless"], a: 0, why: "It lists safety tips." },
+        { q: "What does the writer mean by “virtual communities are tools”?", o: ["They are only for building things", "Their effect depends on how we use them", "They are always dangerous", "They will soon replace all real-life communities in towns and cities"], a: 1, why: "Tools can be used well or badly." },
+        { q: "What is the writer's overall attitude to virtual communities?", o: ["Completely negative", "Balanced: useful if used responsibly", "Not interested", "Completely positive, because the benefits are greater than any possible risks"], a: 1, why: "The writer shows both sides and ends positively with conditions." }
       ]
     },
     {
@@ -283,14 +283,14 @@ window.T2_CHAPTERS.push({
         "Last Saturday, after a year of trying, I finally beat Uncle Saeed at chess. He shook my hand and said, “Now you are ready to teach the next volunteer.” I think I know what my next project will be."
       ],
       qs: [
-        { q: "How did the writer feel about life before volunteering?", o: ["Excited and busy", "Bored and a little lonely", "Angry with friends", "Too tired to go out"], a: 1, why: "Paragraph 1: “I often felt bored and a bit lonely.”" },
+        { q: "How did the writer feel about life before volunteering?", o: ["Excited and busy", "Bored and a little lonely", "Angry with friends", "Too tired to go out after a busy week at school"], a: 1, why: "Paragraph 1: “I often felt bored and a bit lonely.”" },
         { q: "Why did the writer first agree to help at the centre?", o: ["To win a chess prize", "Because there was no excuse", "To earn money", "Because a teacher made them"], a: 1, why: "“Mostly because I couldn't think of an excuse.”" },
         { q: "What was the writer doing when Uncle Saeed arrived?", o: ["Playing chess", "Setting up chairs", "Making a video call", "Cooking"], a: 1, why: "Past continuous: “I was setting up chairs…”" },
         { q: "What can we infer about Uncle Saeed?", o: ["He is a very good chess player", "He dislikes young people", "He is the writer's grandfather", "He is a social worker"], a: 0, why: "The writer needed a whole year to beat him." },
-        { q: "How did the writer help the residents?", o: ["By teaching them to make video calls", "By repairing fishing boats", "By cooking every day", "By driving them to the harbour"], a: 0, why: "Paragraph 3 mentions teaching video calls." },
-        { q: "Which statement about the writer's online life is true?", o: ["They deleted all social media", "They used it to connect young volunteers", "They stopped talking to online friends", "They never used it again"], a: 1, why: "They started a group chat for volunteers." },
-        { q: "What does “gradually” mean in paragraph 3?", o: ["suddenly", "slowly, over time", "never", "angrily"], a: 1, why: "Gradually = little by little." },
-        { q: "What will the writer probably do next?", o: ["Stop volunteering", "Teach chess to a new volunteer", "Move to another country", "Become a fisherman"], a: 1, why: "Uncle Saeed says “Now you are ready to teach the next volunteer.”" }
+        { q: "How did the writer help the residents?", o: ["By teaching them to make video calls", "By repairing fishing boats", "By cooking every day", "By driving them to the harbour to visit the old fishing boats"], a: 0, why: "Paragraph 3 mentions teaching video calls." },
+        { q: "Which statement about the writer's online life is true?", o: ["They deleted all social media", "They used it to connect young volunteers", "They stopped talking to their online friends and closed their group chats", "They never used it again"], a: 1, why: "They started a group chat for volunteers." },
+        { q: "What does “gradually” mean in paragraph 3?", o: ["suddenly and without any warning", "slowly, over time", "never", "angrily"], a: 1, why: "Gradually = little by little." },
+        { q: "What will the writer probably do next?", o: ["Stop volunteering", "Teach chess to a new volunteer", "Move to another country to study medicine like her aunt", "Become a fisherman"], a: 1, why: "Uncle Saeed says “Now you are ready to teach the next volunteer.”" }
       ]
     },
     {
@@ -303,14 +303,14 @@ window.T2_CHAPTERS.push({
         "Finally, remember that you can be a source of help as well. Listening to a classmate who is having a bad day, or volunteering at a community centre, makes your community stronger. When people support one another, everyone feels that they belong."
       ],
       qs: [
-        { q: "What is the main purpose of the guide?", o: ["To tell teenagers where they can find help", "To advertise a counseling company", "To describe a school timetable", "To explain how to become a doctor"], a: 0, why: "Paragraph 1 states the purpose." },
-        { q: "According to the guide, asking for help is…", o: ["a sign of weakness", "an important life skill", "only for adults", "unnecessary"], a: 1, why: "Paragraph 1." },
-        { q: "What advice does the writer give about talking to family?", o: ["Choose a calm moment and explain your feelings.", "Only talk to them by text.", "Never talk about problems at home.", "Wait until you are angry."], a: 0, why: "Paragraph 2." },
+        { q: "What is the main purpose of the guide?", o: ["To tell teenagers where they can find help", "To advertise a counseling company", "To describe a school timetable", "To explain how to become a doctor, nurse or social worker in the community"], a: 0, why: "Paragraph 1 states the purpose." },
+        { q: "According to the guide, asking for help is…", o: ["a sign of weakness", "an important life skill", "only for adults who have serious problems at work", "unnecessary"], a: 1, why: "Paragraph 1." },
+        { q: "What advice does the writer give about talking to family?", o: ["Choose a calm moment and explain your feelings.", "Only talk to them by text.", "Never talk about problems at home, because parents will not understand.", "Wait until you are angry."], a: 0, why: "Paragraph 2." },
         { q: "Who gives confidential advice at school?", o: ["The canteen staff", "The school counselor", "The bus driver", "Classmates"], a: 1, why: "Paragraph 3." },
-        { q: "What should you do if someone bullies you online?", o: ["Ignore it forever", "Report it to a trusted adult immediately", "Bully them back", "Delete your account only"], a: 1, why: "Paragraph 3." },
+        { q: "What should you do if someone bullies you online?", o: ["Ignore it forever", "Report it to a trusted adult immediately", "Bully them back", "Delete your account and never use social media again"], a: 1, why: "Paragraph 3." },
         { q: "Who supports families facing difficulties?", o: ["social workers", "landmarks", "shop owners", "athletes"], a: 0, why: "Paragraph 4." },
         { q: "The word ‘confidential’ in paragraph 3 means…", o: ["kept private", "very loud", "expensive", "written in a book"], a: 0, why: "Confidential advice is kept private." },
-        { q: "What is the message of the last paragraph?", o: ["Teenagers can also help others and build community.", "Only adults can help.", "Volunteering is a waste of time.", "Communities do not need young people."], a: 0, why: "‘You can be a source of help as well.’" }
+        { q: "What is the message of the last paragraph?", o: ["Teenagers can also help others and build community.", "Only adults can help.", "Volunteering is a waste of time.", "Communities do not really need young people, because adults already provide help."], a: 0, why: "‘You can be a source of help as well.’" }
       ]
     }
   ],

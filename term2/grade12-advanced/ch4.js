@@ -299,14 +299,14 @@ window.T2_CHAPTERS.push({
         "Experts agree that there is no single answer. What matters most is that families can choose the arrangement that fits their needs, and that responsibility for children is shared — between parents, and between families, employers and the wider community."
       ],
       qs: [
-        { q: "What is the main idea of the article?", o: ["Families now use a range of childcare solutions as family roles change.", "Grandparents should always look after children.", "Day-care centres are too expensive.", "Fathers no longer work."], a: 0, why: "The article describes the changing pattern and several options." },
-        { q: "How was the traditional family pattern described?", o: ["The father worked and the mother stayed at home.", "Both parents worked full time.", "Children were raised in day-care.", "Grandparents were the breadwinners."], a: 0, why: "Paragraph 1." },
+        { q: "What is the main idea of the article?", o: ["Families now use a range of childcare solutions as family roles change.", "Grandparents should always look after children because day-care is too expensive for most households.", "Day-care centres are too expensive.", "Fathers no longer work."], a: 0, why: "The article describes the changing pattern and several options." },
+        { q: "How was the traditional family pattern described?", o: ["The father worked and the mother stayed at home.", "Both parents worked full time.", "Children were raised in day-care.", "Grandparents were the breadwinners while both parents raised the children at home."], a: 0, why: "Paragraph 1." },
         { q: "What is one disadvantage of relying on grandparents?", o: ["It can be a heavy burden for them.", "Children dislike their grandparents.", "It is very expensive.", "Grandparents have no experience."], a: 0, why: "Paragraph 2." },
         { q: "What is the main disadvantage of day-care centres?", o: ["Cost", "Lack of activities", "Untrained staff", "Distance from home"], a: 0, why: "Paragraph 3." },
-        { q: "The word ‘subsidised’ in paragraph 3 means…", o: ["partly paid for by someone else", "completely free", "very expensive", "closed"], a: 0, why: "Paid partly by government or employer." },
+        { q: "The word ‘subsidised’ in paragraph 3 means…", o: ["partly paid for by someone else", "completely free for all families, whatever their income", "very expensive", "closed"], a: 0, why: "Paid partly by government or employer." },
         { q: "Which employer solution is NOT mentioned?", o: ["Longer holidays", "Flextime", "Job sharing", "On-site day-care"], a: 0, why: "Paragraph 4 lists the others." },
-        { q: "Why do companies with family-friendly policies report lower absenteeism?", o: ["Employees no longer have to choose between family and career.", "Employees are paid more.", "Managers are stricter.", "Staff work longer hours."], a: 0, why: "Paragraph 4." },
-        { q: "What is the experts' conclusion?", o: ["Families need choice, and responsibility should be shared.", "Day-care is the only solution.", "Mothers should stay at home.", "Employers should not be involved."], a: 0, why: "Paragraph 5." }
+        { q: "Why do companies with family-friendly policies report lower absenteeism?", o: ["Employees no longer have to choose between family and career.", "Employees are paid more.", "Managers are stricter about attendance and check employees' working hours every day.", "Staff work longer hours."], a: 0, why: "Paragraph 4." },
+        { q: "What is the experts' conclusion?", o: ["Families need choice, and responsibility should be shared.", "Day-care is the only solution.", "Mothers should stay at home while children are young, and fathers should be the only breadwinners.", "Employers should not be involved."], a: 0, why: "Paragraph 5." }
       ]
     },
     {
@@ -319,14 +319,14 @@ window.T2_CHAPTERS.push({
         "That evening, the brothers sat on the roof as they used to when they were younger. Omar apologised for the days of silence, and Zayed admitted that he should have told the truth about the boot immediately. Their apology was mutual, and so was the relief. Their mother, watching from the kitchen window, smiled for the first time that week. Omar never found out what had happened to the boot, and he realised that it no longer mattered."
       ],
       qs: [
-        { q: "Why had the brothers stopped speaking?", o: ["A quarrel about a lost football boot", "Zayed broke Omar's phone", "Their mother punished them", "Omar moved to another city"], a: 0, why: "Paragraph 1." },
-        { q: "What does ‘brooding silence’ suggest about Omar?", o: ["He was quietly upset and thinking about the quarrel.", "He was happy and relaxed.", "He was asleep.", "He was busy studying."], a: 0, why: "Brooding = silently upset." },
-        { q: "Why did Omar feel despondent in the storeroom?", o: ["He was trapped and nobody knew where he was.", "He had lost the boot.", "He was hungry.", "He was afraid of his grandfather."], a: 0, why: "Paragraph 2." },
-        { q: "What can we infer from Zayed's actions in paragraph 3?", o: ["He still cared about his brother despite the quarrel.", "He wanted to punish Omar.", "He was looking for the boot.", "He did not know Omar was inside."], a: 0, why: "He helped without mentioning the quarrel." },
-        { q: "How did Zayed know something was wrong?", o: ["Omar's bike was outside and he had missed dinner.", "Their mother told him.", "He heard Omar shouting.", "Omar sent him a message."], a: 0, why: "Paragraph 4." },
+        { q: "Why had the brothers stopped speaking?", o: ["A quarrel about a lost football boot", "Zayed broke Omar's phone", "Their mother punished them", "Omar had moved to another city for university and rarely came home"], a: 0, why: "Paragraph 1." },
+        { q: "What does ‘brooding silence’ suggest about Omar?", o: ["He was quietly upset and thinking about the quarrel.", "He was happy and relaxed.", "He was asleep.", "He was busy studying and did not want anyone to disturb him in the evenings."], a: 0, why: "Brooding = silently upset." },
+        { q: "Why did Omar feel despondent in the storeroom?", o: ["He was trapped and nobody knew where he was.", "He had lost the boot.", "He was hungry.", "He was afraid that his grandfather would be angry that he had gone into the storeroom alone."], a: 0, why: "Paragraph 2." },
+        { q: "What can we infer from Zayed's actions in paragraph 3?", o: ["He still cared about his brother despite the quarrel.", "He wanted to punish Omar.", "He was looking for the lost boot so that he could finally return it to Omar.", "He did not know Omar was inside."], a: 0, why: "He helped without mentioning the quarrel." },
+        { q: "How did Zayed know something was wrong?", o: ["Omar's bike was outside and he had missed dinner.", "Their mother told him.", "He heard Omar shouting.", "Omar sent him a message from his phone asking for help with the jammed lock."], a: 0, why: "Paragraph 4." },
         { q: "What does ‘their apology was mutual’ mean?", o: ["Both brothers apologised.", "Only Omar apologised.", "Their mother apologised.", "Nobody apologised."], a: 0, why: "Mutual = shared by both." },
-        { q: "How does Omar change during the story?", o: ["From resentful and silent to grateful and reconciled", "From happy to angry", "He does not change.", "From brave to frightened"], a: 0, why: "His attitude changes after Zayed helps him." },
-        { q: "What is the main message of the story?", o: ["Family bonds are more important than small disagreements.", "Never borrow football boots.", "Storerooms are dangerous.", "Younger brothers are always right."], a: 0, why: "‘It no longer mattered.’" }
+        { q: "How does Omar change during the story?", o: ["From resentful and silent to grateful and reconciled", "From happy to angry", "He does not change.", "From brave and confident to frightened and unwilling to forgive his brother"], a: 0, why: "His attitude changes after Zayed helps him." },
+        { q: "What is the main message of the story?", o: ["Family bonds are more important than small disagreements.", "Never borrow things from your brothers and sisters, because it always causes arguments.", "Storerooms are dangerous.", "Younger brothers are always right."], a: 0, why: "‘It no longer mattered.’" }
       ]
     },
     {
@@ -339,14 +339,14 @@ window.T2_CHAPTERS.push({
         "In conclusion, achieving a healthy work-life balance is a shared responsibility. While individuals must make wise choices, employers and governments play an essential role in creating conditions that allow people to succeed at work without sacrificing their health, independence or family life."
       ],
       qs: [
-        { q: "What is the purpose of the final sentence of paragraph 1?", o: ["It is a thesis statement that previews the essay's structure.", "It gives an example.", "It tells a story.", "It presents a counterargument."], a: 0, why: "It previews causes, effects and solutions." },
-        { q: "How is the essay organised?", o: ["Introduction → causes → effects → solutions → conclusion", "A story in time order", "Arguments for → arguments against", "Problem → personal opinion only"], a: 0, why: "One function per paragraph." },
+        { q: "What is the purpose of the final sentence of paragraph 1?", o: ["It is a thesis statement that previews the essay's structure.", "It gives an example.", "It tells a story.", "It presents a counterargument against working long hours in competitive careers."], a: 0, why: "It previews causes, effects and solutions." },
+        { q: "How is the essay organised?", o: ["Introduction → causes → effects → solutions → conclusion", "A story in time order", "Arguments for → arguments against", "Problem → the writer's personal experience → advice to young professionals"], a: 0, why: "One function per paragraph." },
         { q: "Which TWO kinds of causes does paragraph 2 describe?", o: ["Technological and cultural", "Financial and political", "Medical and legal", "Historical and geographical"], a: 0, why: "Topic sentence of paragraph 2." },
-        { q: "The word ‘counterparts’ in paragraph 2 refers to…", o: ["people in similar jobs", "family members", "managers", "customers"], a: 0, why: "People with the same role." },
-        { q: "According to paragraph 3, how can work affect self-worth?", o: ["People may judge their value only by career success.", "Work always increases confidence.", "It has no effect.", "It makes people value family more."], a: 0, why: "Paragraph 3." },
-        { q: "Which solution is suggested for individuals?", o: ["Switching off work notifications in the evening", "Working at weekends", "Changing jobs every year", "Avoiding family meals"], a: 0, why: "Paragraph 4." },
-        { q: "What is the ‘right to disconnect’?", o: ["A law that protects workers from work contact outside hours", "A type of internet connection", "A holiday", "A job-sharing scheme"], a: 0, why: "Inferred from paragraph 4." },
-        { q: "What is the writer's main conclusion?", o: ["Work-life balance is a shared responsibility.", "Technology should be banned.", "Only employers are responsible.", "Long hours are necessary for success."], a: 0, why: "Paragraph 5." }
+        { q: "The word ‘counterparts’ in paragraph 2 refers to…", o: ["people in similar jobs", "family members who also work long hours", "managers", "customers"], a: 0, why: "People with the same role." },
+        { q: "According to paragraph 3, how can work affect self-worth?", o: ["People may judge their value only by career success.", "Work always increases confidence.", "It has no effect.", "It makes people value their families more, because they spend less time with them."], a: 0, why: "Paragraph 3." },
+        { q: "Which solution is suggested for individuals?", o: ["Switching off work notifications in the evening", "Working at weekends", "Changing jobs every year until they find a company that offers flextime and job sharing", "Avoiding family meals"], a: 0, why: "Paragraph 4." },
+        { q: "What is the ‘right to disconnect’?", o: ["A law that protects workers from work contact outside hours", "A type of internet connection", "A holiday", "A job-sharing scheme that allows two parents to divide one full-time position fairly"], a: 0, why: "Inferred from paragraph 4." },
+        { q: "What is the writer's main conclusion?", o: ["Work-life balance is a shared responsibility.", "Technology should be banned.", "Only employers are responsible, because individuals cannot change the way companies work.", "Long hours are necessary for success."], a: 0, why: "Paragraph 5." }
       ]
     }
   ],

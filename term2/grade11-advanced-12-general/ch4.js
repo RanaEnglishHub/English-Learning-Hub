@@ -264,13 +264,13 @@ window.T2_CHAPTERS.push({
         "Misunderstandings like these have the potential to damage business deals and friendships. Experts therefore advise travellers to observe how local people behave, to ask polite questions and, above all, to stay open-minded. In a connected world where people from many cultures live and work harmoniously side by side, understanding body language is a valuable skill."
       ],
       qs: [
-        { q: "What is the main idea of the article?", o: ["Body language differs between cultures and can cause misunderstandings.", "Smiling is universal.", "Travellers should learn grammar.", "Gestures are the same everywhere."], a: 0, why: "Paragraph 1 and throughout." },
-        { q: "In many Western countries, what does eye contact show?", o: ["Honesty and confidence", "Disrespect", "Anger", "Shyness"], a: 0, why: "Paragraph 2." },
-        { q: "Why might a visitor appear rude in parts of East Asia?", o: ["By staring directly at an older person", "By lowering their eyes", "By smiling", "By speaking quietly"], a: 0, why: "Paragraph 2." },
-        { q: "Which gesture can be disrespectful in the Arab world?", o: ["Showing the soles of your feet", "Shaking hands", "Smiling", "Nodding"], a: 0, why: "Paragraph 3." },
-        { q: "What is surprising about nodding in Bulgaria?", o: ["Its meaning may be reversed.", "It is never used.", "It means hello.", "It is offensive."], a: 0, why: "Paragraph 3." },
-        { q: "The word ‘affectionate’ in paragraph 4 means…", o: ["showing warmth and care", "angry", "formal", "distant"], a: 0, why: "Warm." },
-        { q: "Which advice do experts give travellers?", o: ["Observe locals, ask questions and stay open-minded.", "Avoid talking to locals.", "Use only your own gestures.", "Never make eye contact."], a: 0, why: "Paragraph 5." },
+        { q: "What is the main idea of the article?", o: ["Body language differs between cultures and can cause misunderstandings.", "Smiling is universal.", "Travellers should learn grammar.", "Gestures are the same everywhere, but eye contact and personal space differ greatly from country to country."], a: 0, why: "Paragraph 1 and throughout." },
+        { q: "In many Western countries, what does eye contact show?", o: ["Honesty and confidence", "Disrespect", "Anger", "Shyness and respect for older people"], a: 0, why: "Paragraph 2." },
+        { q: "Why might a visitor appear rude in parts of East Asia?", o: ["By staring directly at an older person", "By lowering their eyes", "By smiling", "By speaking too quietly when meeting older people for the first time"], a: 0, why: "Paragraph 2." },
+        { q: "Which gesture can be disrespectful in the Arab world?", o: ["Showing the soles of your feet", "Shaking hands with someone you have just met at a business meeting", "Smiling", "Nodding"], a: 0, why: "Paragraph 3." },
+        { q: "What is surprising about nodding in Bulgaria?", o: ["Its meaning may be reversed.", "It is never used.", "It means hello.", "It is considered offensive and should never be used."], a: 0, why: "Paragraph 3." },
+        { q: "The word ‘affectionate’ in paragraph 4 means…", o: ["showing warmth and care", "angry", "formal and respectful towards older people", "distant"], a: 0, why: "Warm." },
+        { q: "Which advice do experts give travellers?", o: ["Observe locals, ask questions and stay open-minded.", "Avoid talking to locals.", "Use only the gestures from your own culture, so that people know where you are from.", "Never make eye contact."], a: 0, why: "Paragraph 5." },
         { q: "What is the writer's attitude towards understanding body language?", o: ["It is a valuable skill.", "It is unimportant.", "It is impossible.", "It is only for business."], a: 0, why: "Last sentence." }
       ]
     },
@@ -284,13 +284,13 @@ window.T2_CHAPTERS.push({
         "In my view, the answer is not to reject globalisation, but to balance it. Governments can support farmers who grow traditional crops, schools can teach young people about their culinary heritage, and consumers can choose local, seasonal food when possible. If we act now, the world's menu can remain both global and gloriously varied."
       ],
       qs: [
-        { q: "What question does the article raise?", o: ["Whether the world is losing food diversity", "Whether burgers are healthy", "Which city has the best malls", "Why coffee is popular"], a: 0, why: "Paragraph 1." },
-        { q: "Which is a benefit of globalisation mentioned in paragraph 2?", o: ["Food is available all year round.", "Prices always fall.", "Everyone eats the same food.", "Farmers earn more."], a: 0, why: "Paragraph 2." },
-        { q: "How much of the world's food comes from twelve plants and five animal species?", o: ["Three-quarters", "Half", "A quarter", "All of it"], a: 0, why: "Paragraph 3." },
-        { q: "Why does crop diversity matter?", o: ["Diverse crops resist disease and climate change better.", "They taste sweeter.", "They are cheaper.", "They grow faster."], a: 0, why: "Paragraph 3." },
-        { q: "The word ‘endangered’ in paragraph 3 means…", o: ["at risk of disappearing", "very popular", "newly discovered", "expensive"], a: 0, why: "At risk." },
-        { q: "What health concern is linked to the global diet?", o: ["More sugar, salt and fat and fewer nutrients", "Too many vegetables", "Too much water", "Lack of protein only"], a: 0, why: "Paragraph 4." },
-        { q: "What is the writer's opinion?", o: ["Globalisation should be balanced, not rejected.", "Globalisation should be stopped.", "Traditional food is unimportant.", "Consumers cannot make a difference."], a: 0, why: "Paragraph 5." },
+        { q: "What question does the article raise?", o: ["Whether the world is losing food diversity", "Whether burgers are healthy", "Which city has the best malls and the widest choice of international restaurants", "Why coffee is popular"], a: 0, why: "Paragraph 1." },
+        { q: "Which is a benefit of globalisation mentioned in paragraph 2?", o: ["Food is available all year round.", "Prices always fall.", "Everyone eats the same food.", "Farmers in every country now earn much more money than before."], a: 0, why: "Paragraph 2." },
+        { q: "How much of the world's food comes from twelve plants and five animal species?", o: ["Three-quarters", "Half", "A quarter, with the rest coming from local traditional crops", "All of it"], a: 0, why: "Paragraph 3." },
+        { q: "Why does crop diversity matter?", o: ["Diverse crops resist disease and climate change better.", "They taste sweeter and contain more nutrients than modern high-yield crops.", "They are cheaper.", "They grow faster."], a: 0, why: "Paragraph 3." },
+        { q: "The word ‘endangered’ in paragraph 3 means…", o: ["at risk of disappearing", "very popular", "newly discovered by farmers and scientists in remote regions", "expensive"], a: 0, why: "At risk." },
+        { q: "What health concern is linked to the global diet?", o: ["More sugar, salt and fat and fewer nutrients", "Too many vegetables", "Too much water", "A lack of protein because people eat fewer livestock breeds than before"], a: 0, why: "Paragraph 4." },
+        { q: "What is the writer's opinion?", o: ["Globalisation should be balanced, not rejected.", "Globalisation should be stopped, and countries should only eat food grown by their own farmers.", "Traditional food is unimportant.", "Consumers cannot make a difference."], a: 0, why: "Paragraph 5." },
         { q: "Which sentence from the text is an OPINION?", o: ["\"The answer is not to reject globalisation, but to balance it.\"", "\"Three-quarters of the world's food comes from twelve plants.\"", "\"International trade allows fruit to be available all year.\"", "\"Rising rates of diabetes have been linked to this change.\""], a: 0, why: "Introduced by ‘In my view’." }
       ]
     },
@@ -306,12 +306,12 @@ window.T2_CHAPTERS.push({
       qs: [
         { q: "How many families lived in the village when Saeed was a boy?", o: ["About forty", "About four hundred", "Four", "Several thousand"], a: 0, why: "Paragraph 1." },
         { q: "What did most villagers use to do for a living?", o: ["Fish or grow dates", "Work in hotels", "Work in the city", "Teach"], a: 0, why: "Paragraph 1." },
-        { q: "What does ‘nobody was ever alone’ suggest about the old village?", o: ["The community was close and supportive.", "There were too many people.", "Everyone lived in one house.", "People were never at home."], a: 0, why: "Inference." },
+        { q: "What does ‘nobody was ever alone’ suggest about the old village?", o: ["The community was close and supportive.", "There were too many people.", "Everyone lived together in one large house near the harbour.", "People were never at home."], a: 0, why: "Inference." },
         { q: "What caused the biggest changes?", o: ["A new road to the city", "A storm", "A new mosque", "Tourists from Europe"], a: 0, why: "Paragraph 3." },
-        { q: "Why were some houses abandoned?", o: ["Young people moved to the city for work.", "They were destroyed by the sea.", "The government bought them.", "Tourists bought them."], a: 0, why: "Paragraph 3." },
-        { q: "What is Saeed proud of?", o: ["Improvements in health care and education", "The number of tourists", "Football teams", "New shops"], a: 0, why: "Paragraph 4." },
-        { q: "What does Saeed's joke about footballers show?", o: ["People know more about the wider world than their own neighbours.", "He loves football.", "Footballers live in the village.", "He dislikes Europe."], a: 0, why: "Paragraph 4." },
-        { q: "What does Saeed mean by ‘the village will keep its soul, even if it changes its face’?", o: ["Its identity can survive even if it looks different.", "The village will be destroyed.", "Buildings matter more than people.", "Nothing will change."], a: 0, why: "Paragraph 5." }
+        { q: "Why were some houses abandoned?", o: ["Young people moved to the city for work.", "They were badly damaged by storms from the sea and were too expensive to repair.", "The government bought them.", "Tourists bought them."], a: 0, why: "Paragraph 3." },
+        { q: "What is Saeed proud of?", o: ["Improvements in health care and education", "The large number of tourists who now visit the historic mosque and beaches", "Football teams", "New shops"], a: 0, why: "Paragraph 4." },
+        { q: "What does Saeed's joke about footballers show?", o: ["People know more about the wider world than their own neighbours.", "He loves football.", "Footballers live in the village.", "He dislikes European football and thinks young people should support local teams instead."], a: 0, why: "Paragraph 4." },
+        { q: "What does Saeed mean by ‘the village will keep its soul, even if it changes its face’?", o: ["Its identity can survive even if it looks different.", "The village will be destroyed.", "The old buildings matter more than the people, so they must all be restored as museums.", "Nothing will change."], a: 0, why: "Paragraph 5." }
       ]
     }
   ],

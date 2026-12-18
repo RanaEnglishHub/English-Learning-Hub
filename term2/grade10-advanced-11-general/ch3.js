@@ -322,13 +322,13 @@ window.T2_CHAPTERS.push({
       ],
       qs: [
         { q: "How did people usually keep in touch with distant friends in the past?", o: ["By writing letters", "By video calls", "Through social media", "They didn't"], a: 0, why: "Paragraph 1." },
-        { q: "Which is an advantage of digital friendship?", o: ["Shy students may find it easier to start friendships.", "Messages are never misunderstood.", "Followers show true friendship.", "It replaces family time."], a: 0, why: "Paragraph 2." },
-        { q: "According to researchers, what does a large number of followers show?", o: ["Very little about relationship quality", "That someone is popular and happy", "That someone is lonely", "That someone is trustworthy"], a: 0, why: "Paragraph 3." },
-        { q: "Why can online friendships remain superficial?", o: ["People mainly share their best moments.", "People never post photos.", "Messages are too long.", "Friends live nearby."], a: 0, why: "Paragraph 3." },
-        { q: "Why do conflicts grow quickly online?", o: ["Messages lack tone of voice and body language.", "People type too slowly.", "Apps are expensive.", "Friends live far away."], a: 0, why: "Paragraph 3." },
-        { q: "What surprising finding is reported in paragraph 4?", o: ["Heavy online users are more likely to feel isolated.", "Online users have more real friends.", "Teenagers prefer letters.", "Video calls cause stress."], a: 0, why: "Paragraph 4." },
+        { q: "Which is an advantage of digital friendship?", o: ["Shy students may find it easier to start friendships.", "Messages are never misunderstood.", "The number of followers shows how many true friends a person really has.", "It replaces family time."], a: 0, why: "Paragraph 2." },
+        { q: "According to researchers, what does a large number of followers show?", o: ["Very little about relationship quality", "That someone is popular, happy and has many close friendships in real life", "That someone is lonely", "That someone is trustworthy"], a: 0, why: "Paragraph 3." },
+        { q: "Why can online friendships remain superficial?", o: ["People mainly share their best moments.", "People never post photos.", "Messages are too long.", "Friends live nearby, so they never need to share anything important online."], a: 0, why: "Paragraph 3." },
+        { q: "Why do conflicts grow quickly online?", o: ["Messages lack tone of voice and body language.", "People type too slowly.", "Apps are expensive, so people get angry when they have to pay for messages.", "Friends live far away."], a: 0, why: "Paragraph 3." },
+        { q: "What surprising finding is reported in paragraph 4?", o: ["Heavy online users are more likely to feel isolated.", "Teenagers who spend hours online have more real-life friends than those who do not.", "Teenagers prefer letters.", "Video calls cause stress."], a: 0, why: "Paragraph 4." },
         { q: "What does ‘it’ refer to in ‘as long as it supports… real-life contact’?", o: ["technology", "friendship", "the answer", "contact"], a: 0, why: "Referencing." },
-        { q: "What is the writer's conclusion?", o: ["Technology should support, not replace, real-life friendship.", "Social media should be banned.", "Online friends are better.", "Letters are the best way to communicate."], a: 0, why: "Paragraph 5." }
+        { q: "What is the writer's conclusion?", o: ["Technology should support, not replace, real-life friendship.", "Social media should be banned for teenagers until they are old enough to use it safely.", "Online friends are better.", "Letters are the best way to communicate."], a: 0, why: "Paragraph 5." }
       ]
     },
     {
@@ -342,13 +342,13 @@ window.T2_CHAPTERS.push({
       ],
       qs: [
         { q: "How did the writer feel on her first day?", o: ["Lost and lonely", "Excited and confident", "Angry", "Bored"], a: 0, why: "Paragraph 1." },
-        { q: "Why did she pretend to read a book?", o: ["So that nobody would notice her", "She had homework", "She loved the canteen", "Her teacher asked her to"], a: 0, why: "Paragraph 1." },
+        { q: "Why did she pretend to read a book?", o: ["So that nobody would notice her", "She had homework", "She loved the canteen", "Her English teacher had asked the whole class to read a novel at lunchtime"], a: 0, why: "Paragraph 1." },
         { q: "What started the conversation on the bus?", o: ["Shamma noticed the writer's book.", "The bus driver introduced them.", "They were in the same family.", "The writer asked for directions."], a: 0, why: "Paragraph 2." },
-        { q: "What does ‘her eyes lit up’ suggest about Shamma?", o: ["She was suddenly excited.", "She was tired.", "She was angry.", "She was confused."], a: 0, why: "Shows excitement." },
+        { q: "What does ‘her eyes lit up’ suggest about Shamma?", o: ["She was suddenly excited.", "She was tired after waking up early for the school bus.", "She was angry.", "She was confused."], a: 0, why: "Shows excitement." },
         { q: "How does the mood change between paragraph 1 and paragraph 3?", o: ["From lonely to joyful", "From happy to sad", "From calm to angry", "It does not change."], a: 0, why: "Mood shift." },
-        { q: "What did the friends do together after that?", o: ["Started a book club and entered a writing competition", "Moved to another school", "Stopped reading", "Joined a football team"], a: 0, why: "Paragraph 4." },
+        { q: "What did the friends do together after that?", o: ["Started a book club and entered a writing competition", "Moved to another school", "Stopped reading", "Joined the school football team and trained together every afternoon after lessons"], a: 0, why: "Paragraph 4." },
         { q: "Which tense is used in ‘Shamma and I have been best friends ever since’?", o: ["present perfect", "past simple", "past continuous", "future"], a: 0, why: "have been." },
-        { q: "What is the message of the last sentence?", o: ["Small moments can start important friendships.", "Buses are dangerous.", "Books are better than friends.", "New schools are always difficult."], a: 0, why: "Paragraph 5." }
+        { q: "What is the message of the last sentence?", o: ["Small moments can start important friendships.", "Buses are dangerous.", "Books are better than friends, because they never let you down when you feel lonely.", "New schools are always difficult."], a: 0, why: "Paragraph 5." }
       ]
     },
     {
@@ -361,14 +361,14 @@ window.T2_CHAPTERS.push({
         "Experts suggest that, rather than trying to have as many friends as possible, teenagers should focus on a few genuine relationships. Spending time with people who make you feel valued is one of the best investments you can make in your own happiness."
       ],
       qs: [
-        { q: "What is the purpose of paragraph 1?", o: ["To introduce three types of friends", "To describe a toxic friend", "To give advice", "To tell a story"], a: 0, why: "Introduction." },
-        { q: "Which quality of a good friend is mentioned?", o: ["They tell you the truth even when it is difficult.", "They agree with everything.", "They never criticise anyone.", "They have many followers."], a: 0, why: "Paragraph 2." },
-        { q: "What is linked to supportive friendships?", o: ["Better mental health and confidence", "More free time", "Higher grades only", "More followers"], a: 0, why: "Paragraph 2." },
+        { q: "What is the purpose of paragraph 1?", o: ["To introduce three types of friends", "To describe a toxic friend and explain why such friendships are hard to end", "To give advice", "To tell a story"], a: 0, why: "Introduction." },
+        { q: "Which quality of a good friend is mentioned?", o: ["They tell you the truth even when it is difficult.", "They agree with everything you say, so that you never feel hurt or criticised.", "They never criticise anyone.", "They have many followers."], a: 0, why: "Paragraph 2." },
+        { q: "What is linked to supportive friendships?", o: ["Better mental health and confidence", "More free time", "Higher grades at school, but not better mental health or confidence", "More followers"], a: 0, why: "Paragraph 2." },
         { q: "What does ‘toxic’ mean in paragraph 3?", o: ["harmful", "friendly", "boring", "new"], a: 0, why: "Harmful." },
-        { q: "Why can toxic friendships be hard to end?", o: ["Shared history or fear of being alone", "They are too supportive", "They live far away", "They are indifferent"], a: 0, why: "Paragraph 3." },
-        { q: "How are indifferent friends described?", o: ["Pleasant but not deeply interested in your life", "Always harmful", "Your closest friends", "People you call in a crisis"], a: 0, why: "Paragraph 4." },
+        { q: "Why can toxic friendships be hard to end?", o: ["Shared history or fear of being alone", "They are too supportive", "They usually live far away, so it is difficult to meet and talk about the problem", "They are indifferent"], a: 0, why: "Paragraph 3." },
+        { q: "How are indifferent friends described?", o: ["Pleasant but not deeply interested in your life", "Always harmful", "Your closest friends", "The people you call first in a crisis, because they never judge you or your decisions"], a: 0, why: "Paragraph 4." },
         { q: "What is the main idea of paragraph 5?", o: ["Focus on a few genuine friendships.", "Have as many friends as possible.", "Avoid all indifferent friends.", "Friendship is not important."], a: 0, why: "Advice." },
-        { q: "How is the article organised?", o: ["Introduction → good → bad → indifferent → advice", "A story in time order", "Problem → solution only", "Arguments for and against"], a: 0, why: "Paragraph functions." }
+        { q: "How is the article organised?", o: ["Introduction → good → bad → indifferent → advice", "A story in time order", "Problem → solution only", "Arguments for and against having many friends, followed by the writer's personal story"], a: 0, why: "Paragraph functions." }
       ]
     }
   ],
