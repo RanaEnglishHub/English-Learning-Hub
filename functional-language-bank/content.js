@@ -105,3 +105,60 @@ window.LIB = {
     }
   ]
 };
+
+/* ===== Interactive tools (added) ===== */
+window.LIB.sections.unshift(
+  {
+    id: 'ccg-codes', icon: '🏷️', title: 'Phrases by CCG code',
+    intro: 'The functional language (FL) codes from your Term 2 lessons, with phrases you can hear. Find the code your teacher mentions.',
+    blocks: [
+      { type: 'table', title: 'Where you meet each code in Term 2', head: ['Code', 'Function', 'Used in'], rows: [
+        ['FL.5 / FL.6', 'Describing people and places', 'G9 Gen · G9 Adv & 10 Gen (Describing Locations)'],
+        ['FL.11', 'Asking for and giving directions', 'G9 Adv & 10 Gen (Ch 4)'],
+        ['FL.13', 'Describing processes', 'G9 Adv & 10 Gen (Recipes)'],
+        ['FL.15', 'Describing graphs and charts', 'G9 Adv & 10 Gen · G11 Adv & 12 Gen'],
+        ['FL.16', 'Expressing opinion', 'All grades'],
+        ['FL.24', 'Asking for and giving advice', 'G9 Gen · G9 Adv & 10 Gen'],
+        ['FL.25', 'Giving presentations', 'All grades'],
+        ['FL.26', 'Comparing and contrasting', 'All grades'],
+        ['FL.28', 'Making suggestions', 'G12 Adv'],
+        ['FL.31', 'Describing past experiences', 'G9 Gen · G9 Adv & 10 Gen · G12 Adv'],
+        ['FL.32', 'Agreeing and disagreeing', 'G12 Adv'],
+        ['FL.41', 'Causes and consequences', 'G9 Adv & 10 Gen · G12 Adv'],
+        ['FL.42', 'Checking understanding and clarifying', 'G12 Adv'],
+        ['FL.46', 'Evidence-based argument', 'G12 Adv']
+      ] },
+      { type: 'phrases', title: 'Phrase bank by code', groups: [
+        { title: 'FL.13 · Describing processes', items: ['First of all, …', 'The next step is to…', 'Once it is ready, …', 'After that, … is added.', 'The final stage is…'] },
+        { title: 'FL.15 · Describing graphs and charts', items: ['The chart shows…', 'There was a sharp rise in…', 'The figure reached a peak of…', 'It fell gradually to…', 'Overall, the trend was upward.'] },
+        { title: 'FL.28 · Making suggestions', items: ['Why don\'t we…?', 'I suggest that we…', 'It might be a good idea to…', 'Have you considered…?'] },
+        { title: 'FL.31 · Describing past experiences', items: ['I\'ll never forget the day when…', 'At first, I felt…', 'While I was…, suddenly…', 'Looking back, I realise that…'] },
+        { title: 'FL.41 · Causes and consequences', items: ['This is mainly due to…', '… leads to…', 'As a result, …', 'Consequently, …', 'One reason for this is…'] },
+        { title: 'FL.42 · Checking understanding and clarifying', items: ['Do you see what I mean?', 'Sorry, could you repeat that?', 'What I mean is…', 'In other words, …', 'So, are you saying that…?'] },
+        { title: 'FL.46 · Evidence-based argument', items: ['Research shows that…', 'According to a recent study, …', 'This is supported by evidence that…', 'The figures suggest that…'] }
+      ] }
+    ]
+  },
+  {
+    id: 'dialogue-builder', icon: '🧩', title: 'Dialogue builder',
+    intro: 'Click the lines in the right order to build each conversation, then listen to it.',
+    blocks: [
+      { type: 'dialogue', id: 'dg1', title: 'FL.11 · At the mall: asking for directions', situation: 'A visitor is looking for the pharmacy.', bank: 'Excuse me, could you tell me… · Go straight… · Turn left… · It\'s next to…', lines: [
+        ['Visitor', 'Excuse me, could you tell me where the pharmacy is?'], ['Assistant', 'Of course. Go straight past the food court.'], ['Visitor', 'Past the food court. And then?'], ['Assistant', 'Turn left at the escalators. It\'s next to the bookshop.'], ['Visitor', 'Thank you so much!'], ['Assistant', 'You\'re welcome.'] ] },
+      { type: 'dialogue', id: 'dg2', title: 'FL.24 · Asking for and giving advice', situation: 'Alia is nervous about her presentation.', bank: 'What should I do? · If I were you… · Why don\'t you…? · That\'s a good idea.', lines: [
+        ['Alia', 'I\'m so nervous about my presentation tomorrow. What should I do?'], ['Sara', 'If I were you, I\'d practise it in front of your family tonight.'], ['Alia', 'That\'s a good idea. What if I forget my words?'], ['Sara', 'Why don\'t you write key words on small cards?'], ['Alia', 'Great! I\'ll try that. Thanks, Sara.'] ] },
+      { type: 'dialogue', id: 'dg3', title: 'FL.28 & FL.32 · Planning a class event', situation: 'Two students plan a charity day.', bank: 'Why don\'t we…? · I see your point, but… · Have you considered…? · I agree.', lines: [
+        ['Mira', 'Why don\'t we organise a bake sale for the charity day?'], ['Hind', 'I see your point, but we did a bake sale last year.'], ['Mira', 'True. Have you considered a sports competition instead?'], ['Hind', 'I like that! Students could pay a small fee to join.'], ['Mira', 'I agree. Let\'s ask our teacher tomorrow.'] ] },
+      { type: 'dialogue', id: 'dg4', title: 'FL.42 · Checking understanding (Grade 11–12)', situation: 'A student asks a teacher about an assignment.', bank: 'Sorry, could you repeat…? · So, are you saying that…? · In other words…', lines: [
+        ['Student', 'Sorry, could you repeat the deadline for the research project?'], ['Teacher', 'It\'s next Thursday, but the outline is due on Monday.'], ['Student', 'So, are you saying that we need to send the outline first?'], ['Teacher', 'Exactly. In other words, I\'ll check your plan before you write.'], ['Student', 'That makes sense. Thank you for clarifying.'] ] }
+    ]
+  },
+  {
+    id: 'say-it', icon: '🎙️', title: 'Say it! Record and compare',
+    intro: 'Listen to the model, record yourself, and play it back to compare. Recordings stay on your device.',
+    blocks: [
+      { type: 'record', id: 'rc1', title: 'Opinions and suggestions', lines: ['In my opinion, schools should teach more practical skills.', 'I see your point, but I\'m not sure I agree.', 'Why don\'t we start a reading club at school?', 'I strongly believe that volunteering helps young people grow.'] },
+      { type: 'record', id: 'rc2', title: 'Presentation openings and endings', lines: ['Good morning, everyone. Today I\'m going to talk about healthy eating habits.', 'Let\'s move on to my second point.', 'To sum up, small changes can make a big difference.', 'Thank you for listening. Are there any questions?'] }
+    ]
+  }
+);

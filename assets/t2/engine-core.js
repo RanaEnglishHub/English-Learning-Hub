@@ -80,7 +80,7 @@
     document.querySelectorAll('[data-playing]').forEach(function (b) { delete b.dataset.playing; b.textContent = '🔊 Listen'; });
     var u = new SpeechSynthesisUtterance(String(text).replace(/\{\d+\}/g, '…'));
     if (voice) u.voice = voice;
-    u.lang = voice ? voice.lang : 'en-GB'; u.rate = 0.92;
+    u.lang = voice ? voice.lang : 'en-GB'; u.rate = T2.rate || 0.92;
     if (btn) {
       btn.dataset.playing = 1; btn.textContent = '⏹ Stop';
       u.onend = u.onerror = function () { delete btn.dataset.playing; btn.textContent = '🔊 Listen'; };

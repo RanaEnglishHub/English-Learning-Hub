@@ -103,3 +103,59 @@ window.LIB = {
     }
   ]
 };
+
+/* ===== Interactive tools (added) ===== */
+window.LIB.sections.splice(2, 0,
+  {
+    id: 'paraphrase-gym', icon: '🏋️', title: 'Paraphrase Gym (live checker)',
+    intro: 'Type your own paraphrase. The checker highlights words copied in a row from the original and shows how much you copied.',
+    blocks: [
+      { type: 'paraphrase', id: 'pg1', title: 'Level 1 · Everyday sentences', items: [
+        { o: 'Many teenagers skip breakfast because they wake up late.', hint: 'Lots of young people… / miss / get up', models: ['Lots of young people miss their morning meal because they get up late.', 'Because they get up late, a lot of teens don\'t eat breakfast.'] },
+        { o: 'Volunteering helps young people develop new skills.', hint: 'Young people can learn… / by volunteering', models: ['Young people can learn new abilities by doing volunteer work.', 'Doing unpaid work for others allows teenagers to build new skills.'] },
+        { o: 'The city opened a new library last year.', hint: 'Use the passive: A new library was…', models: ['A new library was opened by the city last year.', 'Last year, a new library opened in the city.'] }
+      ] },
+      { type: 'paraphrase', id: 'pg2', title: 'Level 2 · Exam-style sentences', items: [
+        { o: 'Although online communities offer support, they can also expose users to serious risks.', hint: 'Online groups can help people, but…', models: ['Online groups can help people, but they may also put them in danger.', 'Virtual communities are supportive; however, they also carry real risks for their members.'] },
+        { o: 'The consumption of ultra-processed food has increased dramatically over the past decade.', hint: 'People have been eating much more… in the last ten years', models: ['People have been eating much more factory-made food in the last ten years.', 'Over the last ten years, there has been a sharp rise in how much processed food people eat.'] },
+        { o: 'Cooperation between countries is essential to protect endangered species.', hint: 'Countries must work together to…', models: ['Countries must work together to save animals that are at risk of dying out.', 'Protecting endangered animals is impossible unless nations cooperate.'] }
+      ] }
+    ]
+  },
+  {
+    id: 'main-idea-finder', icon: '🔎', title: 'Main Idea Finder',
+    intro: 'Click the sentence that carries the main idea. This is the first step of every summary.',
+    blocks: [
+      { type: 'mainidea', id: 'mi1', title: 'Find the main idea', paras: [
+        { title: 'Healthy habits', s: ['Doctors recommend about 60 minutes of activity a day for teenagers.', 'Regular exercise has many benefits for young people.', 'It improves sleep, mood and concentration.', 'It also helps build strong bones.'], main: 1, why: 'Sentence 2 is general; the others are details (a number and examples).' },
+        { title: 'Online learning', s: ['Students can watch recorded lessons again before exams.', 'They also save time because they don\'t need to travel.', 'Some can study at their own speed.', 'In short, online learning offers students more flexibility.'], main: 3, why: 'Here the main idea comes at the END as a summary sentence ("In short…").' },
+        { title: 'Desert wildlife', s: ['The Arabian oryx almost disappeared in the 1970s.', 'Thanks to breeding programmes, it was saved.', 'Today, over a thousand oryx live in the wild.', 'This shows that conservation projects can rescue endangered animals.'], main: 3, why: 'The last sentence states the lesson; the oryx story is an example of it.' },
+        { title: 'Family meals', s: ['Eating together as a family brings many benefits.', 'Children who share meals with their parents often eat more vegetables.', 'They also talk more about their day.', 'One study found they did better at school.'], main: 0, why: 'A classic topic sentence at the start, followed by supporting details.' }
+      ] }
+    ]
+  },
+  {
+    id: 'summary-checker', icon: '✅', title: 'Summary Checker',
+    intro: 'Write a 4–5 sentence summary. The checker tells you live whether you have the right length, no opinion, no numbers or examples, and your own words.',
+    blocks: [
+      { type: 'summarycheck', id: 'sc1', title: 'Text 1: Screens before bed',
+        source: ['Many teenagers use their phones in bed until late at night. Scientists say that the blue light from screens tells the brain that it is still daytime, so it becomes harder to fall asleep.', 'As a result, teenagers who use screens late often sleep less than eight hours. This can affect their memory, mood and marks at school. For example, one study of 2,000 students found that heavy night-time phone users had lower test scores.', 'Experts suggest switching off screens one hour before bed, keeping phones outside the bedroom and reading a paper book instead.'],
+        task: 'Summarise the main ideas in 4–5 sentences, in your own words.',
+        models: [
+          { label: 'Model · Very good', text: 'The text explains that using phones late at night can harm teenagers\' sleep. According to scientists, light from screens makes it difficult for the brain to fall asleep. Consequently, teenagers sleep less, which can affect their memory, mood and school results. Experts advise turning off devices an hour before bed and keeping phones out of the bedroom.', note: 'Starts with the topic, keeps only main ideas, drops the study and its numbers.' }
+        ] },
+      { type: 'summarycheck', id: 'sc2', title: 'Text 2: Should students have part-time jobs? (for and against)',
+        source: ['In many countries, teenagers work part-time after school. Supporters say that a job teaches responsibility and time management. Students also learn the value of money and gain experience for their future careers.', 'However, critics argue that working can leave students too tired to study. They point out that school results may fall and that teenagers have less time for family, friends and sport. "School should come first," says one head teacher.'],
+        task: 'Summarise the arguments for and against in 4–5 sentences. Don\'t give your opinion.',
+        models: [
+          { label: 'Model · Very good', text: 'The text discusses whether teenagers should have part-time jobs. Supporters believe that working teaches responsibility, time management and the value of money, and it provides useful experience. On the other hand, critics claim that jobs make students too tired to study. They also say that working reduces the time teenagers spend with family and friends.', note: 'Balanced: both sides, reporting verbs, and the quotation is left out.' }
+        ] },
+      { type: 'summarycheck', id: 'sc3', title: 'Text 3: Competition or cooperation? (Grade 11–12)', minS: 4, maxS: 5, minW: 50, maxW: 100,
+        source: ['For decades, people believed that nature was driven mainly by competition: the strongest survive and the weakest disappear. However, scientists now recognise that cooperation is just as important.', 'Trees in a forest, for instance, share nutrients through underground networks of fungi, and many animals hunt or raise their young in groups. In the business world, too, companies increasingly form partnerships to share research and reduce costs.', 'Researchers conclude that success, whether in nature or in human society, often depends on the ability to work together rather than simply to win.'],
+        task: 'Summarise the main argument of the text in 4–5 sentences.',
+        models: [
+          { label: 'Model · Excellent', text: 'The text challenges the traditional idea that nature is based only on competition. According to scientists, cooperation plays an equally important role in the natural world. Similar cooperation can be seen in business, where companies work together to share knowledge and save money. The writer concludes that working together is often the key to success for both living things and people.', note: 'Uses precise reporting language and generalises the examples instead of listing them.' }
+        ] }
+    ]
+  }
+);

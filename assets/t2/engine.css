@@ -209,3 +209,31 @@ body.bk-nokey .bk-key{display:none}
     @bottom-right{content:"Page " counter(page) " of " counter(pages);font-family:"Segoe UI",Arial,sans-serif;font-size:8pt;color:#666}
   }
 }
+/* library tools */
+.lib-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 14px;margin-bottom:12px;font-size:15px}
+.lib-live{margin-top:6px}
+.lib-meter{height:10px;background:var(--lilac-2);border-radius:999px;overflow:hidden;margin:6px 0 2px;flex:1;min-width:80px}.lib-meter>i{display:block;height:100%}
+.lib-meter.ok>i{background:var(--ok)}.lib-meter.warn>i{background:#D99A00}.lib-meter.bad>i{background:var(--bad)}
+.lib-echo{background:var(--lilac);border-radius:10px;padding:8px 12px;margin-top:6px;font-size:15.5px;line-height:1.7}
+mark.cp{background:#FFE58A;border-radius:3px;padding:0 1px}mark.er{background:#FCD9D6;border-bottom:2px solid var(--bad);border-radius:3px;padding:0 1px;cursor:help}mark.er sup{color:var(--bad);font-weight:700;margin-left:1px}
+.lib-errs{font-size:15px;margin:8px 0 0 18px;padding:0}.lib-errs li{margin:3px 0}
+.lib-checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:4px 14px;font-size:15px;margin:6px 0}.lib-checks .ok{color:var(--ok)}.lib-checks .no{color:var(--bad)}
+.lib-para{line-height:1.9}.lib-sent{cursor:pointer;border-radius:6px;padding:2px 2px}.lib-sent:hover{background:var(--lilac-2)}.lib-sent.ok{background:var(--ok-bg);outline:2px solid var(--ok)}.lib-sent.no{background:var(--bad-bg);outline:2px solid var(--bad)}
+.lib-clock{position:sticky;top:6px;z-index:3;display:inline-block;background:var(--navy);color:#fff;border-radius:999px;padding:5px 14px;font-weight:700;margin:6px 0}
+.opt.right{background:var(--ok-bg);border-color:var(--ok)}.opt.wrong{background:var(--bad-bg);border-color:var(--bad)}.opt.dim{opacity:.6}
+.lib-ws{display:grid;grid-template-columns:200px 1fr 50px 60px;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.lib-mark .rv{display:none}.lib-mark.show .rv{display:table-cell}.lib-mark select{font:inherit;padding:3px}
+.lib-essay p{margin:8px 0}
+.lib-hunt{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.lib-w{background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-size:16px}.lib-w:hover{background:var(--lilac-2)}.lib-w.ok{background:var(--ok-bg);border-color:var(--ok)}.lib-w.no{background:var(--bad-bg);border-color:var(--bad)}
+.lib-dlg{background:var(--lilac);border-radius:10px;padding:8px 12px 8px 34px;min-height:20px;margin:8px 0}.lib-dlg li{margin:4px 0}.lib-pool{display:grid;gap:6px}
+.lib-rec audio{margin-top:6px;width:100%;max-width:360px}.lib-rec .listen{margin-right:6px}
+.lib-grades{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 10px}.lib-g{border:1px solid var(--line);cursor:pointer;font-size:13px}.lib-g.on{background:var(--plum);color:#fff}
+.lib-card{position:relative;max-width:460px;height:230px;margin:10px auto;perspective:900px;cursor:pointer;outline:none}
+.lib-card .f,.lib-card .b{position:absolute;inset:0;border-radius:18px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:16px;backface-visibility:hidden;transition:transform .45s;box-shadow:var(--shadow)}
+.lib-card .f{background:linear-gradient(135deg,var(--plum),var(--navy));color:#fff;font-size:30px;font-weight:700}.lib-card .f .small{color:#E6DCF5;margin-top:10px;font-weight:400}
+.lib-card .b{background:#fff;border:2px solid var(--plum-l);transform:rotateY(180deg);font-size:17px}
+.lib-card.flip .f{transform:rotateY(180deg)}.lib-card.flip .b{transform:rotateY(360deg)}
+.lib-fc-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.lib-tick{width:34px;text-align:center}
+@media print{body.lib-print-list .t2-top,body.lib-print-list .foot,body.lib-print-list .lib-top,body.lib-print-list .crumbs,body.lib-print-list main>*:not(section),body.lib-print-list .noprint,body.lib-print-list .lib-grades{display:none!important}
+ body.lib-print-list section.card{border:0;box-shadow:none}body.lib-print-list section.card:not(:has(.lib-list)){display:none}}

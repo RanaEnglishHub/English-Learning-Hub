@@ -113,3 +113,67 @@ window.LIB = {
     }
   ]
 };
+
+/* ===== Interactive tools (added) ===== */
+window.LIB.sections.splice(0, 0,
+  {
+    id: 'clarity-check', icon: '🎤', title: 'Speak & check (clarity score)',
+    intro: 'Read each sentence aloud. The browser writes down what it heard and gives you a clarity score. Works best in Google Chrome or Edge.',
+    blocks: [
+      { type: 'pronounce', id: 'pr1', title: 'Level 1 · Everyday sentences', items: ['I usually walk to school with my sister.', 'We should eat more fruit and vegetables.', 'Could you tell me the way to the library?', 'My favourite place is the park near my house.'] },
+      { type: 'pronounce', id: 'pr2', title: 'Level 2 · Tricky sounds (p/b, f/v, th)', items: ['The brave volunteers visited the village.', 'Please put the big bags by the bus.', 'I think three thousand people were there.', 'The fifth festival was very popular.'] },
+      { type: 'pronounce', id: 'pr3', title: 'Level 3 · Term 2 topics (Grades 11–12)', items: ['Perseverance is often more important than natural talent.', 'Cooperation between countries is essential for the environment.', 'A healthy work-life balance improves our well-being.', 'Ultra-processed food has become increasingly popular.'] }
+    ]
+  },
+  {
+    id: 'shadowing', icon: '👥', title: 'Shadowing practice',
+    intro: 'Shadowing: listen to the model, then record yourself saying it at the same speed and with the same rhythm. Turn on 🐢 Slower audio at the top if it\'s too fast.',
+    blocks: [
+      { type: 'record', id: 'sh1', title: 'Shadow the speaker', intro: 'Step 1: listen twice. Step 2: record. Step 3: compare. Copy the stressed words and the pauses.', lines: [
+        'Good morning, everyone. | Today, I\'d like to talk about | volunteering in our community.',
+        'Firstly, | it helps people in need. | Secondly, | it helps us grow.',
+        'If you have one free hour a week, | why not give it | to someone who needs it?'] }
+    ]
+  },
+  {
+    id: 'term2-listening', icon: '🎧', title: 'Listening on Term 2 topics',
+    intro: 'Short talks on the topics of each grade\'s Term 2 chapters. Press 🔊 Listen (don\'t read the text first!), then answer.',
+    blocks: [
+      { type: 'lesson', title: 'Grade 9 General · Keeping in touch', html: '<details><summary>Show the text (after listening)</summary><p>My grandparents live in Egypt, so I don\'t see them often. But every Friday after lunch, we have a video call. My grandmother shows me her garden, and I tell her about school. Last month, she learned to send voice messages, so now she sends me a short message every morning to wish me a good day.</p></details>',
+        listen: 'My grandparents live in Egypt, so I don\'t see them often. But every Friday after lunch, we have a video call. My grandmother shows me her garden, and I tell her about school. Last month, she learned to send voice messages, so now she sends me a short message every morning to wish me a good day.' },
+      { type: 'quiz', id: 'tl1', title: 'Questions · Keeping in touch', qs: [
+        { q: 'When do they have a video call?', o: ['every Friday after lunch', 'every morning before school', 'once a month at night'], a: 0 },
+        { q: 'What did the grandmother learn last month?', o: ['to send voice messages', 'to plant a garden', 'to use a new tablet computer'], a: 0 },
+        { q: 'How does the speaker probably feel about the messages?', o: ['happy and cared for', 'bored and annoyed', 'worried and a little sad'], a: 0 }
+      ] },
+      { type: 'lesson', title: 'Grade 9 Adv & 10 Gen · A healthy snack plan', html: '<details><summary>Show the text (after listening)</summary><p>Hi everyone, this is Coach Salma. Many of you asked me what to eat after school before training. My advice is simple: choose a snack with carbohydrates and a little protein. A banana with a glass of milk, or wholegrain toast with peanut butter, is perfect. Avoid crisps and fizzy drinks, because they give you energy for only a short time. And remember to drink water before, during and after training.</p></details>',
+        listen: 'Hi everyone, this is Coach Salma. Many of you asked me what to eat after school before training. My advice is simple: choose a snack with carbohydrates and a little protein. A banana with a glass of milk, or wholegrain toast with peanut butter, is perfect. Avoid crisps and fizzy drinks, because they give you energy for only a short time. And remember to drink water before, during and after training.' },
+      { type: 'quiz', id: 'tl2', title: 'Questions · A healthy snack plan', qs: [
+        { q: 'Who is the speaker?', o: ['a sports coach', 'a school nurse', 'a chef'], a: 0 },
+        { q: 'Which snack does she recommend?', o: ['a banana with milk', 'crisps with juice', 'a chocolate bar'], a: 0 },
+        { q: 'Why should students avoid fizzy drinks?', o: ['The energy doesn\'t last long.', 'They are too expensive.', 'They make you hungry at night.'], a: 0 }
+      ] },
+      { type: 'lesson', title: 'Grade 10 Adv & 11 Gen · Weekend plans', html: '<details><summary>Show the text (after listening)</summary><p>Reem: Are you free on Saturday? A few of us are going hiking in Hatta. Laila: That sounds fun, but I\'m not very fit. Is it a difficult trail? Reem: Not really. We\'re taking the easy one, about five kilometres. We\'re meeting at seven in the morning, before it gets hot. Laila: Seven? That\'s early! But OK, I\'ll come. Should I bring anything? Reem: Just water, a hat and some snacks. My brother is driving us.</p></details>',
+        listen: 'Reem: Are you free on Saturday? A few of us are going hiking in Hatta. Laila: That sounds fun, but I\'m not very fit. Is it a difficult trail? Reem: Not really. We\'re taking the easy one, about five kilometres. We\'re meeting at seven in the morning, before it gets hot. Laila: Seven? That\'s early! But OK, I\'ll come. Should I bring anything? Reem: Just water, a hat and some snacks. My brother is driving us.' },
+      { type: 'quiz', id: 'tl3', title: 'Questions · Weekend plans', qs: [
+        { q: 'Why is Laila worried at first?', o: ['She isn\'t very fit.', 'She has no transport.', 'She dislikes Hatta.'], a: 0 },
+        { q: 'Why are they meeting early?', o: ['to avoid the heat', 'to see the sunrise', 'to beat the traffic'], a: 0 },
+        { q: 'How long is the trail?', o: ['about five kilometres', 'about fifteen kilometres', 'about one kilometre'], a: 0 }
+      ] },
+      { type: 'lesson', title: 'Grade 11 Adv & 12 Gen · Living in a global village', html: '<details><summary>Show the text (after listening)</summary><p>Thirty years ago, most people only knew what was happening in their own city. Today, we can watch events on the other side of the world as they happen. This has clear benefits: we learn about other cultures and can respond quickly to disasters. However, some experts warn that local traditions may disappear as everyone watches the same shows and eats the same food. The challenge for our generation is to stay connected to the world without losing our own identity.</p></details>',
+        listen: 'Thirty years ago, most people only knew what was happening in their own city. Today, we can watch events on the other side of the world as they happen. This has clear benefits: we learn about other cultures and can respond quickly to disasters. However, some experts warn that local traditions may disappear as everyone watches the same shows and eats the same food. The challenge for our generation is to stay connected to the world without losing our own identity.' },
+      { type: 'quiz', id: 'tl4', title: 'Questions · Living in a global village', qs: [
+        { q: 'What is the main topic of the talk?', o: ['the effects of global connection', 'the history of television', 'how to plan a cheap holiday abroad'], a: 0 },
+        { q: 'What concern do some experts have?', o: ['Local traditions may disappear.', 'Natural disasters are increasing.', 'News is often wrong.'], a: 0 },
+        { q: 'What is the speaker\'s view?', o: ['We need balance between global and local.', 'Global culture is always harmful to everyone.', 'Traditions are no longer important.'], a: 0 }
+      ] },
+      { type: 'lesson', title: 'Grade 12 Advanced · Compete or cooperate?', html: '<details><summary>Show the text (after listening)</summary><p>Interviewer: Your start-up began with two competitors. Why did you decide to work with them? Founder: At first, we saw each other as rivals. But we realised we were all struggling with the same problem: the cost of research. By sharing a laboratory, we cut our costs by almost half. We still compete for customers, but we cooperate on research. Interviewer: Any advice for young entrepreneurs? Founder: Don\'t assume that every competitor is an enemy. Sometimes your rival is your best partner.</p></details>',
+        listen: 'Interviewer: Your start-up began with two competitors. Why did you decide to work with them? Founder: At first, we saw each other as rivals. But we realised we were all struggling with the same problem: the cost of research. By sharing a laboratory, we cut our costs by almost half. We still compete for customers, but we cooperate on research. Interviewer: Any advice for young entrepreneurs? Founder: Don\'t assume that every competitor is an enemy. Sometimes your rival is your best partner.' },
+      { type: 'quiz', id: 'tl5', title: 'Questions · Compete or cooperate?', qs: [
+        { q: 'Why did the companies start working together?', o: ['to reduce research costs', 'to merge into one company', 'to stop competing completely'], a: 0 },
+        { q: 'What do they still compete for?', o: ['customers', 'scientists', 'laboratories'], a: 0 },
+        { q: 'What is the founder\'s main message?', o: ['Rivals can also be partners.', 'Competition is always harmful.', 'Start-ups should avoid research.'], a: 0 }
+      ] }
+    ]
+  }
+);

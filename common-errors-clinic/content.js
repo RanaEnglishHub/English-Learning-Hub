@@ -119,3 +119,48 @@ window.LIB = {
     }
   ]
 };
+
+/* ===== Interactive tools (added) ===== */
+window.LIB.sections.unshift(
+  {
+    id: 'check-my-paragraph', icon: '🩺', title: 'Check my paragraph',
+    intro: 'Paste your own writing and the clinic highlights the most common mistakes, with the rule for each one.',
+    blocks: [
+      { type: 'checker', id: 'chk1', title: 'Paragraph checker',
+        sample: 'In my opinion schools should teach cooking. Firstly cooking is a important life skill and it make students more independent. Moreover students learns about healthy food and they can cook for there families. However some people thinks it is waste of time. i am agree that students have alot of homeworks, but cooking is more better than playing games.' },
+      { type: 'lesson', title: 'How to use the checker', html: '<ul><li>Start with the sample paragraph: press <b>Check</b> and read each comment.</li><li>Then paste your own paragraph from any writing task on the hub.</li><li>Fix the highlighted parts, then check again until it is clean.</li><li>The checker finds common patterns only. Always read your work again for tenses and spelling.</li></ul>' }
+    ]
+  },
+  {
+    id: 'error-hunt', icon: '🎯', title: 'Error hunt (timed game)',
+    intro: 'Find the wrong word in each sentence before the time runs out. Play again to beat your score!',
+    blocks: [
+      { type: 'errorhunt', id: 'eh1', title: 'Error hunt · Round 1', seconds: 90, items: [
+        { s: 'She have three brothers and one sister.', w: 1, fix: 'has', why: 'she → has' },
+        { s: 'Yesterday we go to the beach with our cousins.', w: 2, fix: 'went', why: 'yesterday → past simple' },
+        { s: 'He is more taller than his father now.', w: 2, fix: '(remove "more")', why: 'taller already compares' },
+        { s: 'My teacher gave me a useful advice today.', w: 4, fix: '(remove "a")', why: 'advice is uncountable' },
+        { s: 'The students was very excited about the trip.', w: 2, fix: 'were', why: 'plural subject' },
+        { s: 'I am agree with your idea about the project.', w: 1, fix: '(remove "am")', why: 'agree is a verb' },
+        { s: 'Their going to the museum on Friday morning.', w: 0, fix: 'They\'re', why: 'They are → They\'re' },
+        { s: 'Sleep has a big affect on your memory.', w: 4, fix: 'effect', why: 'noun → effect' },
+        { s: 'We discussed about the problem in class.', w: 2, fix: '(remove "about")', why: 'discuss + object' },
+        { s: 'She has lived in Dubai since five years.', w: 6, fix: 'for', why: 'for + a period of time' },
+        { s: 'Everyone have a laptop in our school.', w: 1, fix: 'has', why: 'everyone is singular' },
+        { s: 'I didn\'t went to school because I was ill.', w: 2, fix: 'go', why: 'didn\'t + base verb' }
+      ] },
+      { type: 'errorhunt', id: 'eh2', title: 'Error hunt · Round 2 (harder)', seconds: 90, items: [
+        { s: 'Although it was raining, but we continued the match.', w: 5, fix: '(remove "but")', why: 'although OR but' },
+        { s: 'The informations on this website are very useful.', w: 1, fix: 'information', why: 'uncountable' },
+        { s: 'If I will see her, I will tell her the news.', w: 2, fix: '(remove "will")', why: 'If + present simple' },
+        { s: 'He suggested to visit the new science museum.', w: 2, fix: 'visiting', why: 'suggest + -ing' },
+        { s: 'The man which lives next door is a doctor.', w: 2, fix: 'who', why: 'who for people' },
+        { s: 'I look forward to hear from you soon.', w: 4, fix: 'hearing', why: 'look forward to + -ing' },
+        { s: 'This is the most cheapest phone in the shop.', w: 3, fix: '(remove "most")', why: 'cheapest already = most' },
+        { s: 'She is used to wake up early every day.', w: 4, fix: 'waking', why: 'be used to + -ing' },
+        { s: 'My brother and me went to the stadium.', w: 2, fix: 'I', why: 'subject pronoun' },
+        { s: 'Each of the students have a different opinion.', w: 4, fix: 'has', why: 'each of … + singular' }
+      ] }
+    ]
+  }
+);

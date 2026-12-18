@@ -7,10 +7,41 @@
   var app = document.getElementById('app');
   var store = T2.store(L.key);
   window.HUB_MANUAL_SCORES = true;
+  var XB = T2.libBlocks || {};
+  /* shared points & streak across all libraries */
+  var PK = 'lib_points_v1', P = {};
+  try { P = JSON.parse(localStorage.getItem(PK) || '{}') || {}; } catch (e) {}
+  P.pts = P.pts || 0; P.days = P.days || {};
+  function today() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  function streak() { var n = 0, d = new Date(); while (P.days[d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate()]) { n++; d.setDate(d.getDate() - 1); } return n; }
+  function addPoints(n) { P.pts += n; P.days[today()] = 1; try { localStorage.setItem(PK, JSON.stringify(P)); } catch (e) {} var el = document.getElementById('libPts'); if (el) el.innerHTML = ptsHtml(); }
+  function ptsHtml() { var s = streak(); return '⭐ <b>' + P.pts + '</b> points' + (s ? ' · 🔥 <b>' + s + '</b>-day streak' : '') ; }
+  try { T2.rate = localStorage.getItem('lib_slow') === '1' ? 0.7 : 0.92; } catch (e) {}
+  function topBar() {
+    var bar = h('div', { class: 'lib-top' }, '<span id="libPts">' + ptsHtml() + '</span>');
+    if (T2.canListen) {
+      var lab = h('label', { class: 'small' }, '<input type="checkbox"' + (T2.rate < 0.8 ? ' checked' : '') + '> 🐢 Slower audio');
+      lab.querySelector('input').onchange = function (e) { T2.rate = e.target.checked ? 0.7 : 0.92; try { localStorage.setItem('lib_slow', e.target.checked ? '1' : '0'); } catch (x) {} };
+      bar.appendChild(lab);
+    }
+    return bar;
+  }
+  function ctxFor(sec, b, id) {
+    return {
+      store: store,
+      points: addPoints,
+      done: function (sc, tot) {
+        var first = !store.data.best[id];
+        store.setBest(id, sc, tot);
+        addPoints((first ? 10 : 2) + Math.round(10 * sc / Math.max(1, tot)));
+        T2.track('score', L.title + ' · ' + (b.title || b.type), sc, tot);
+      }
+    };
+  }
 
   function acts(sec) {
     var a = [];
-    sec.blocks.forEach(function (b) { if (/^(quiz|maze|dictation|write)$/.test(b.type)) a.push(sec.id + ':' + b.id); });
+    sec.blocks.forEach(function (b) { if (/^(quiz|maze|dictation|write)$/.test(b.type) || (XB[b.type] && !/^(weakspots|wordlist)$/.test(b.type))) a.push(sec.id + ':' + b.id); });
     return a;
   }
   function done(id) { return !!store.data.best[id] || !!store.data.ticks[id]; }
@@ -36,6 +67,7 @@
 
   function home() {
     var p = allProg();
+    app.appendChild(topBar());
     app.appendChild(h('h2', null, esc(L.title)));
     app.appendChild(h('p', null, L.intro));
     app.appendChild(h('div', null, '<div class="bar"><i style="width:' + p.pct + '%"></i></div><div class="small">' + p.done + ' of ' + p.total + ' activities completed · ' + p.pct + '% · Your progress is saved on this device.</div>'));
@@ -60,7 +92,10 @@
     var id = sec.id + ':' + b.id;
     var box = h('section', { class: 'card', style: 'margin:14px 0' });
     if (b.title) box.appendChild(h('h3', null, esc(b.title)));
-    if (b.type === 'lesson') {
+    if (XB[b.type]) {
+      if (b.intro && !/^(paraphrase|checker|record)$/.test(b.type)) box.appendChild(h('p', { class: 'small' }, b.intro));
+      XB[b.type](box, b, id, ctxFor(sec, b, id));
+    } else if (b.type === 'lesson') {
       box.appendChild(h('div', { class: 'lesson' }, b.html));
       if (b.listen) box.appendChild(T2.listenBtn(b.listen));
     } else if (b.type === 'table') {
@@ -82,10 +117,10 @@
       if (b.intro) box.appendChild(h('p', { class: 'small' }, b.intro));
       var qw = h('div'); box.appendChild(qw);
       T2.quiz(qw, { qs: b.qs, mode: 'practice', id: id, label: L.title + ' · ' + b.title, store: store, chapter: sec.title, source: b.title,
-        onDone: function (s, t) { store.setBest(id, s, t); T2.track('score', L.title + ' · ' + b.title, s, t); } });
+        onDone: function (s, t) { ctxFor(sec, b, id).done(s, t); } });
     } else if (b.type === 'maze') {
       var mw = h('div'); box.appendChild(mw);
-      T2.maze(mw, b.maze, { id: id, onDone: function (s, t) { store.setBest(id, s, t); T2.track('score', L.title + ' · ' + (b.title || b.maze.title), s, t); } });
+      T2.maze(mw, b.maze, { id: id, onDone: function (s, t) { ctxFor(sec, b, id).done(s, t); } });
     } else if (b.type === 'dictation') {
       box.appendChild(h('p', { class: 'small' }, b.intro || 'Press 🔊 Listen, then type exactly what you hear. You can listen as many times as you need.'));
       var inputs = [];
@@ -108,8 +143,7 @@
           if (ok) sc++;
           x.fb.innerHTML = ok ? '<div class="why ok">✔ Correct!</div>' : '<div class="why no">✘ The sentence was: <b>' + esc(x.s) + '</b></div>';
         });
-        store.setBest(id, sc, inputs.length);
-        T2.track('score', L.title + ' · ' + b.title, sc, inputs.length);
+        ctxFor(sec, b, id).done(sc, inputs.length);
         chk.textContent = 'Check again';
         var r = box.querySelector('.result'); if (r) r.remove();
         box.appendChild(h('div', { class: 'result' }, '<b>' + sc + ' / ' + inputs.length + '</b> · ' + T2.praise(sc, inputs.length)));
@@ -126,6 +160,7 @@
       var fin = h('button', { class: 'btn', type: 'button', style: 'margin-top:10px' }, 'I\'ve finished – show the models');
       var mbox = h('div');
       fin.onclick = function () {
+        if (!store.data.ticks[id]) addPoints(10);
         store.data.ticks[id] = 1; store.save();
         T2.track('activity', L.title + ' · ' + b.title + ' (finished)');
         mbox.innerHTML = '';
@@ -141,6 +176,7 @@
   }
 
   function section(sec) {
+    app.appendChild(topBar());
     app.appendChild(crumbs([[L.title, '#'], [sec.title]]));
     app.appendChild(h('h2', null, sec.icon + ' ' + esc(sec.title)));
     var p = prog(sec);
