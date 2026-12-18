@@ -65,6 +65,11 @@
     flushTimer = setTimeout(function () { flush(false); }, 1500);   // send soon after each event
   }
   var flushTimer;
+  // Pages that report their own scores (Term 2 engine) call HubTrack.score(...) and set HUB_MANUAL_SCORES
+  window.HubTrack = {
+    activity: function (label) { if (student && label && !opened[label]) { opened[label] = 1; track('activity', label); } },
+    score: function (label, score, total) { if (student) track('score', label, score, total); }
+  };
   setInterval(function () { flush(false); }, 8000);
   addEventListener('pagehide', function () { flush(true); });
   document.addEventListener('visibilitychange', function () { if (document.hidden) flush(true); });
@@ -131,7 +136,7 @@
     if (!el || el.closest('#elh-root')) return;
     var t = textOf(el).slice(0, 90);
     if (!t) return;
-    if (!NO_SCORE.test(t)) watchForScore(t);   // scores can appear after Check, Finish or the last Next
+    if (!window.HUB_MANUAL_SCORES && !NO_SCORE.test(t)) watchForScore(t);   // scores can appear after Check, Finish or the last Next
     if (t.length >= 3 && ACTIVITY_WORDS.test(t) && !NOT_ACTIVITY.test(t)) {
       // "Explore →" alone says little: use the card's heading instead
       if (/^(explore|start|open|begin|go|practi[cs]e)( (now|here|learning|activity))?$/i.test(t)) {
