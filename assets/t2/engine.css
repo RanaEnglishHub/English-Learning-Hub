@@ -74,6 +74,8 @@ h3{color:var(--navy);margin:6px 0 8px;font-size:19px}
 .result .big{font-size:34px;font-weight:800;color:var(--plum)}
 .timer{position:sticky;top:0;z-index:20;display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--navy);color:#fff;border-radius:12px;padding:8px 14px;margin:0 0 14px;box-shadow:var(--shadow)}
 .timer .clock{font-variant-numeric:tabular-nums;font-size:22px;font-weight:800;letter-spacing:.03em}
+.timer.practice{background:#fff;color:var(--muted);border:1.5px solid var(--line);box-shadow:none;position:static}
+.timer.practice .clock{font-size:16px;color:var(--plum)}
 .timer.low{background:#8B1E3F}
 .timer .lbl{font-size:14px;opacity:.9}
 .timer .btn{padding:6px 12px;font-size:14px;background:#fff;color:var(--navy)}

@@ -273,7 +273,7 @@
       panel.appendChild(top);
       panel.appendChild(h('p', { class: 'small' }, 'Choose the correct word or phrase for each gap.' + (mode === 'exam' ? ' You have <b>' + minutes + ' minutes</b>. Your answers are checked automatically when time is up.' : '')));
       var body = h('div');
-      activeTimer = T2.timer({ minutes: mode === 'exam' ? minutes : 0, label: mode === 'exam' ? 'Exam mode · ' + minutes + ' minutes' : 'Practice mode · time spent', onEnd: function () { m.finish(); } });
+      activeTimer = T2.timer({ minutes: mode === 'exam' ? minutes : 0, label: mode === 'exam' ? 'Exam mode · ' + minutes + ' minutes' : 'Practice mode · no time limit · time spent so far', onEnd: function () { m.finish(); } });
       panel.appendChild(activeTimer.el);
       panel.appendChild(body);
       var lbl = label(c, kind + (mode === 'exam' ? ' (timed)' : ''));
@@ -317,7 +317,7 @@
       top.appendChild(h('span', { class: 'spacer' }));
       top.appendChild(modeSwitch(draw));
       panel.appendChild(top);
-      activeTimer = T2.timer({ minutes: mode === 'exam' ? r.minutes : 0, label: mode === 'exam' ? 'Exam mode · ' + r.minutes + ' minutes for this text' : 'Practice mode · time spent', onEnd: function () { quiz.finish(); } });
+      activeTimer = T2.timer({ minutes: mode === 'exam' ? r.minutes : 0, label: mode === 'exam' ? 'Exam mode · ' + r.minutes + ' minutes for this text' : 'Practice mode · no time limit · time spent so far', onEnd: function () { quiz.finish(); } });
       panel.appendChild(activeTimer.el);
       var split = h('div', { class: 'split' });
       var pass = h('div', { class: 'passage' });
@@ -369,7 +369,7 @@
       top.appendChild(modeSwitch(draw));
       panel.appendChild(top);
       var finished = false;
-      activeTimer = T2.timer({ minutes: mode === 'exam' ? w.minutes : 0, label: mode === 'exam' ? 'Exam mode · ' + w.minutes + ' minutes' : 'Practice mode · time spent', onEnd: function () { finish(true); } });
+      activeTimer = T2.timer({ minutes: mode === 'exam' ? w.minutes : 0, label: mode === 'exam' ? 'Exam mode · ' + w.minutes + ' minutes' : 'Practice mode · no time limit · time spent so far', onEnd: function () { finish(true); } });
       panel.appendChild(activeTimer.el);
       var lbl = label(c, 'Writing: ' + w.title + (mode === 'exam' ? ' (timed)' : ''));
       T2.track('activity', lbl);

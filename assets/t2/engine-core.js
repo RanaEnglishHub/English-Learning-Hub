@@ -106,6 +106,7 @@
     var bar = T2.h('div', { class: 'timer' });
     var lbl = T2.h('span', { class: 'lbl' }, T2.esc(opts.label || (opts.minutes ? 'Exam mode · suggested time ' + opts.minutes + ' min' : 'Practice mode')));
     var clock = T2.h('span', { class: 'clock' });
+    if (!opts.minutes) bar.classList.add('practice');
     bar.appendChild(lbl); bar.appendChild(clock);
     var total = (opts.minutes || 0) * 60, start = Date.now(), stopped = false, iv, warned = false;
     function elapsed() { return (Date.now() - start) / 1000; }
