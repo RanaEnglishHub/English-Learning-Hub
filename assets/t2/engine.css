@@ -237,3 +237,12 @@ mark.cp{background:#FFE58A;border-radius:3px;padding:0 1px}mark.er{background:#F
 .lib-tick{width:34px;text-align:center}
 @media print{body.lib-print-list .t2-top,body.lib-print-list .foot,body.lib-print-list .lib-top,body.lib-print-list .crumbs,body.lib-print-list main>*:not(section),body.lib-print-list .noprint,body.lib-print-list .lib-grades{display:none!important}
  body.lib-print-list section.card{border:0;box-shadow:none}body.lib-print-list section.card:not(:has(.lib-list)){display:none}}
+.bk-rub{border:2px solid var(--plum-l);border-radius:12px;padding:8px 10px;margin:10px 0 4px;break-inside:avoid;font-size:14px}
+.bk-rub-h{color:var(--plum-d);margin-bottom:6px}
+.bk-rub table{width:100%;border-collapse:collapse}.bk-rub th,.bk-rub td{border:1px solid var(--line);padding:4px 7px;text-align:left;vertical-align:top}.bk-rub th{background:var(--lilac)}
+.bk-rub td:first-child{width:34%}.bk-m{width:70px;text-align:center!important;white-space:nowrap}
+.bk-rub-f{margin-top:6px}
+.bk-how{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:16px 0}
+.bk-scale{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0 10px}.bk-scale th{background:var(--plum);color:#fff;width:26px;text-align:center;padding:4px}.bk-scale td{border:1px solid var(--line);padding:4px 6px}
+@media print{.bk-how{break-after:page;border:0}.bk-rub th,.bk-scale th,.bk-rub{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{.bk-how{font-size:11pt}.bk-how p{margin:5px 0}.bk-how h3{margin:0 0 6px}.bk-how h4{margin:8px 0 4px}.bk-how .bk-rub td,.bk-how .bk-rub th{padding:3px 6px}.bk-how .bk-text{padding:4px 10px}}

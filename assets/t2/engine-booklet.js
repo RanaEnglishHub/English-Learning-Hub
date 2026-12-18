@@ -4,7 +4,23 @@
 (function () {
   var B = window.BOOKLET, h = T2.h, esc = T2.esc, L = 'abcdefgh';
   var app = document.getElementById('app');
-  var key = [], actNo = 0;
+  var key = [], actNo = 0, writeNo = 0;
+  var CRIT = [['Task completion', 'answered all parts; enough ideas'], ['Structure', 'clear order, paragraphs, linkers'], ['Grammar', 'correct tenses and sentences'], ['Vocabulary', 'topic words, variety'], ['Spelling & punctuation', 'capitals, full stops, commas']];
+  var WHO = [['Self-assessment', 'Myself'], ['Peer assessment', 'A classmate'], ['Teacher assessment', 'My teacher']];
+  function rubric(sample) {
+    var who = sample ? sample.who : WHO[writeNo++ % 3];
+    var rows = CRIT.map(function (c, i) {
+      var m = sample ? '<b>' + sample.marks[i] + '</b>' : '';
+      var cm = sample ? esc(sample.comments[i]) : '';
+      return '<tr><td><b>' + c[0] + '</b><br><span class="small">' + c[1] + '</span></td><td class="bk-m">' + m + ' / 5</td><td>' + cm + '</td></tr>';
+    }).join('');
+    var tot = sample ? sample.marks.reduce(function (a, b) { return a + b; }, 0) : '';
+    return '<div class="bk-rub"><div class="bk-rub-h">📝 Writing rubric · <b>' + who[0] + '</b></div>' +
+      '<table><tr><th>Criterion</th><th>Mark</th><th>Comment</th></tr>' + rows + '<tr><td><b>Total</b></td><td class="bk-m"><b>' + tot + '</b> / 25</td><td></td></tr></table>' +
+      '<div class="bk-rub-f">Marked by: ' + WHO.map(function (w) { return (w === who ? '☑' : '☐') + ' ' + w[1]; }).join(' &nbsp; ') +
+      ' &nbsp; · Name: ' + (sample ? '<u>&nbsp;' + esc(sample.name) + '&nbsp;</u>' : blank(120)) + ' &nbsp; Date: ' + (sample ? '<u>&nbsp;' + esc(sample.date) + '&nbsp;</u>' : blank(60)) + '</div>' +
+      (sample ? '' : '<div class="bk-rub-f small">One thing I did well: ' + blank(170) + ' &nbsp; One thing to improve: ' + blank(170) + '</div>') + '</div>';
+  }
 
   function seedOf(s) { return T2.hashStr(s); }
   function perm(n, seed) { var a = []; for (var i = 0; i < n; i++) a.push(i); var x = seed || 1; for (i = n - 1; i > 0; i--) { x = (Math.imul(x, 1103515245) + 12345) >>> 0; var j = x % (i + 1); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
@@ -58,6 +74,7 @@
       if (a.plan) body += '<table class="bk-plan">' + a.plan.map(function (r) { return '<tr><th>' + esc(r) + '</th><td></td></tr>'; }).join('') + '</table>';
       body += '<p><b>Task:</b> ' + esc(a.task) + '</p>' + (a.bank ? '<p class="bk-intro"><b>Useful language:</b> ' + esc(a.bank) + '</p>' : '') + lines(a.lines || 8);
       if (a.check) body += '<div class="bk-check">' + a.check.map(function (c) { return '<span>☐ ' + esc(c) + '</span>'; }).join('') + '</div>';
+      body += rubric();
       if (a.model) k.ans.push('Model answer: ' + a.model);
     } else if (a.t === 'speak') {
       body += '<div class="bk-cards">' + a.cards.map(function (c) { return '<div class="bk-card"><b>' + esc(c[0]) + '</b><br>' + esc(c[1]) + '</div>'; }).join('') + '</div>';
@@ -90,6 +107,15 @@
     B.chapters.forEach(function (c) { tl += '<tr><th colspan="3">' + esc(c.title) + '</th></tr>'; c.weeks.forEach(function (w) { w.lessons.forEach(function (l) { tl += '<tr><td>Week ' + w.week + '</td><td>Lessons ' + esc(l.n) + '</td><td>' + esc(l.title) + ' <span class="small">(' + esc(l.focus) + ')</span></td></tr>'; }); }); });
     toc.innerHTML += tl + '</table>';
     app.appendChild(toc);
+    var how = h('section', { class: 'bk-how' });
+    how.innerHTML = '<h3>How to evaluate writing in this booklet</h3>' +
+      '<p>Every writing task ends with the same <b>25-mark rubric</b> (5 criteria × 5 marks). The marker changes from task to task: <b>☑ Myself</b> (self-assessment), <b>☑ A classmate</b> (peer assessment) or <b>☑ My teacher</b> (teacher assessment). The ticked box shows who marks it this time, and the marker writes their name.</p>' +
+      '<table class="bk-scale"><tr><th>5</th><td>Excellent: no or very few mistakes</td><th>4</th><td>Very good: a few small mistakes</td><th>3</th><td>Good: some mistakes, meaning is clear</td></tr><tr><th>2</th><td>Fair: many mistakes, meaning sometimes unclear</td><th>1</th><td>Weak: hard to understand</td><th>0</th><td>Not done / off topic</td></tr></table>' +
+      '<p class="small"><b>Tips for markers:</b> read the task first · read the whole text once before marking · write one positive comment and one thing to improve · be kind and specific.</p>' +
+      '<h4>Sample: peer assessment</h4><div class="bk-text"><p><b>Task:</b> Give your friend advice about healthy eating (4–5 sentences).</p><p><i>Student\'s writing:</i> "You should eat more fruit and vegetables every day. Also you shouldn\'t drink fizzy drinks because they has a lot of sugar. Why don\'t you try water with lemon? Finally, eat breakfast so you have energy at school."</p></div>' +
+      rubric({ who: WHO[1], name: 'Mariam (classmate)', date: '12 Jan', marks: [5, 4, 3, 4, 4],
+        comments: ['All parts answered with 4 clear pieces of advice.', 'Good order and linkers; add a closing sentence.', '"they has" → "they have".', 'Good topic words: fizzy drinks, energy.', 'Comma needed after "Also".'] });
+    app.appendChild(how);
     B.chapters.forEach(function (c, ci) {
       app.appendChild(h('h2', { class: 'bk-chap' }, esc(c.title)));
       c.weeks.forEach(function (w) {
