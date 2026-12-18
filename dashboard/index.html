@@ -97,6 +97,7 @@ html[dir=rtl] th{letter-spacing:0}
       <label><span data-i18n="Time">Time</span><select id="fRange"><option value="7" data-i18n="Last 7 days">Last 7 days</option><option value="30" selected data-i18n="Last 30 days">Last 30 days</option><option value="90" data-i18n="Last 90 days">Last 90 days</option><option value="0" data-i18n="All time">All time</option></select></label>
       <label><span data-i18n="Emirate">Emirate</span><select id="fEmirate"><option value="">All emirates</option></select></label>
       <label><span data-i18n="Grade &amp; track">Grade &amp; track</span><select id="fGrade"><option value="">All grades</option></select></label>
+      <label><span data-i18n="Section">Section</span><select id="fArea"><option value="" data-i18n="Whole hub">Whole hub</option><option value="t1" data-i18n="Term 1 practice">Term 1 practice</option><option value="t2" data-i18n="Term 2 practice">Term 2 practice</option><option value="mocks" data-i18n="Term 2 mock exams">Term 2 mock exams</option><option value="eot" data-i18n="EOT revision">EOT revision</option><option value="lib" data-i18n="Shared libraries">Shared libraries</option></select></label>
       <label><span data-i18n="School">School</span><input id="fSchool" placeholder="Search school…" data-i18n-ph="Search school…" list="schoolList"><datalist id="schoolList"></datalist></label>
       <span style="flex:1"></span>
       <button class="ghost" id="refresh" data-i18n="↻ Refresh">↻ Refresh</button>
@@ -106,6 +107,12 @@ html[dir=rtl] th{letter-spacing:0}
     </div>
 
     <div class="tiles" id="tiles"></div>
+
+    <div class="card">
+      <h2 data-i18n="What visitors see">What visitors see</h2>
+      <p class="sub" data-i18n="PUBLIC_SUB">This number is public: every visitor sees it at the top of the home page. It counts all students who have ever used the hub (not the filters above) and shows no names or personal information.</p>
+      <div id="publicBadge"></div>
+    </div>
 
     <div class="card">
       <h2 data-i18n="Students per week">Students per week</h2>
@@ -130,6 +137,12 @@ html[dir=rtl] th{letter-spacing:0}
     <div class="grid2">
       <div class="card"><h2 data-i18n="Most visited pages">Most visited pages</h2><p class="sub" data-i18n="Page visits">Page visits</p><div class="bars" id="byPage"></div></div>
       <div class="card"><h2 data-i18n="Average score by activity">Average score by activity</h2><p class="sub" data-i18n="Activities with at least 3 recorded scores">Activities with at least 3 recorded scores</p><div class="bars" id="avgScore"></div></div>
+    </div>
+
+    <div class="card">
+      <h2 data-i18n="Term 2 mock exams">Term 2 mock exams</h2>
+      <p class="sub" data-i18n="MOCKS_SUB">Results of the timed mock exams. Reading is out of 26; writing is the self-assessed rubric out of 25. Follows the filters above.</p>
+      <div class="scroll"><table id="mocks"></table></div>
     </div>
 
     <div class="card">
@@ -186,7 +199,15 @@ var AR={
  'Could not reach the Google Sheet. Check your internet connection and the Web app URL.':'تعذّر الوصول إلى ملف Google Sheet. تحقّقي من الاتصال بالإنترنت ومن رابط تطبيق الويب.',
  'The dashboard is not connected yet. Paste your Web app URL into assets/hub-config.js.':'لوحة المتابعة غير متصلة بعد. ألصقي رابط تطبيق الويب في assets/hub-config.js.',
  'attempts':'محاولات','English Learning Hub — usage summary':'English Learning Hub — ملخص الاستخدام','Period':'الفترة','Printed':'تاريخ الطباعة',
- 'Showing the last 20 weeks':'يعرض الرسم آخر 20 أسبوعًا'
+ 'Showing the last 20 weeks':'يعرض الرسم آخر 20 أسبوعًا',
+ 'Section':'القسم','Whole hub':'الموقع كاملًا','Term 1 practice':'تدريبات الفصل الأول','Term 2 practice':'تدريبات الفصل الثاني','Term 2 mock exams':'الاختبارات التجريبية – الفصل الثاني',
+ 'EOT revision':'مراجعة نهاية الفصل','Shared libraries':'المكتبات المشتركة','What visitors see':'ما يراه الزوّار',
+ 'PUBLIC_SUB':'هذا الرقم عام: يراه كل زائر أعلى الصفحة الرئيسية. يحسب كل الطالبات اللواتي استخدمن الموقع منذ البداية (لا يتأثر بالفلاتر) ولا يعرض أي أسماء أو معلومات شخصية.',
+ 'MOCKS_SUB':'نتائج الاختبارات التجريبية المؤقتة. القراءة من 26، والكتابة تقييم ذاتي بالمعايير من 25. يتبع الفلاتر أعلاه.',
+ 'Grade':'الصف','Mock':'الاختبار','Paper':'الورقة','Reading':'القراءة','Writing':'الكتابة','Attempts':'المحاولات',
+ 'No mock exam results yet.':'لا توجد نتائج اختبارات تجريبية بعد.','Showing on the home page now.':'يظهر الآن في الصفحة الرئيسية.',
+ 'Hidden for now. It appears automatically when':'مخفي حاليًا. يظهر تلقائيًا عندما يصل عدد','students have used the hub':'طالبة استخدمن الموقع','so far':'حتى الآن',
+ 'Could not load the public count.':'تعذّر تحميل العدد العام.'
 };
 function t(s){return LANG==='ar'&&AR[s]?AR[s]:s}
 function applyLang(){
@@ -196,17 +217,27 @@ function applyLang(){
   document.querySelectorAll('[data-i18n-ph]').forEach(function(el){el.placeholder=t(el.getAttribute('data-i18n-ph'))});
   $('langBtn').textContent=LANG==='ar'?'English':'عربي';
   document.title=t('Teacher Dashboard')+' | English Learning Hub';
-  if(LOADED){fillFilters();render()}
+  if(LOADED){fillFilters();render();renderPublic()}
 }
 $('langBtn').onclick=function(){LANG=LANG==='ar'?'en':'ar';try{localStorage.setItem('elh_lang',LANG)}catch(e){}applyLang()};
 
 var PAGE_NAMES={'/':'Home page','grade9-general/':'Grade 9 General','grade9-advanced/':'Grade 9 Adv & 10 Gen',
  'grade10-advanced-11-general/':'Grade 10 Adv & 11 Gen','grade11-12/':'Grade 11 Adv & 12 Gen','grade12-advanced/':'Grade 12 Advanced',
  'eot1-2026-2027/':'EOT 1 revision hub','grammar-illustrations/':'Grammar Illustrations','power-of-words/':'The Power of Words',
- 'reading-skills-academy/':'Reading Skills Academy','writing-masterclass/':'Writing Masterclass'};
+ 'reading-skills-academy/':'Reading Skills Academy','writing-masterclass/':'Writing Masterclass',
+ 'summary-paraphrasing-workshop/':'Summary & Paraphrasing Workshop','exam-skills-centre/':'Exam Skills Centre','common-errors-clinic/':'Common Errors Clinic',
+ 'functional-language-bank/':'Functional Language Bank','word-builder/':'Word Builder','listening-pronunciation-corner/':'Listening & Pronunciation Corner',
+ 'term2/grade9-general/':'Term 2 · Grade 9 General','term2/grade9-advanced-10-general/':'Term 2 · Grade 9 Adv & 10 Gen','term2/grade10-advanced-11-general/':'Term 2 · Grade 10 Adv & 11 Gen',
+ 'term2/grade11-advanced-12-general/':'Term 2 · Grade 11 Adv & 12 Gen','term2/grade12-advanced/':'Term 2 · Grade 12 Advanced',
+ 'term2-mocks/grade9-general/':'Term 2 mocks · Grade 9 General','term2-mocks/grade9-advanced-10-general/':'Term 2 mocks · Grade 9 Adv & 10 Gen','term2-mocks/grade10-advanced-11-general/':'Term 2 mocks · Grade 10 Adv & 11 Gen',
+ 'term2-mocks/grade11-advanced-12-general/':'Term 2 mocks · Grade 11 Adv & 12 Gen','term2-mocks/grade12-advanced/':'Term 2 mocks · Grade 12 Advanced'};
+var LIB_DIRS=['grammar-illustrations','power-of-words','reading-skills-academy','writing-masterclass','summary-paraphrasing-workshop','exam-skills-centre','common-errors-clinic','functional-language-bank','word-builder','listening-pronunciation-corner'];
+function areaOf(p){p=String(p||'').replace(/^\//,'').replace(/^English-Learning-Hub\//,'');var d=p.split('/')[0];
+ if(d==='term2-mocks')return'mocks';if(d==='term2')return't2';if(/^eot\d/.test(d))return'eot';if(LIB_DIRS.indexOf(d)>-1)return'lib';if(/^grade/.test(d))return't1';return'home'}
 function slugName(x){return x.replace(/\.html$/,'').replace(/\/$/,'').replace(/^grade(\d+)/,'Grade $1').replace(/-/g,' ')
  .replace(/\badvanced\b/g,'Adv').replace(/\bgeneral\b/g,'Gen').replace(/\b(\w)/g,function(c){return c.toUpperCase()})}
-function pageName(p){p=String(p||'').replace(/^\//,'')||'/';if(PAGE_NAMES[p])return PAGE_NAMES[p];
+function pageName(p){p=String(p||'').replace(/^\//,'').replace(/index\.html$/,'')||'/';if(PAGE_NAMES[p])return PAGE_NAMES[p];
+ var p2=p.split('/').slice(0,2).join('/')+'/';if(/^term2/.test(p)&&PAGE_NAMES[p2])return PAGE_NAMES[p2];
  var m=p.match(/^eot(\d)-\d{4}-\d{4}\/(.+)$/);if(m)return'EOT '+m[1]+' · '+slugName(m[2]);
  var parts=p.split('/').filter(Boolean);var first=parts[0]+'/';
  if(PAGE_NAMES[first]&&parts[1])return PAGE_NAMES[first]+' · '+slugName(parts[1]);
@@ -227,7 +258,7 @@ function login(pw){
     PW=pw;try{sessionStorage.setItem('elh_pw',pw)}catch(e){}
     ALL=d.rows.map(function(r){return{t:new Date(r[0]),dev:r[1],em:r[2],school:String(r[3]||'').trim(),grade:r[4],code:r[5],name:r[6],page:r[7],ev:r[8],act:r[9],
       score:r[10]===''?null:+r[10],total:r[11]===''?null:+r[11]}}).filter(function(x){return !isNaN(x.t)});
-    CLASSES=d.classes||{};LOADED=new Date();
+    CLASSES=d.classes||{};LOADED=new Date();renderPublic();
     $('login').style.display='none';$('app').style.display='block';
     fillFilters();render();
   }).catch(function(){$('loginMsg').innerHTML='<div class="err">'+esc(t('Could not reach the Google Sheet. Check your internet connection and the Web app URL.'))+'</div>'});
@@ -242,8 +273,8 @@ function fillFilters(){
 }
 
 function filtered(){
-  var days=+$('fRange').value,since=days?Date.now()-days*864e5:0,em=$('fEmirate').value,gr=$('fGrade').value,sc=norm($('fSchool').value);
-  return ALL.filter(function(x){return x.t.getTime()>=since&&(!em||x.em===em)&&(!gr||x.grade===gr)&&(!sc||norm(x.school).indexOf(sc)>-1)});
+  var days=+$('fRange').value,since=days?Date.now()-days*864e5:0,ar=$('fArea').value,em=$('fEmirate').value,gr=$('fGrade').value,sc=norm($('fSchool').value);
+  return ALL.filter(function(x){return x.t.getTime()>=since&&(!ar||areaOf(x.page)===ar)&&(!em||x.em===em)&&(!gr||x.grade===gr)&&(!sc||norm(x.school).indexOf(sc)>-1)});
 }
 
 function bars(id,items,fmt){
@@ -275,7 +306,33 @@ function render(){
   bars('avgScore',Object.keys(sa).filter(function(k){return sa[k].length>=3}).map(function(k){var a=sa[k];return{k:k,v:Math.round(100*a.reduce(function(p,c){return p+c},0)/a.length),tip:a.length+' '+t('attempts')}})
     .sort(function(a,b){return b.v-a.v}).slice(0,12),function(v){return v+'%'});
 
-  renderWeekly(R);renderSchools(R);renderClasses(R);
+  renderWeekly(R);renderSchools(R);renderClasses(R);renderMocks(R);
+}
+
+/* ---------- Term 2 mock exams ---------- */
+function renderMocks(R){
+  var g={};
+  R.forEach(function(x){if(x.ev!=='score'||!x.total||areaOf(x.page)!=='mocks')return;
+    var m=String(x.act||'').match(/Mock Exam (\d)\s*·\s*(Reading|Writing)/i);if(!m)return;
+    var k=pageName(x.page).replace(/^Term 2 mocks · /,'')+'|'+m[1]+'|'+m[2];
+    var o=g[k]=g[k]||{n:0,devs:{},sum:0,total:x.total};o.n++;o.devs[x.dev]=1;o.sum+=x.score/x.total});
+  var keys=Object.keys(g).sort();
+  $('mocks').innerHTML=keys.length?'<tr><th>'+esc(t('Grade'))+'</th><th>'+esc(t('Mock'))+'</th><th>'+esc(t('Paper'))+'</th><th class="num">'+esc(t('Students'))+'</th><th class="num">'+esc(t('Attempts'))+'</th><th class="num">'+esc(t('Average'))+'</th></tr>'+
+    keys.map(function(k){var p=k.split('|'),o=g[k],avg=o.sum/o.n;return'<tr><td>'+esc(p[0])+'</td><td>'+p[1]+'</td><td>'+esc(t(p[2]))+'</td><td class="num">'+Object.keys(o.devs).length+'</td><td class="num">'+o.n+'</td><td class="num"><b>'+(Math.round(avg*o.total*10)/10)+' / '+o.total+'</b> ('+Math.round(100*avg)+'%)</td></tr>'}).join('')
+    :'<tr><td>'+esc(t('No mock exam results yet.'))+'</td></tr>';
+}
+
+/* ---------- what visitors see (public counter) ---------- */
+function renderPublic(){
+  var min=(window.HUB_CONFIG&&HUB_CONFIG.SHOW_COUNTER_FROM)||50,box=$('publicBadge');
+  fetch(API+'?action=stats',{credentials:'omit'}).then(function(r){return r.json()}).then(function(d){
+    if(!d||!d.ok)throw 0;
+    var n=d.students>=100?Math.floor(d.students/10)*10+'+':d.students;
+    var badge='🎓 Used by '+n+' students from '+d.schools+' school'+(d.schools==1?'':'s');
+    var on=d.students>=min;
+    box.innerHTML='<div style="display:inline-block;padding:8px 18px;border-radius:999px;background:var(--navy);color:#fff;font-weight:700">'+esc(badge)+'</div>'+
+      '<p class="sub" style="margin-top:8px">'+(on?'✅ '+esc(t('Showing on the home page now.')):'⏳ '+esc(t('Hidden for now. It appears automatically when'))+' '+min+' '+esc(t('students have used the hub'))+' ('+d.students+' '+esc(t('so far'))+').')+'</p>';
+  }).catch(function(){box.innerHTML='<p class="sub">'+esc(t('Could not load the public count.'))+'</p>'});
 }
 
 /* ---------- students per week (weeks start on Monday) ---------- */
@@ -363,7 +420,7 @@ document.addEventListener('click',function(e){
   var tab=e.target.closest('#classTabs button');if(tab){activeClass=tab.dataset.code;openStudent='';render();return}
   var tr=e.target.closest('tr[data-st]');if(tr){openStudent=openStudent===tr.dataset.st?'':tr.dataset.st;render()}
 });
-['fRange','fEmirate','fGrade'].forEach(function(id){$(id).addEventListener('change',render)});
+['fRange','fArea','fEmirate','fGrade'].forEach(function(id){$(id).addEventListener('change',render)});
 $('fSchool').addEventListener('input',render);
 $('loginBtn').onclick=function(){login($('pw').value)};
 $('pw').addEventListener('keydown',function(e){if(e.key==='Enter')login($('pw').value)});
@@ -373,6 +430,7 @@ $('logout').onclick=function(){try{sessionStorage.removeItem('elh_pw')}catch(e){
 /* ---------- printable summary (student names are left out) ---------- */
 $('print').onclick=function(){
   var r=$('fRange'),parts=[r.options[r.selectedIndex].textContent];
+  if($('fArea').value)parts.push($('fArea').selectedOptions[0].textContent);
   if($('fEmirate').value)parts.push($('fEmirate').value);
   if($('fGrade').value)parts.push($('fGrade').value);
   if($('fSchool').value.trim())parts.push($('fSchool').value.trim());
