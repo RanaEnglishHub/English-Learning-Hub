@@ -202,3 +202,10 @@ body.bk-nokey .bk-key{display:none}
 @media print{.bk-words{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .bk-toc td:nth-child(1),.bk-toc td:nth-child(2){white-space:nowrap}
 @media print{.bk-toc table{font-size:10pt}.bk-toc td,.bk-toc th{padding:2px 6px}}
+.bk-credit{margin:26px auto 0;max-width:620px;border-top:2px solid var(--lilac-2);padding-top:14px;font-size:13.5px;color:var(--muted);line-height:1.5}
+@media print{
+  @page{
+    @bottom-left{content:"Prepared by Miss Rana Rayes · Teacher initiative · Not an official MOE publication · Free, not for sale";font-family:"Segoe UI",Arial,sans-serif;font-size:8pt;color:#666}
+    @bottom-right{content:"Page " counter(page) " of " counter(pages);font-family:"Segoe UI",Arial,sans-serif;font-size:8pt;color:#666}
+  }
+}

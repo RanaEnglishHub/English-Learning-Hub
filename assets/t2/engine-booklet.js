@@ -72,12 +72,17 @@
   function build() {
     app.innerHTML = '';
     var tools = h('div', { class: 'bk-tools noprint' },
-      '<button class="btn" type="button" id="bkPrint">🖨 Print / Save as PDF</button> <label class="small"><input type="checkbox" id="bkKey"> Include the answer key</label> <a class="small" href="./">← Back to Term 2 practice</a>');
+      '<button class="btn" type="button" id="bkPrint">🖨 Print / Save as PDF</button> <label class="small"><input type="checkbox" id="bkKey" checked> Include the answer key (untick for a student copy)</label> <a class="small" href="./">← Back to Term 2 practice</a>');
     app.appendChild(tools);
     var cover = h('section', { class: 'bk-cover' },
       '<div class="bk-tag">Term 2 · Activity Booklet</div><h2>' + esc(B.grade) + '</h2><p>' + esc(B.sub) + '</p>' +
       '<div class="bk-name">Name: ' + blank(260) + ' Class: ' + blank(80) + '</div>' +
-      '<p class="small">Extra activities for every lesson, in the same order as your lessons. Do them after each lesson, or use them to revise.</p>');
+      '<p class="small">Extra activities for every lesson, in the same order as your lessons. Do them after each lesson, or use them to revise.</p>' +
+      '<div class="bk-credit"><b>Prepared by Miss Rana Rayes</b>, English Teacher · English Learning Hub<br>' +
+      'An independent teacher initiative to support students. This is <b>not an official publication of the Ministry of Education</b>. ' +
+      'The activities are original and follow the lesson order, vocabulary and grammar of the Term 2 CCG (2026–2027); they do not replace the official lessons or resources.<br>' +
+      '<b>Free for classroom and home use. Not for sale.</b> Please keep the author\'s name and this notice when you print or share it.<br>' +
+      '<span class="small">© ' + new Date().getFullYear() + ' Rana Rayes · Version ' + esc(B.version || '1.0') + ' · ranaenglishhub.github.io/English-Learning-Hub</span></div>');
     app.appendChild(cover);
     var toc = h('section', { class: 'bk-toc' }, '<h3>Contents</h3>');
     var tl = '<table>';
