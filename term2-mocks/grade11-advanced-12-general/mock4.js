@@ -15,14 +15,14 @@ window.T2_MOCKS.push({
           'In my opinion, the solution is not to stop tourism but to manage it wisely. Tourists can also help by travelling outside peak season, exploring less famous destinations and respecting local customs. Tourism should be a bridge between cultures, not a burden on the people who welcome visitors.'
         ],
         qs: [
-          { q: 'What is "overtourism"?', o: ['Too many tourists causing problems for a place', 'A type of holiday', 'A tourist tax', 'A travel website'], a: 0, why: 'Paragraph 1.' },
-          { q: 'Which is NOT given as a cause of overtourism?', o: ['Bad weather', 'Cheap flights', 'Online booking', 'Social media'], a: 0, why: 'Paragraph 2.' },
-          { q: 'How does social media contribute?', o: ['Popular online locations attract crowds quickly.', 'It discourages travel.', 'It makes flights cheaper.', 'It closes hotels.'], a: 0, why: 'Paragraph 2.' },
-          { q: 'Why can local families no longer afford to live in some centres?', o: ['Apartments have become holiday rentals.', 'Taxes are too low.', 'There are too few tourists.', 'Shops have closed.'], a: 0, why: 'Paragraph 3.' },
-          { q: 'Which measure have some cities introduced?', o: ['Tourist taxes and limits on cruise ships', 'Free hotels', 'Banning all visitors', 'More souvenir shops'], a: 0, why: 'Paragraph 4.' },
-          { q: 'What is the purpose of time slots at popular sites?', o: ['To control visitor numbers', 'To raise prices only', 'To close the sites', 'To attract more crowds'], a: 0, why: 'Inference from paragraph 4.' },
-          { q: 'What is the writer\'s opinion?', o: ['Tourism should be managed, not stopped.', 'Tourism should be banned.', 'Residents should leave.', 'Overtourism is not a problem.'], a: 0, why: 'Paragraph 5.' },
-          { q: 'What does the writer mean by tourism being "a bridge between cultures"?', o: ['It should connect people from different cultures.', 'Tourists should build bridges.', 'Bridges attract tourists.', 'Culture is not important.'], a: 0, why: 'Metaphor.' }
+{ q: 'What is "overtourism"?', o: ['too many tourists harming a place', 'a type of cheap holiday package sold online to young travellers', 'a tourist tax', 'a travel website'], a: 0, why: 'Paragraph 1.' },
+          { q: 'Which is NOT given as a cause of overtourism?', o: ['bad weather', 'cheap flights and cruise ships that bring large groups', 'online booking', 'social media'], a: 0, why: 'Paragraph 2.' },
+          { q: 'According to paragraph 2, how does social media add to the problem?', o: ['It sends crowds to the same places', 'It makes flights and hotel rooms more expensive for families', 'It discourages travel', 'It closes hotels'], a: 0, why: 'Popular online locations attract thousands.' },
+          { q: 'Why can some local families no longer afford to live in historic centres?', o: ['Homes have become holiday rentals', 'The government has raised taxes on all residents who live near monuments', 'There are no schools', 'Shops have closed'], a: 0, why: 'Paragraph 3.' },
+          { q: 'What is the main purpose of the measures in paragraph 4?', o: ['to protect residents and sites', 'to increase the number of tourists visiting each city during the summer months', 'to close historic sites', 'to raise hotel prices'], a: 0, why: 'Paragraph 4.' },
+          { q: 'Why do some sites require visitors to book time slots?', o: ['to control visitor numbers', 'to make sure that only rich tourists can enter the most famous monuments', 'to help tour guides', 'to reduce prices'], a: 0, why: 'Inference.' },
+          { q: 'What is the writer\'s position on tourism?', o: ['It should be managed, not stopped', 'It should be banned in all historic cities because it causes too much damage', 'It has no real problems', 'Residents should leave'], a: 0, why: 'Paragraph 5.' },
+          { q: 'What does the metaphor "a bridge between cultures" suggest tourism SHOULD do?', o: ['connect people', 'build new transport links between cities and tourist sites', 'replace local culture', 'separate visitors from residents'], a: 0, why: 'It should bring cultures together.' }
         ]
       },
       {
@@ -35,14 +35,14 @@ window.T2_MOCKS.push({
           'Perhaps the lesson is that progress and happiness do not always move together. Modern life offers enormous advantages, but we may need to make a conscious effort to protect the relationships and community spirit that our grandparents took for granted.'
         ],
         qs: [
-          { q: 'How did older generations use to live?', o: ['With fewer possessions and strong dependence on family', 'With many possessions', 'Alone in cities', 'Without working'], a: 0, why: 'Paragraph 1.' },
-          { q: 'What do surveys suggest about older people\'s childhoods?', o: ['Many describe them as deeply happy.', 'Most were unhappy.', 'They cannot remember them.', 'They were very short.'], a: 0, why: 'Paragraph 1.' },
-          { q: 'What acted as a "safety net" in traditional villages?', o: ['The solidarity of the community', 'Government services', 'Insurance companies', 'Banks'], a: 0, why: 'Paragraph 2.' },
-          { q: 'What is linked to life satisfaction, according to paragraph 3?', o: ['Face-to-face social interactions', 'Screen time', 'Working longer hours', 'Owning more things'], a: 0, why: 'Paragraph 3.' },
-          { q: 'Why does the writer say "we should not romanticise the past"?', o: ['Life in the past also had serious problems.', 'The past was perfect.', 'Older people exaggerate.', 'Research is unreliable.'], a: 0, why: 'Paragraph 4.' },
-          { q: 'The word "conscious" in paragraph 5 means…', o: ['deliberate and aware', 'accidental', 'unwilling', 'quick'], a: 0, why: 'Intentional effort.' },
-          { q: 'What is the main lesson of the article?', o: ['Progress does not automatically bring happiness; relationships need protecting.', 'We should return to village life.', 'Modern medicine is unimportant.', 'Grandparents were always right.'], a: 0, why: 'Paragraph 5.' },
-          { q: 'How is the article balanced?', o: ['It presents benefits of the past and its disadvantages.', 'It only criticises modern life.', 'It only praises the past.', 'It gives no evidence.'], a: 0, why: 'Paragraphs 2–4.' }
+{ q: 'Why does the writer mention that older people describe their childhoods as "deeply happy"?', o: ['to contrast hardship with happiness', 'to prove that modern life makes everyone unhappy', 'to describe village life in detail', 'to praise grandparents'], a: 0, why: 'They had little, yet were happy.' },
+          { q: 'What is the function of the term "safety net" in paragraph 2?', o: ['to show the community protected people', 'to describe a real net used by fishermen in traditional villages', 'to explain government services', 'to criticise villages'], a: 0, why: 'Community support acted like social services.' },
+          { q: 'What link does paragraph 3 make?', o: ['face-to-face time and life satisfaction', 'screens and better education for young people who live in villages', 'stories and intelligence', 'speed and success'], a: 0, why: 'Social interactions are linked to satisfaction.' },
+          { q: 'Why does the writer warn against "romanticising" the past?', o: ['The past had serious problems', 'Older people do not remember their childhoods correctly and often invent stories', 'Modern life is perfect', 'Romance is unimportant'], a: 0, why: 'Low life expectancy, limited health care and education.' },
+          { q: 'Which statement best describes the writer\'s approach?', o: ['balanced and reflective', 'strongly in favour of returning to traditional village life without modern technology', 'only critical of the past', 'humorous'], a: 0, why: 'Benefits of both past and present.' },
+          { q: 'What does "progress and happiness do not always move together" mean?', o: ['More development does not guarantee more happiness', 'People were always happier in the past than they are in modern cities today', 'Progress makes people unhappy', 'Happiness causes progress'], a: 0, why: 'Paragraph 5.' },
+          { q: 'What does the writer imply we should do?', o: ['protect relationships deliberately', 'give up modern medicine and comfortable homes to live as our grandparents did', 'ignore the past', 'move to villages'], a: 0, why: '"make a conscious effort to protect the relationships".' },
+          { q: 'Which phrase shows that grandparents did not value community consciously?', o: ['"took for granted"', '"enormous advantages that modern life offers to everyone in the world"', '"deeply happy"', '"slower pace"'], a: 0, why: 'Took for granted = did not notice its value.' }
         ]
       },
       {

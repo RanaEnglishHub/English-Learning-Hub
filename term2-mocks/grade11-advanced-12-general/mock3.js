@@ -15,14 +15,14 @@ window.T2_MOCKS.push({
           'Despite these criticisms, the movement\'s message has spread widely. Many schools now have vegetable gardens, and farmers\' markets have become popular in cities around the world, including in the UAE. For many people, slowing down to enjoy a meal has become a way to resist the fast pace of modern life.'
         ],
         qs: [
-          { q: 'How did the Slow Food movement begin?', o: ['With a protest against a fast-food restaurant in Rome', 'With a cookbook', 'With a government law', 'With a farm in the UAE'], a: 0, why: 'Paragraph 1.' },
-          { q: 'What was unusual about the protest?', o: ['Protesters handed out pasta.', 'Protesters were silent.', 'It happened at night.', 'It was online.'], a: 0, why: 'Paragraph 1.' },
-          { q: 'What does "clean" mean in the movement\'s idea?', o: ['Produced without harming the environment', 'Washed carefully', 'Cheap', 'Fast to cook'], a: 0, why: 'Paragraph 2.' },
-          { q: 'What is the "Ark of Taste"?', o: ['A catalogue of foods in danger of disappearing', 'A restaurant', 'A ship', 'A farm'], a: 0, why: 'Paragraph 3.' },
-          { q: 'The word "extinction" in paragraph 3 means…', o: ['disappearing completely', 'becoming popular', 'getting cheaper', 'being exported'], a: 0, why: 'No longer existing.' },
-          { q: 'What criticism of the movement is mentioned?', o: ['Slow food can be expensive and time-consuming.', 'It is unhealthy.', 'It harms farmers.', 'It is only for children.'], a: 0, why: 'Paragraph 4.' },
-          { q: 'Which development shows the movement\'s influence?', o: ['School vegetable gardens and farmers\' markets', 'More fast-food chains', 'Fewer farmers', 'Higher food prices'], a: 0, why: 'Paragraph 5.' },
-          { q: 'What is the writer\'s overall attitude to the movement?', o: ['Generally positive, while noting criticisms', 'Completely negative', 'Uninterested', 'Angry'], a: 0, why: 'Balanced but positive.' }
+{ q: 'How did the Slow Food movement begin?', o: ['with a protest in Rome', 'with a law passed by the Italian government to protect traditional restaurants', 'with a famous cookbook', 'at a farmers\' market'], a: 0, why: 'Paragraph 1.' },
+          { q: 'What made the protest unusual?', o: ['Protesters handed out pasta', 'It took place online', 'Protesters shouted slogans and blocked the entrance of the new restaurant for hours', 'It was silent'], a: 0, why: 'Paragraph 1.' },
+          { q: 'In the movement\'s idea, "fair" refers to…', o: ['fair pay for food workers', 'equal portion sizes for every customer in every restaurant that joins the movement', 'clean kitchens', 'low prices'], a: 0, why: 'Paragraph 2.' },
+          { q: 'What is the purpose of the "Ark of Taste"?', o: ['to protect foods at risk of disappearing', 'to rank restaurants', 'to record the most popular recipes in each of the 160 member countries', 'to sell rare cheeses'], a: 0, why: 'Paragraph 3.' },
+          { q: 'The word "extinction" in paragraph 3 means…', o: ['disappearing completely', 'becoming fashionable', 'being exported to other countries in large amounts', 'being cooked'], a: 0, why: 'No longer existing.' },
+          { q: 'What criticism of the movement is mentioned?', o: ['It can be expensive and time-consuming', 'It encourages people to eat more fast food at home with their families', 'It harms farmers', 'It ignores taste'], a: 0, why: 'Paragraph 4.' },
+          { q: 'Which development shows the movement\'s influence in the UAE?', o: ['popular farmers\' markets', 'new laws banning fast-food restaurants near historic sites', 'fewer schools', 'more fast-food chains'], a: 0, why: 'Paragraph 5.' },
+          { q: 'What does the writer suggest in the final sentence?', o: ['Slow meals can be a response to fast-paced life', 'People should stop working and spend all day cooking traditional meals', 'Fast food is always unhealthy', 'Life was slower in Rome'], a: 0, why: '"a way to resist the fast pace of modern life".' }
         ]
       },
       {
@@ -35,14 +35,14 @@ window.T2_MOCKS.push({
           'The power came back after midnight, but something had changed for good. Today, our building has a monthly dinner in the garden, a group chat for helping each other, and a children\'s club on Saturdays. Looking back, I realise that the power cut gave us the most valuable thing of all: a community.'
         ],
         qs: [
-          { q: 'What was the relationship between neighbours at first?', o: ['Polite but distant', 'Very close', 'Unfriendly', 'They had never seen each other.'], a: 0, why: 'Paragraph 1.' },
-          { q: 'Why did families go down to the garden?', o: ['The building was hot because of a power cut.', 'There was a party.', 'There was a fire.', 'They were moving out.'], a: 0, why: 'Paragraph 2.' },
-          { q: 'Why did Mrs Fernandes bring her ice cream?', o: ['She had been worrying it would melt.', 'It was her birthday.', 'She wanted to sell it.', 'She didn\'t like ice cream.'], a: 0, why: 'Paragraph 3.' },
-          { q: 'What does the food shared in paragraph 3 show?', o: ['The cultural diversity of the building', 'That everyone was hungry', 'That the shops were closed', 'That people disliked each other'], a: 0, why: 'Different national foods.' },
-          { q: 'What did the writer learn about the neighbour on the fourth floor?', o: ['He used to be a football coach in Egypt.', 'He was a chef.', 'He had lived in five countries.', 'He owned the building.'], a: 0, why: 'Paragraph 4.' },
-          { q: 'What has changed since the power cut?', o: ['The building now has regular community activities.', 'Everyone moved out.', 'The garden was closed.', 'Nothing changed.'], a: 0, why: 'Paragraph 5.' },
-          { q: 'Which phrase means "permanently"?', o: ['for good', 'one by one', 'at first', 'within minutes'], a: 0, why: 'for good = permanently.' },
-          { q: 'What is the main message?', o: ['An unexpected event can bring people together as a community.', 'Power cuts are dangerous.', 'Neighbours should not share food.', 'Apartment buildings are too hot.'], a: 0, why: 'Paragraph 5.' }
+{ q: 'What is the purpose of the first paragraph?', o: ['to show how distant the neighbours were', 'to describe the building\'s design', 'to explain why the families came from nine different countries', 'to complain about the lift'], a: 0, why: 'They barely spoke.' },
+          { q: 'Why does the writer describe the heat as "unbearable"?', o: ['to explain why everyone went outside', 'to criticise the electricity company for its poor service in summer', 'to describe the weather in Sharjah', 'to show that she was ill'], a: 0, why: 'It explains why families gathered in the garden.' },
+          { q: 'What role does Mrs Fernandes\'s ice cream play in the story?', o: ['It breaks the awkward atmosphere', 'It shows that she was worried about money', 'It causes an argument between the families about who should eat it first', 'It melts'], a: 0, why: 'After she shares it, the garden fills with laughter.' },
+          { q: 'What does the variety of food in paragraph 3 suggest?', o: ['Each family contributed something from its own culture', 'The families had planned the party for weeks before the power cut happened', 'The shops were still open', 'Everyone preferred Emirati tea'], a: 0, why: 'Samosas, dates, coffee and Emirati tea.' },
+          { q: 'What does the writer learn in paragraph 4?', o: ['Her neighbours had interesting lives', 'Her neighbours did not want to talk about their home countries or their families', 'The coach still works in Egypt', 'The family opposite will move'], a: 0, why: 'A former football coach; a family who lived in five countries.' },
+          { q: 'What does "something had changed for good" mean?', o: ['The change was permanent', 'The change was positive but would only last until the electricity came back on', 'The building was repaired', 'Nothing changed'], a: 0, why: 'for good = permanently.' },
+          { q: 'Which statement would the writer MOST LIKELY agree with?', o: ['Shared difficulties can build communities', 'Power cuts should happen more often in big apartment buildings in summer', 'Neighbours should not share food', 'People from different countries rarely get along'], a: 0, why: 'The power cut created a community.' },
+          { q: 'What is ironic about the ending of the story?', o: ['A power failure brought people together', 'The writer moved to another building soon after the dinner in the garden ended', 'The children\'s club was cancelled', 'The neighbours argued again'], a: 0, why: 'Losing power gave them "the most valuable thing of all".' }
         ]
       },
       {

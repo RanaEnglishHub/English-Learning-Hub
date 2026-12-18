@@ -17,14 +17,14 @@ window.T2_MOCKS.push({
           'Street food also brings people together. Customers stand side by side at busy stalls, chat with the cook and share tables with strangers. In a world where many people eat alone in front of screens, this simple experience reminds us that food is about community as much as nutrition.'
         ],
         qs: [
-          { q: 'Why is street food popular, according to paragraph 1?', o: ['It is cheap, quick and tasty.', 'It is always healthy.', 'It is only for tourists.', 'It is cooked at home.'], a: 0, why: 'Paragraph 1.' },
-          { q: 'Why do many workers depend on street food?', o: ['They do not have time to cook.', 'They are tourists.', 'It is free.', 'Restaurants are closed.'], a: 0, why: 'Paragraph 2.' },
-          { q: 'What does the writer say about the idea that street food is always unhealthy?', o: ['It is true.', 'It is not true.', 'It is true only in Asia.', 'The writer does not mention it.'], a: 1, why: 'Paragraph 3: "this is not true".' },
-          { q: 'Why does the writer mention Vietnamese noodle soup?', o: ['As an example of healthy street food', 'To show that street food is expensive', 'To compare prices', 'To give a recipe'], a: 0, why: 'It supports the idea that street food can be healthy.' },
-          { q: 'What are the main health risks of street food?', o: ['Too many vegetables', 'Food fried in old oil or kept at the wrong temperature', 'Too much water', 'Small portions'], a: 1, why: 'Paragraph 3.' },
-          { q: 'What do vendors learn in food safety training?', o: ['How to cook faster', 'How to wash hands and store food safely', 'How to advertise', 'How to speak English'], a: 1, why: 'Paragraph 4.' },
-          { q: 'What is the result of the training programmes?', o: ['Fewer cases of food poisoning', 'Higher prices', 'Fewer vendors', 'More tourists'], a: 0, why: 'Paragraph 4.' },
-          { q: 'What is the main idea of the last paragraph?', o: ['Street food connects people.', 'People should eat alone.', 'Screens are useful.', 'Street food is expensive.'], a: 0, why: 'Food is about community as much as nutrition.' }
+{ q: 'According to paragraph 1, why is street food popular?', o: ['It is cheap, quick and full of local flavour', 'It is always healthier than restaurant food and cooked by trained chefs', 'It is mainly sold to tourists', 'It is cooked at home and sold on the street'], a: 0, why: 'Paragraph 1.' },
+          { q: 'What does paragraph 2 mainly show?', o: ['Street food is important for local workers too', 'Tourists in Asia spend more money on street food than on hotels', 'Most meals in Asia are cooked at home', 'Street stalls are closing in many cities'], a: 0, why: 'Millions of workers depend on it.' },
+          { q: 'What is the writer\'s view of the idea that street food is always unhealthy?', o: ['It is partly true for fried food, so all street food should be avoided', 'It is not true', 'It is true in most countries', 'The writer does not give a view'], a: 1, why: '"Some people believe… but this is not true."' },
+          { q: 'Why does the writer mention Vietnamese noodle soup?', o: ['to give a recipe that readers can make at home', 'as an example of healthy street food', 'to compare prices with burgers', 'to show that soup is popular with tourists'], a: 1, why: 'It supports the claim that street food can be healthy.' },
+          { q: 'According to the text, what causes most health risks?', o: ['eating too many vegetables, beans and grains', 'old oil and food kept at the wrong temperature', 'cooking food in front of the customer instead of in a kitchen', 'eating standing up'], a: 1, why: 'Paragraph 3.' },
+          { q: 'What do vendors learn in the training programmes?', o: ['how to cook dishes from other countries and sell them to tourists', 'how to keep food and their hands clean and safe', 'how to set their prices', 'how to speak to tourists'], a: 1, why: 'Paragraph 4.' },
+          { q: 'What has happened in cities with training programmes?', o: ['There have been fewer cases of food poisoning', 'Prices have risen because vendors must pay for expensive courses', 'Many vendors have stopped working', 'Tourists have stopped buying street food'], a: 0, why: 'Paragraph 4.' },
+          { q: 'Which sentence best expresses the main idea of the last paragraph?', o: ['Street food brings people together', 'People should stop eating in front of screens and always eat with their families at home', 'Street food is better than restaurant food', 'Cooks should talk more to customers'], a: 0, why: 'Food is about community as much as nutrition.' }
         ]
       },
       {
@@ -37,14 +37,14 @@ window.T2_MOCKS.push({
           'Looking back, those three days changed me. I am still a quiet person, but I am no longer afraid of speaking to new people. I also discovered how much I love my town\'s history. Next year, I want to help train the new volunteers.'
         ],
         qs: [
-          { q: 'Why did the writer almost not apply?', o: ['She was shy and nervous.', 'She was too busy.', 'She did not know the town.', 'She was ill.'], a: 0, why: 'Paragraph 1.' },
-          { q: 'Who encouraged the writer to apply?', o: ['Her teacher', 'Her friend Fatima', 'Her mother', 'A tourist'], a: 1, why: 'Paragraph 1.' },
-          { q: 'What was the writer doing when the Italian family arrived?', o: ['Standing at the entrance with a map', 'Eating at the bakery', 'Visiting the fort', 'Training new volunteers'], a: 0, why: 'Paragraph 2.' },
-          { q: 'Where is the bakery?', o: ['Opposite the fort', 'Between the pottery shop and the old well', 'Behind the school', 'Next to the entrance'], a: 1, why: 'Paragraph 2.' },
-          { q: 'How did the writer feel when the family came back?', o: ['Annoyed', 'Her nervousness disappeared and she felt useful.', 'Bored', 'Confused'], a: 1, why: 'Paragraph 3.' },
-          { q: 'What did the writer learn to say when she did not know an answer?', o: ['"Ask someone else."', '"I\'m not sure, but I can find out for you."', '"That is not my job."', '"Go to the fort."'], a: 1, why: 'Paragraph 4.' },
-          { q: 'What can we infer about the writer at the end?', o: ['She regrets volunteering.', 'She has become more confident.', 'She wants to move to Italy.', 'She will stop volunteering.'], a: 1, why: 'She is no longer afraid and wants to train others.' },
-          { q: 'Which word best describes the writer\'s experience?', o: ['life-changing', 'boring', 'frightening', 'useless'], a: 0, why: '"Those three days changed me."' }
+{ q: 'Why does the writer mention that she "almost didn\'t apply"?', o: ['to show how much she changed by the end', 'to explain why she was chosen as the best volunteer of the festival', 'to criticise the school\'s announcement', 'to show that Fatima was a better guide'], a: 0, why: 'It contrasts her shyness at the start with her confidence later.' },
+          { q: 'What does Fatima\'s comment suggest about her?', o: ['She wanted to apply but was too busy with her own studies', 'She believed in her friend\'s abilities', 'She knew the old town better than the writer', 'She was jealous of the writer'], a: 1, why: '"You know the old town better than anyone. You should try."' },
+          { q: 'How did the writer manage her nerves with the Italian family?', o: ['She asked another volunteer to help', 'She remembered her training and spoke slowly', 'She gave them a printed map instead of speaking to them', 'She avoided eye contact'], a: 1, why: 'Paragraph 2.' },
+          { q: 'Why was the child\'s drawing important to the writer?', o: ['It showed her that she had helped someone', 'It was the best drawing of the fort she had ever seen during the festival', 'She wanted to sell it', 'It reminded her of her own childhood'], a: 0, why: 'At that moment she realised she had made someone\'s day better.' },
+          { q: 'What does the writer\'s answer "I\'m not sure, but I can find out for you" show?', o: ['She learned to be honest and helpful', 'She did not know the town at all', 'She avoided answering difficult questions from tourists by sending them away', 'She was too shy to speak'], a: 0, why: 'It shows honesty and willingness to help.' },
+          { q: 'Which word best describes the writer at the END of the text?', o: ['anxious', 'confident', 'disappointed', 'bored'], a: 1, why: 'She is no longer afraid and wants to train others.' },
+          { q: 'Which statement is the writer MOST LIKELY to agree with?', o: ['Shy people should avoid jobs that involve speaking to the public', 'Trying something difficult can help you grow', 'Tourists ask too many questions', 'Only confident people should volunteer'], a: 1, why: 'Her experience changed her.' },
+          { q: 'What is the main purpose of the final paragraph?', o: ['to reflect on what the experience taught her', 'to describe the history of the old town and its buildings in detail', 'to advertise next year\'s festival', 'to thank Fatima'], a: 0, why: '"Looking back, those three days changed me."' }
         ]
       },
       {

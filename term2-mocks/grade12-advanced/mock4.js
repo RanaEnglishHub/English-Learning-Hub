@@ -15,14 +15,14 @@ window.T2_MOCKS.push({
           'Experts agree that the success of any arrangement depends on clear rules. Companies that set limits on working hours, train managers to judge results rather than visibility, and create regular opportunities for teams to meet in person tend to report the highest levels of staff satisfaction.'
         ],
         qs: [
-          { q: 'What did many companies expect when employees began working from home?', o: ['That productivity would fall', 'That costs would rise', 'That staff would resign', 'That offices would expand'], a: 0, why: 'Paragraph 1.' },
-          { q: 'What actually happened to productivity, according to studies?', o: ['It stayed the same or increased.', 'It fell sharply.', 'It could not be measured.', 'It doubled.'], a: 0, why: 'Paragraph 1.' },
-          { q: 'Which benefit for parents is mentioned?', o: ['Collecting children from school', 'Higher salaries', 'Longer holidays', 'Free childcare'], a: 0, why: 'Paragraph 2.' },
-          { q: 'What problem does paragraph 3 describe?', o: ['The boundary between work and home became unclear.', 'Workers had no laptops.', 'Managers visited homes.', 'Commutes became longer.'], a: 0, why: 'Paragraph 3.' },
-          { q: 'The word "counterparts" in paragraph 3 refers to…', o: ['employees doing similar jobs in the office', 'family members', 'managers', 'customers'], a: 0, why: 'People in the equivalent role.' },
-          { q: 'What is a hybrid model?', o: ['Part of the week at home and part in the office', 'Working only at night', 'Sharing one job between two people', 'Working without a manager'], a: 0, why: 'Paragraph 4.' },
-          { q: 'What concern do critics raise about hybrid work?', o: ['Office-based staff may be promoted faster.', 'It costs too much.', 'It reduces flexibility.', 'It is illegal.'], a: 0, why: 'Paragraph 4.' },
-          { q: 'According to experts, what makes an arrangement successful?', o: ['Clear rules and judging results rather than visibility', 'Banning remote work', 'Longer working hours', 'Fewer meetings in person'], a: 0, why: 'Paragraph 5.' }
+{ q: 'What did many companies expect when employees first worked from home?', o: ['lower productivity', 'that employees would ask for higher salaries to pay for home offices', 'higher costs', 'more absenteeism'], a: 0, why: 'Paragraph 1.' },
+          { q: 'What did studies actually find?', o: ['Productivity stayed stable or increased', 'Productivity fell sharply in every sector during the first year', 'Productivity could not be measured', 'Productivity doubled'], a: 0, why: 'Paragraph 1.' },
+          { q: 'Why did parents in particular benefit from remote work?', o: ['They could collect their children from school', 'They received extra money from their employers for childcare and transport', 'They worked fewer hours', 'They no longer needed day-care'], a: 0, why: 'Paragraph 2.' },
+          { q: 'What problem does paragraph 3 mainly describe?', o: ['difficulty separating work and home life', 'a shortage of laptops and reliable internet connections in many homes', 'longer commutes', 'stricter managers'], a: 0, why: 'Blurred boundaries.' },
+          { q: 'The word "counterparts" in paragraph 3 refers to…', o: ['office-based employees in similar roles', 'family members who also work from home and share the kitchen table', 'managers', 'customers'], a: 0, why: 'People in equivalent jobs.' },
+          { q: 'What is a "two-tier workforce"?', o: ['a workforce where some employees are treated better', 'a company with two separate offices in different cities that compete with each other', 'a system of job sharing', 'a team with two managers'], a: 0, why: 'Office workers may be promoted faster.' },
+          { q: 'According to experts, which companies report the highest staff satisfaction?', o: ['those with clear rules and regular team meetings', 'those that pay the highest salaries regardless of where employees work', 'those that ban remote work', 'those with the newest offices'], a: 0, why: 'Paragraph 5.' },
+          { q: 'What is the overall tone of the article?', o: ['balanced', 'strongly opposed to remote work and critical of employees who prefer it', 'humorous', 'nostalgic'], a: 0, why: 'It presents benefits, problems and solutions.' }
         ]
       },
       {
@@ -35,14 +35,14 @@ window.T2_MOCKS.push({
           'Looking back, I realise that the garden achieved what years of polite conversations had not. Working towards a shared goal made our families see each other as partners rather than rivals. The lemon trees are now taller than both of us, and the competition between our families has become a friendly joke.'
         ],
         qs: [
-          { q: 'How would you describe the relationship between the two families at first?', o: ['Polite but competitive', 'Very close', 'Openly hostile', 'Completely unknown to each other'], a: 0, why: 'Paragraph 1.' },
-          { q: 'What was the problem with the land between the houses?', o: ['It was full of rubbish and weeds.', 'It was too expensive.', 'It belonged to the school.', 'It was flooded.'], a: 0, why: 'Paragraph 2.' },
-          { q: 'Who taught the teenagers to prepare the soil?', o: ['Faisal\'s grandfather', 'The writer\'s father', 'A municipality worker', 'Their teacher'], a: 0, why: 'Paragraph 3.' },
-          { q: 'Why was there "an awkward silence" when the parents found out?', o: ['They were surprised and unsure how to react.', 'They were angry about the rubbish.', 'They did not like gardening.', 'They had argued that morning.'], a: 0, why: 'Inference from paragraph 4.' },
-          { q: 'What did the writer\'s father do after the silence?', o: ['He started helping with the garden.', 'He complained to the municipality.', 'He left the house.', 'He removed the plants.'], a: 0, why: 'Paragraph 4.' },
-          { q: 'What tense is used in "what we had been doing"?', o: ['Past perfect continuous, for an earlier ongoing action', 'Present perfect', 'Past simple', 'Future'], a: 0, why: 'An action continuing before another past moment.' },
-          { q: 'What does the writer conclude?', o: ['A shared goal turned rivals into partners.', 'Gardening is difficult.', 'Neighbours should not talk.', 'Competition is always harmful.'], a: 0, why: 'Paragraph 5.' },
-          { q: 'Which word best describes the tone of the last paragraph?', o: ['warm and reflective', 'bitter', 'anxious', 'sarcastic'], a: 0, why: 'Positive reflection.' }
+{ q: 'What does the example of the painted gates show?', o: ['The families were quietly competing', 'The families shared the cost of painting their houses to save money', 'The father liked bright colours', 'The houses needed repairs'], a: 0, why: 'They tried to outdo each other.' },
+          { q: 'Why does the writer describe the land as belonging "to neither family"?', o: ['to show it could become shared ground', 'to explain why the municipality refused to clean it for many years', 'to show that it was dangerous', 'to show that it was for sale'], a: 0, why: 'It becomes a space both families share.' },
+          { q: 'Why did the teenagers not tell their parents at first?', o: ['The text does not say directly, but they may have expected disapproval', 'Their parents had told them never to go near the land because it was full of rubbish', 'They wanted to surprise the municipality', 'They were planning to sell the vegetables'], a: 0, why: 'Inference: given the competitive parents, they may have expected disapproval.' },
+          { q: 'What does the father\'s action of digging a water channel suggest?', o: ['He chose to support the project', 'He wanted to take control of the garden from the teenagers and Faisal\'s family', 'He was angry about the garden', 'He needed exercise'], a: 0, why: 'It shows acceptance and cooperation.' },
+          { q: 'Which word best describes the change in the families\' relationship?', o: ['from rivalry to partnership', 'from friendship to competition over who had the better garden', 'from hostility to indifference', 'no change'], a: 0, why: 'Paragraph 5.' },
+          { q: 'What does the writer mean by "the garden achieved what years of polite conversations had not"?', o: ['Working together created a real connection', 'Gardening is more enjoyable than talking to neighbours, especially in summer', 'The families stopped talking', 'Polite conversations are useless'], a: 0, why: 'A shared goal built a genuine relationship.' },
+          { q: 'Why does the writer mention the lemon trees in the last paragraph?', o: ['as a symbol of the lasting friendship', 'to show that the family now sells lemons at the market every weekend', 'to complain that they block the view', 'to describe the weather'], a: 0, why: 'They have grown, just like the relationship.' },
+          { q: 'Which theme connects this text to Chapter 3 "Compete or Cooperate?"', o: ['Shared goals can turn rivals into partners', 'Competition between neighbours always ends in serious and lasting conflict', 'Gardening is a competitive sport', 'Teenagers should not keep secrets'], a: 0, why: 'Rivalry becomes cooperation.' }
         ]
       },
       {

@@ -15,14 +15,14 @@ window.T2_MOCKS.push({
           'These findings have influenced policy in many cities. Planners are now creating more pedestrian streets, small parks and mixed-use buildings where people can live, work and shop in the same area. The trend reflects a growing understanding that a good neighbourhood is not just a place to sleep, but a place where people feel they belong.'
         ],
         qs: [
-          { q: 'What question does the article try to answer?', o: ['Why some neighbourhoods feel more welcoming than others', 'Why houses are expensive', 'Why people move abroad', 'Why cities are growing'], a: 0, why: 'Paragraph 1.' },
-          { q: 'What is "walkability"?', o: ['Having shops, schools and parks within walking distance', 'Having wide roads', 'Owning a car', 'Living in the countryside'], a: 0, why: 'Paragraph 2.' },
-          { q: 'How do everyday encounters help residents?', o: ['They build trust and belonging.', 'They waste time.', 'They increase traffic.', 'They reduce income.'], a: 0, why: 'Paragraph 2.' },
-          { q: 'According to researchers, living near a park can…', o: ['improve mental health considerably', 'double your income', 'increase pollution', 'make people lonelier'], a: 0, why: 'Paragraph 3.' },
-          { q: 'What effect do car-focused neighbourhoods tend to have?', o: ['They isolate residents.', 'They bring people together.', 'They reduce noise.', 'They create more parks.'], a: 0, why: 'Paragraph 4.' },
-          { q: 'The word "linger" in paragraph 4 means…', o: ['stay somewhere longer', 'leave quickly', 'shout loudly', 'drive fast'], a: 0, why: 'Stay and spend time.' },
-          { q: 'How have the findings influenced policy?', o: ['Cities are creating pedestrian streets and small parks.', 'Cities are building more highways.', 'Parks are being closed.', 'Libraries are being removed.'], a: 0, why: 'Paragraph 5.' },
-          { q: 'What is the main message of the article?', o: ['Neighbourhood design strongly affects well-being.', 'Income is the only factor in happiness.', 'People prefer living alone.', 'Cars are essential for happiness.'], a: 0, why: 'Throughout.' }
+{ q: 'What question is the article trying to answer?', o: ['why some neighbourhoods feel more welcoming', 'why houses in some areas are more expensive than similar houses in other areas', 'why people move to cities', 'why psychologists study architecture'], a: 0, why: 'Paragraph 1.' },
+          { q: 'According to paragraph 2, why does walkability matter?', o: ['It leads to small everyday encounters', 'It allows residents to save money on petrol and car repairs every month', 'It reduces the number of shops', 'It makes streets quieter'], a: 0, why: 'Encounters build trust.' },
+          { q: 'What does the comparison with "a significant increase in income" show?', o: ['how strongly parks can affect mental health', 'that parks are very expensive for cities to build and maintain properly', 'that rich people live near parks', 'that income is unimportant'], a: 0, why: 'Living near a park can matter as much as more income.' },
+          { q: 'The word "linger" in paragraph 4 is closest in meaning to…', o: ['stay', 'shop quickly and leave before the crowds arrive in the evening', 'argue', 'exercise'], a: 0, why: 'Spend time somewhere.' },
+          { q: 'What contrast is made in paragraph 4?', o: ['shared spaces vs areas designed for cars', 'old neighbourhoods vs new apartment buildings built by private companies', 'rich vs poor residents', 'parks vs libraries'], a: 0, why: '"In contrast, neighbourhoods designed mainly for cars…"' },
+          { q: 'Which change in city planning is mentioned?', o: ['more mixed-use buildings', 'wider roads and larger car parks to reduce traffic in residential areas', 'fewer libraries', 'higher buildings'], a: 0, why: 'Paragraph 5.' },
+          { q: 'Which statement would the writer MOST LIKELY agree with?', o: ['Design can strengthen community life', 'Houses are more important than streets because people spend most of their time indoors', 'Cars make neighbourhoods friendlier', 'People prefer to live alone'], a: 0, why: 'The whole article.' },
+          { q: 'What does the final sentence suggest a good neighbourhood is?', o: ['a place where people belong', 'a place with expensive houses, private gardens and wide roads for cars', 'a place to sleep', 'a place near the city centre'], a: 0, why: '"not just a place to sleep, but a place where people feel they belong".' }
         ]
       },
       {
@@ -35,14 +35,14 @@ window.T2_MOCKS.push({
           'Looking back, I realise that the hardest moments of that year taught me the most. I learned that home is not only a place but also the people who make you feel you belong, and that I can build that feeling anywhere in the world.'
         ],
         qs: [
-          { q: 'How did the writer feel before the exchange year?', o: ['Excited', 'Bored', 'Angry', 'Uninterested'], a: 0, why: '"I had been looking forward to…".' },
-          { q: 'What was new for the writer in the first week?', o: ['Snow and extremely cold weather', 'Speaking Arabic', 'Eating machboos', 'Volunteering'], a: 0, why: 'Paragraph 1.' },
-          { q: 'Why did the writer feel homesick?', o: ['Everything felt strange and she missed her family.', 'Her host family was unkind.', 'She had no phone.', 'She was ill.'], a: 0, why: 'Paragraph 2.' },
-          { q: 'What helped the writer to settle in?', o: ['Joining a volunteer group with her host sister', 'Moving to a hotel', 'Going home early', 'Staying in her room'], a: 0, why: 'Paragraph 3.' },
-          { q: 'Which achievement shows she felt at home by spring?', o: ['She cooked machboos for her host family.', 'She stopped going to school.', 'She moved to another city.', 'She stopped volunteering.'], a: 0, why: 'Paragraph 4.' },
-          { q: 'Why did she cry when she left?', o: ['She was sad to leave the people she had grown close to.', 'She was cold.', 'She was homesick again.', 'She failed her exams.'], a: 0, why: '"for a very different reason".' },
-          { q: 'Which tense is used in "I had been looking forward"?', o: ['past perfect continuous', 'past simple', 'present perfect', 'future continuous'], a: 0, why: 'had been + -ing.' },
-          { q: 'What is the writer\'s main conclusion?', o: ['Home is also about the people who make you feel you belong.', 'Living abroad is always easy.', 'Canada is better than the UAE.', 'Exchange years should be shorter.'], a: 0, why: 'Paragraph 5.' }
+{ q: 'Why does the writer mention that she had "never seen snow before"?', o: ['to show how unfamiliar everything was', 'to explain why she chose to study in Canada rather than in another country', 'to complain about the weather', 'to describe her favourite season'], a: 0, why: 'It emphasises the shock of a new environment.' },
+          { q: 'What does the detail about dinner at half past five suggest?', o: ['She noticed cultural differences', 'Her host family did not want to eat with her and preferred to eat early alone', 'She was always hungry', 'Canadian food is unhealthy'], a: 0, why: 'A small example of a different routine.' },
+          { q: 'What was the turning point in her year?', o: ['joining the volunteer group', 'learning to skate on the frozen lake near her host family\'s house in January', 'her first video call home', 'giving a presentation'], a: 0, why: 'Paragraph 3.' },
+          { q: 'Why was volunteering helpful for her English and friendships?', o: ['Working together gave her natural chances to interact', 'Her teachers gave her extra marks for attending every Saturday morning', 'She was paid to speak English', 'The kitchen staff taught grammar'], a: 0, why: 'Working side by side, she understood jokes and made friends.' },
+          { q: 'What does "I cried as much as I had in my first week, but for a very different reason" mean?', o: ['She was sad to leave people she now loved', 'She was still homesick after a whole year and wanted to go home earlier', 'She was angry about leaving', 'She was cold again'], a: 0, why: 'At first she cried from homesickness; at the end from sadness at leaving.' },
+          { q: 'Which achievement BEST shows she felt at home?', o: ['cooking machboos for her host family', 'wearing many layers of clothes in the cold winter weather', 'scrolling through photos at night', 'arriving in January'], a: 0, why: 'Sharing her culture shows comfort and belonging.' },
+          { q: 'What is the writer\'s main conclusion?', o: ['Belonging comes from the people around you', 'Living abroad is always difficult and should be avoided by teenagers who are shy', 'Canada is better than the UAE', 'Exchange years should be shorter'], a: 0, why: 'Paragraph 5.' },
+          { q: 'Which sentence best describes the structure of the narrative?', o: ['difficulty → turning point → change → reflection', 'a list of facts about Canada, its weather and its people', 'problem → complaint → departure', 'an argument with reasons for and against'], a: 0, why: 'The story moves from homesickness to belonging.' }
         ]
       },
       {

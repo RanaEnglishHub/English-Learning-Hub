@@ -131,17 +131,31 @@
 
   /* Fixed, varied option order (same every visit) so the answer is not always in the same place.
      Options that refer to other options ("Both…", "None…", "All…") keep the written order. */
-  T2.order = function (q) {
-    var n = q.o.length, idx = q.o.map(function (_, i) { return i; });
-    if (q.keepOrder || q.o.some(function (o) { return /^(both|none|all) of|^all the above/i.test(o); })) return idx;
-    var hsh = 0, str = q.q + '|' + q.o.join('|');
-    for (var i = 0; i < str.length; i++) hsh = (hsh * 31 + str.charCodeAt(i)) >>> 0;
-    var target = hsh % n;   // where the right answer will appear
-    var rest = idx.filter(function (i) { return i !== q.a; });
-    if ((hsh >> 3) & 1) rest.reverse();
+  /* Answer positions: within each block of n questions every letter is used once, in a seeded
+     order, so answers are spread evenly across A, B, C (D) and the pattern is hard to guess.
+     Options that refer to other options ("Both…", "None…", "All…") keep the written order. */
+  function hashStr(str) { var h = 2166136261; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h; }
+  function seededPerm(n, seed) {
+    var a = []; for (var i = 0; i < n; i++) a.push(i);
+    var x = seed || 1;
+    for (var j = n - 1; j > 0; j--) { x = (Math.imul(x, 1103515245) + 12345) >>> 0; var k = x % (j + 1); var t = a[j]; a[j] = a[k]; a[k] = t; }
+    return a;
+  }
+  T2.order = function (q, idx, seed) {
+    var n = q.o.length, all = q.o.map(function (_, i) { return i; });
+    if (q.keepOrder || q.o.some(function (o) { return /^(both|none|all) of|^all the above/i.test(o); })) return all;
+    var h = hashStr(q.q + '|' + q.o.join('|'));
+    var target;
+    if (idx == null) target = h % n;
+    else target = seededPerm(n, (seed || 7) + Math.floor(idx / n) * 7919)[idx % n];
+    var rest = all.filter(function (i) { return i !== q.a; });
+    // shuffle the distractors too
+    var x = h || 1;
+    for (var j = rest.length - 1; j > 0; j--) { x = (Math.imul(x, 1103515245) + 12345) >>> 0; var k = x % (j + 1); var t = rest[j]; rest[j] = rest[k]; rest[k] = t; }
     rest.splice(target, 0, q.a);
     return rest;
   };
+  T2.hashStr = hashStr;
 
   /* ---------- multiple-choice questions ----------
      opts: {qs, mode:'practice'|'exam', id, label, onDone(score,total,answers), store, chapter, source, numberFrom}
@@ -157,7 +171,7 @@
       box.appendChild(qt);
       var ops = T2.h('div', { class: 'opts' });
       var why = T2.h('div');
-      var order = T2.order(q);
+      var order = T2.order(q, (opts.numberFrom || 1) - 1 + i, T2.hashStr((opts.id || opts.label || '') + (qs[0] ? qs[0].q : '')));
       q._order = order;
       order.forEach(function (j, pos) {
         var o = q.o[j];

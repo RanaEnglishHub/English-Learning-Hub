@@ -15,14 +15,14 @@ window.T2_MOCKS.push({
           'Some historians argue that these markets are now mainly tourist attractions. Others believe they play an important role in preserving cultural identity, reminding residents and visitors alike that the region has been a meeting point of cultures for thousands of years.'
         ],
         qs: [
-          { q: 'What is the main topic of the article?', o: ['The history and legacy of the spice trade', 'How to cook with spices', 'Modern supermarkets', 'Ancient religions'], a: 0, why: 'Throughout.' },
-          { q: 'Why was the Arabian Peninsula important in the spice trade?', o: ['It had ports and caravan routes at the centre of the network.', 'It grew most of the spices.', 'It banned trade.', 'It had no deserts.'], a: 0, why: 'Paragraph 1.' },
-          { q: 'Which use of spices is NOT mentioned?', o: ['Building houses', 'Preserving food', 'Making medicines', 'As money'], a: 0, why: 'Paragraph 2.' },
-          { q: 'What else did the spice trade spread?', o: ['Languages, religions, ideas and recipes', 'Only diseases', 'Only gold', 'Nothing else'], a: 0, why: 'Paragraph 3.' },
-          { q: 'Why does the writer call the spice route an early form of globalisation?', o: ['It connected cultures through trade and exchange.', 'It used aeroplanes.', 'It was very fast.', 'It used the internet.'], a: 0, why: 'Paragraph 3.' },
-          { q: 'What can visitors still see in Dubai\'s spice souq?', o: ['Sacks of saffron and traditional traders', 'Container ships', 'Aeroplanes', 'Modern factories'], a: 0, why: 'Paragraph 4.' },
-          { q: 'The word "preserving" in paragraph 5 means…', o: ['keeping alive or protecting', 'selling', 'forgetting', 'changing'], a: 0, why: 'Protecting.' },
-          { q: 'How does the article end?', o: ['By presenting two views on the role of spice markets', 'With a recipe', 'With a list of prices', 'With a warning about tourism'], a: 0, why: 'Paragraph 5.' }
+{ q: 'What is the main topic of the article?', o: ['the spice trade and its lasting influence', 'how to cook traditional dishes using spices from India and Persia', 'modern supermarkets', 'religion in the ancient world'], a: 0, why: 'History and legacy of the spice trade.' },
+          { q: 'Why was the Arabian Peninsula central to the spice trade?', o: ['its ports and caravan routes', 'it grew all of the world\'s pepper, cinnamon and cardamom on its farms', 'it had the largest markets in Europe', 'it controlled the internet'], a: 0, why: 'Paragraph 1.' },
+          { q: 'Which use of spices is NOT mentioned?', o: ['as building materials', 'to preserve food and make it last longer during long journeys', 'to make medicines', 'as money'], a: 0, why: 'Paragraph 2.' },
+          { q: 'What does paragraph 3 suggest about dishes such as machboos?', o: ['They reflect cultural exchange', 'They were first invented in Europe and later brought to the Gulf by traders', 'They are no longer eaten today', 'They contain no spices'], a: 0, why: 'They reflect centuries of exchange.' },
+          { q: 'Why does the writer call the spice route an early form of globalisation?', o: ['It connected distant cultures', 'It used ships that were faster than modern container ships and aeroplanes', 'It was controlled by one country', 'It sold only luxury goods'], a: 0, why: 'Paragraph 3.' },
+          { q: 'What can visitors still see in Dubai\'s old spice souq?', o: ['traditional traders and sacks of spices', 'container ships unloading spices from Asia directly into the market', 'modern spice factories', 'ancient caravans'], a: 0, why: 'Paragraph 4.' },
+          { q: 'What do the two groups of historians disagree about?', o: ['the role of spice markets today', 'the exact date when the spice trade first began in the Arabian Peninsula', 'which spice is most valuable', 'the price of saffron'], a: 0, why: 'Tourist attraction vs preserving identity.' },
+          { q: 'The word "preserving" in paragraph 5 is closest in meaning to…', o: ['protecting', 'selling to tourists at higher prices than local residents pay', 'forgetting', 'changing'], a: 0, why: 'Keeping alive.' }
         ]
       },
       {
@@ -35,14 +35,14 @@ window.T2_MOCKS.push({
           'By the end of the summer, I had learned to observe before reacting and to ask questions when I was unsure. My English had not improved much, but my ability to communicate certainly had. I am now convinced that understanding body language is just as important as learning vocabulary.'
         ],
         qs: [
-          { q: 'What did the writer discover on the first day?', o: ['Language is only part of communication.', 'Her English was poor.', 'The company was closing.', 'She was in the wrong office.'], a: 0, why: 'Paragraph 1.' },
-          { q: 'Why did the Japanese manager pause before answering?', o: ['He was thinking carefully.', 'He didn\'t understand.', 'He was angry.', 'He was tired.'], a: 0, why: 'Paragraph 2.' },
-          { q: 'How did the writer feel after learning about the pause?', o: ['Horrified', 'Proud', 'Bored', 'Relieved'], a: 0, why: 'Paragraph 2.' },
-          { q: 'Why did the Brazilian colleague look hurt?', o: ['The writer stepped back from her.', 'The writer shouted.', 'The writer ignored her emails.', 'The writer was late.'], a: 0, why: 'Paragraph 3.' },
-          { q: 'What do close distance and touch mean in Brazil, according to the blog?', o: ['Warmth and friendliness', 'Anger', 'Disrespect', 'Authority'], a: 0, why: 'Paragraph 3.' },
-          { q: 'How did some European colleagues interpret the writer\'s lack of eye contact?', o: ['As a lack of confidence', 'As respect', 'As anger', 'As friendliness'], a: 0, why: 'Paragraph 4.' },
-          { q: 'What strategy did the writer learn?', o: ['Observe before reacting and ask questions', 'Avoid speaking', 'Copy everyone', 'Use only English'], a: 0, why: 'Paragraph 5.' },
-          { q: 'What is the writer now convinced of?', o: ['Body language is as important as vocabulary.', 'Vocabulary is more important.', 'Internships are useless.', 'Culture does not matter at work.'], a: 0, why: 'Paragraph 5.' }
+{ q: 'What does the writer\'s first sentence reveal about her attitude at the start?', o: ['She was overconfident', 'She was worried that her English was not good enough for an international company', 'She was bored', 'She disliked her manager'], a: 0, why: 'She thought her English was enough "for anything".' },
+          { q: 'Why did the writer repeat her question more loudly?', o: ['She misinterpreted the pause', 'She thought the manager was rude and wanted to show him that she was annoyed', 'The meeting room was noisy', 'Her colleague told her to'], a: 0, why: 'She assumed he hadn\'t understood.' },
+          { q: 'The word "horrified" suggests that she…', o: ['was shocked by her mistake', 'was angry with her colleague for not explaining Japanese customs before the meeting', 'found the situation funny', 'felt proud'], a: 0, why: 'Very shocked.' },
+          { q: 'What do the Japanese and Brazilian examples have in common?', o: ['She misread their behaviour', 'Both colleagues were angry with her and refused to work with her again', 'Both involved eye contact', 'Both happened on her first day'], a: 0, why: 'She misinterpreted body language in both cases.' },
+          { q: 'Why does the writer mention her OWN habit of avoiding eye contact?', o: ['to show that misunderstandings go both ways', 'to show that her culture is more polite than European cultures', 'to explain why she lost confidence', 'to criticise her managers'], a: 0, why: 'Others misread her behaviour too.' },
+          { q: 'Which strategy did she learn?', o: ['observing before reacting', 'avoiding colleagues from other countries to prevent any more misunderstandings', 'speaking more loudly', 'using only English'], a: 0, why: 'Paragraph 5.' },
+          { q: 'What does "My English had not improved much, but my ability to communicate certainly had" imply?', o: ['Communication involves more than language', 'Her English was already perfect, so there was nothing more for her to learn that summer', 'She stopped speaking English', 'Her colleagues taught her grammar'], a: 0, why: 'Body language and cultural awareness are part of communication.' },
+          { q: 'Which title best fits the blog?', o: ['More Than Words', 'How to Get an Internship at an International Company in Abu Dhabi', 'My Japanese Manager', 'Why English Is Difficult'], a: 0, why: 'It captures the central idea.' }
         ]
       },
       {
