@@ -187,7 +187,7 @@
         sec.appendChild(h('h3', null, esc(p.part + ': ' + p.title) + ' <span class="chip">about ' + p.suggested + ' min · ' + p.minWords + '–' + p.maxWords + ' words</span>'));
         if (p.source) sec.appendChild(h('div', { class: 'passage', style: 'background:#FBF9FE' }, '<p>' + esc(p.source) + '</p>'));
         sec.appendChild(h('div', { class: 'box' }, '<b>Task</b><p style="margin:6px 0 0">' + esc(p.task) + '</p>' + (p.prompts ? '<ol class="prompts">' + p.prompts.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' : '')));
-        boxes.push(T2.writingBox(sec, { id: m.id + ':w' + i, store: store, min: p.minWords, max: p.maxWords, placeholder: SITE.paperWriting ? 'Type here, or write on paper…' : 'Type your answer here…' }));
+        boxes.push(T2.writingBox(sec, { id: m.id + ':w' + i, store: store, min: p.minWords, max: p.maxWords, placeholder: 'Type your answer here…' }));
         var af = h('div'); sec.appendChild(af); afters.push(af);
         app.appendChild(sec);
       });
