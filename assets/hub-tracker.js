@@ -28,7 +28,7 @@
     'Grade 11 General', 'Grade 11 Advanced', 'Grade 12 General', 'Grade 12 Advanced', 'Teacher / visitor'];
 
   /* ---------- storage (never breaks the page) ---------- */
-  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || null; } catch (e) { return null; } }
+  function load() { try { var x = JSON.parse(localStorage.getItem(KEY)) || null; if (x && x.name) { x.name = ''; localStorage.setItem(KEY, JSON.stringify(x)); } return x; } catch (e) { return null; } }
   function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
   function newId() {
     try { return crypto.randomUUID(); } catch (e) {
@@ -185,9 +185,9 @@
     mount();
     var old = shadow.querySelector('.pill'); if (old) old.remove();
     if (!student) return;
-    var who = student.name ? student.name.split(' ')[0] + ' · ' : '';
+    var who = student.className ? student.className + ' · ' : '';
     var pill = el('button', { class: 'pill', title: 'Change my school or grade' });
-    pill.textContent = '🏫 ' + who + student.grade.replace('Grade ', 'G') + ' · Change';
+    pill.textContent = '🏫 ' + (who || student.grade.replace('Grade ', 'G') + ' · ') + 'Change';
     pill.onclick = function () { openForm(); };
     shadow.appendChild(pill);
   }
@@ -218,12 +218,10 @@
       '<div class="box" id="codeBox" style="display:none">' +
       '<label for="cc">Class code</label><input id="cc" maxlength="20" autocomplete="off" placeholder="e.g. RR-12ADV" value="' + esc(s.classCode) + '">' +
       '<div id="ccMsg"></div>' +
-      '<div id="nameWrap" style="display:none"><label for="nm">Your full name</label>' +
-      '<input id="nm" maxlength="60" autocomplete="name" value="' + esc(s.name) + '">' +
-      '<div class="hint">Only your teacher can see your name.</div></div></div>' +
+      '<div class="hint">No names are collected. The code only counts you in your class.</div></div>' +
       '<button class="go" id="go" type="button" disabled>' + (t2 ? 'Continue to Term 2 →' : 'Start learning →') + '</button>' +
       '<div class="privacy">We save your emirate, school, grade and activity scores to improve this hub. ' +
-      'We never ask for your name unless your teacher gave you a class code. You can change your details any time with the button at the bottom of the page.</div>' +
+      'We never ask for your name or any personal information. You can change your details any time with the button at the bottom of the page.</div>' +
       '</div>';
     shadow.appendChild(back);
     var $ = function (id) { return shadow.getElementById ? shadow.getElementById(id) : back.querySelector('#' + id); };
@@ -233,21 +231,19 @@
       var base = $('em').value && $('sc').value.trim().length >= 3 && $('gr').value;
       var codeTyped = $('cc').value.trim();
       if (codeTyped && !(codeOk && codeOk.code === codeTyped.toUpperCase())) return false;
-      if (codeOk && codeTyped && $('nm').value.trim().length < 3) return false;
       return !!base;
     }
     function refresh() { $('go').disabled = !valid(); }
-    ['em', 'sc', 'gr', 'nm'].forEach(function (id) { $(id).addEventListener('input', refresh); $(id).addEventListener('change', refresh); });
+    ['em', 'sc', 'gr'].forEach(function (id) { $(id).addEventListener('input', refresh); $(id).addEventListener('change', refresh); });
 
     $('codeLink').onclick = function () { $('codeBox').style.display = 'block'; $('cc').focus(); };
     if (t2) $('codeBox').style.display = 'block';
-    if (s.classCode) { $('codeBox').style.display = 'block'; $('nameWrap').style.display = 'block'; $('ccMsg').innerHTML = '<div class="ok">✓ ' + esc(s.className) + '</div>'; }
+    if (s.classCode) { $('codeBox').style.display = 'block'; $('ccMsg').innerHTML = '<div class="ok">✓ ' + esc(s.className) + '</div>'; }
 
     var t;
     $('cc').addEventListener('input', function () {
       clearTimeout(t); codeOk = null; refresh();
       var code = $('cc').value.trim().toUpperCase();
-      $('nameWrap').style.display = 'none';
       if (!code) { $('ccMsg').innerHTML = ''; return; }
       $('ccMsg').innerHTML = '<div class="hint">Checking…</div>';
       t = setTimeout(function () {
@@ -258,7 +254,6 @@
             if (d.ok) {
               codeOk = { code: code, className: d.className };
               $('ccMsg').innerHTML = '<div class="ok">✓ ' + esc(d.className) + '</div>';
-              $('nameWrap').style.display = 'block'; $('nm').focus();
             } else {
               $('ccMsg').innerHTML = '<div class="err">This code is not correct. Check with your teacher, or leave it empty.</div>';
             }
@@ -285,7 +280,7 @@
         grade: $('gr').value,
         classCode: codeOk && code ? codeOk.code : '',
         className: codeOk && code ? codeOk.className : '',
-        name: codeOk && code ? $('nm').value.trim().replace(/\s+/g, ' ') : '',
+        name: '',
         term: TERM
       };
       save(student);

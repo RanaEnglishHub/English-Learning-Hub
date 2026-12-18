@@ -116,8 +116,8 @@ html[dir=rtl] th{letter-spacing:0}
 
     <div class="card">
       <h2 data-i18n="Students per week">Students per week</h2>
-      <p class="sub" data-i18n="WEEKLY_SUB">Weeks start on Monday. Students = different devices. My classes = your own students, counted by name. Follows the filters above (choose “All time” to see every week).</p>
-      <div class="legend"><span><i style="background:var(--teal)"></i><span data-i18n="All students (devices)">All students (devices)</span></span><span><i style="background:var(--navy)"></i><span data-i18n="My classes (by name)">My classes (by name)</span></span></div>
+      <p class="sub" data-i18n="WEEKLY_SUB">Weeks start on Monday. Students = different devices. My classes = your own students who entered a class code (counted by device; no names are collected). Follows the filters above (choose “All time” to see every week).</p>
+      <div class="legend"><span><i style="background:var(--teal)"></i><span data-i18n="All students (devices)">All students (devices)</span></span><span><i style="background:var(--navy)"></i><span data-i18n="My classes (with code)">My classes (with code)</span></span></div>
       <div id="weeklyChart"></div>
       <div class="scroll"><table id="weekly"></table></div>
       <p class="noprint" style="margin:10px 0 0"><button class="ghost" id="weeklyCsv" data-i18n="⬇ Download weekly summary (CSV)">⬇ Download weekly summary (CSV)</button></p>
@@ -153,7 +153,7 @@ html[dir=rtl] th{letter-spacing:0}
 
     <div class="card" id="classesCard">
       <h2 data-i18n="My classes">My classes</h2>
-      <p class="sub" data-i18n="CLASSES_SUB">Students who entered one of your class codes. Click a student to see their activity.</p>
+      <p class="sub" data-i18n="CLASSES_SUB">Students who entered one of your class codes, numbered by device (no names are collected). Click a student to see their activity.</p>
       <div class="tabs" id="classTabs"></div>
       <div class="scroll"><table id="classTable"></table></div>
       <p class="note" data-i18n="CLASSES_NOTE">Add or switch off class codes in the “Classes” tab of your Google Sheet.</p>
@@ -181,15 +181,15 @@ var AR={
  'All grades':'كل الصفوف','School':'المدرسة','Search school…':'ابحثي عن مدرسة…','↻ Refresh':'↻ تحديث','🖨 Print summary':'🖨 طباعة الملخص',
  '⬇ Download CSV':'⬇ تنزيل CSV','Sign out':'تسجيل الخروج','Students':'الطالبات','Schools':'المدارس','Page visits':'زيارات الصفحات',
  'Activities opened':'الأنشطة المفتوحة','Scores recorded':'الدرجات المسجلة','Average score':'متوسط الدرجات','Students per week':'الطالبات في كل أسبوع',
- 'WEEKLY_SUB':'يبدأ الأسبوع يوم الاثنين. الطالبات = عدد الأجهزة المختلفة. شعبي = طالباتك محسوبات بالاسم. يتبع الفلاتر في الأعلى (اختاري «كل الفترات» لعرض كل الأسابيع).',
- 'All students (devices)':'كل الطالبات (أجهزة)','My classes (by name)':'شعبي (بالاسم)','Week':'الأسبوع',
+ 'WEEKLY_SUB':'يبدأ الأسبوع يوم الاثنين. الطالبات = عدد الأجهزة المختلفة. شعبي = طالباتك اللواتي أدخلن رمز الشعبة (حسب الجهاز؛ لا تُجمع أي أسماء). يتبع الفلاتر في الأعلى (اختاري «كل الفترات» لعرض كل الأسابيع).',
+ 'All students (devices)':'كل الطالبات (أجهزة)','My classes (with code)':'شعبي (برمز الشعبة)','Week':'الأسبوع',
  '⬇ Download weekly summary (CSV)':'⬇ تنزيل الملخص الأسبوعي (CSV)','Most used activities':'الأنشطة الأكثر استخدامًا',
  'How many different students opened each activity (all pages).':'عدد الطالبات المختلفات اللواتي فتحن كل نشاط (كل الصفحات).',
  'Students by emirate':'الطالبات حسب الإمارة','Different students (devices)':'طالبات مختلفات (أجهزة)','Students by grade & track':'الطالبات حسب الصف والمسار',
  'Most visited pages':'الصفحات الأكثر زيارة','Average score by activity':'متوسط الدرجات حسب النشاط',
  'Activities with at least 3 recorded scores':'الأنشطة التي لها 3 درجات مسجلة على الأقل',
  'SCHOOLS_SUB':'تُجمع الأسماء التي تختلف فقط في الأحرف الكبيرة أو المسافات. اضغطي على عنوان العمود للترتيب.',
- 'My classes':'شعبي','CLASSES_SUB':'الطالبات اللواتي أدخلن أحد أكواد شعبك. اضغطي على اسم الطالبة لعرض نشاطها.',
+ 'My classes':'شعبي','CLASSES_SUB':'الطالبات اللواتي أدخلن أحد أكواد شعبك، مرقّمات حسب الجهاز (لا تُجمع أي أسماء). اضغطي على الطالبة لعرض نشاطها.',
  'CLASSES_NOTE':'أضيفي أكواد الشعب أو أوقفيها من تبويب «Classes» في ملف Google Sheet.','Last updated:':'آخر تحديث:',
  'No data yet for these filters.':'لا توجد بيانات لهذه الفلاتر بعد.','Visits':'الزيارات','Activities':'الأنشطة','Last active':'آخر نشاط',
  'No schools yet.':'لا توجد مدارس بعد.','No class codes yet. Add them in the “Classes” tab of your Google Sheet.':'لا توجد أكواد شعب بعد. أضيفيها من تبويب «Classes» في ملف Google Sheet.',
@@ -340,7 +340,7 @@ function weekStart(d){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x
 function weeklyRows(R){
   var w={};
   R.forEach(function(x){var s=weekStart(x.t),k=s.getTime();var o=w[k]=w[k]||{start:s,devs:{},names:{},schools:{},visits:0,acts:0};
-    o.devs[x.dev]=1;if(x.code&&x.name)o.names[x.code+'|'+norm(x.name)]=1;if(x.school)o.schools[norm(x.school)]=1;if(x.ev==='visit')o.visits++;if(x.ev==='activity')o.acts++});
+    o.devs[x.dev]=1;if(x.code)o.names[x.code+'|'+x.dev]=1;if(x.school)o.schools[norm(x.school)]=1;if(x.ev==='visit')o.visits++;if(x.ev==='activity')o.acts++});
   return Object.keys(w).sort(function(a,b){return a-b}).map(function(k){var o=w[k],end=new Date(o.start);end.setDate(end.getDate()+6);
     return{start:o.start,end:end,students:Object.keys(o.devs).length,mine:Object.keys(o.names).length,schools:Object.keys(o.schools).length,visits:o.visits,acts:o.acts}});
 }
@@ -369,7 +369,7 @@ function renderWeekly(R){
   renderWeeklyChart(rows);
   if(!rows.length){$('weekly').innerHTML='<tr><td class="empty">'+esc(t('No data yet for these filters.'))+'</td></tr>';return}
   var max=Math.max.apply(null,rows.map(function(r){return r.students}))||1;
-  $('weekly').innerHTML='<tr><th>'+esc(t('Week'))+'</th><th style="width:34%">'+esc(t('Students'))+'</th><th class="num">'+esc(t('My classes (by name)'))+'</th><th class="num">'+esc(t('Schools'))+'</th><th class="num">'+esc(t('Page visits'))+'</th><th class="num">'+esc(t('Activities opened'))+'</th></tr>'+
+  $('weekly').innerHTML='<tr><th>'+esc(t('Week'))+'</th><th style="width:34%">'+esc(t('Students'))+'</th><th class="num">'+esc(t('My classes (with code)'))+'</th><th class="num">'+esc(t('Schools'))+'</th><th class="num">'+esc(t('Page visits'))+'</th><th class="num">'+esc(t('Activities opened'))+'</th></tr>'+
     rows.slice().reverse().map(function(r){var w=Math.max(1,Math.round(100*r.students/max));
       return'<tr><td>'+esc(dShort(r.start)+' – '+dShort(r.end))+'</td><td><div class="bar" style="grid-template-columns:1fr 48px"><span class="track"><span class="fill" style="width:'+w+'%"></span></span><span class="val">'+r.students+'</span></div></td><td class="num">'+r.mine+'</td><td class="num">'+r.schools+'</td><td class="num">'+r.visits+'</td><td class="num">'+r.acts+'</td></tr>'}).join('');
 }
@@ -394,9 +394,10 @@ function renderClasses(R){
   if(!codes.length){$('classTabs').innerHTML='';$('classTable').innerHTML='<tr><td class="empty">'+esc(t('No class codes yet. Add them in the “Classes” tab of your Google Sheet.'))+'</td></tr>';return}
   if(codes.indexOf(activeClass)<0)activeClass=codes[0];
   $('classTabs').innerHTML=codes.map(function(c){return'<button class="'+(c===activeClass?'on':'')+'" data-code="'+esc(c)+'">'+esc(CLASSES[c]||c)+' <span class="pill">'+esc(c)+'</span></button>'}).join('');
-  var rows=R.filter(function(x){return x.code===activeClass&&x.name});
+  var rows=R.filter(function(x){return x.code===activeClass});
+  var order={},n=0;ALL.filter(function(x){return x.code===activeClass}).sort(function(a,b){return a.t-b.t}).forEach(function(x){if(!order[x.dev])order[x.dev]=++n});
   var st={};
-  rows.forEach(function(x){var k=norm(x.name);var s=st[k]=st[k]||{name:x.name,acts:{},scores:[],last:0,events:[]};
+  rows.forEach(function(x){var k=x.dev;var s=st[k]=st[k]||{name:t('Student')+' '+order[x.dev],acts:{},scores:[],last:0,events:[]};
     if(x.ev==='activity')s.acts[x.act]=1;if(x.ev==='score'&&x.total>0)s.scores.push(x.score/x.total);s.last=Math.max(s.last,x.t.getTime());s.events.push(x)});
   var list=Object.keys(st).map(function(k){var s=st[k];return{key:k,name:s.name,acts:Object.keys(s.acts).length,attempts:s.scores.length,
     avg:s.scores.length?Math.round(100*s.scores.reduce(function(a,b){return a+b},0)/s.scores.length):-1,last:s.last,events:s.events}});
@@ -442,12 +443,12 @@ $('print').onclick=function(){
 function download(name,lines){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+lines],{type:'text/csv'}));a.download=name;a.click()}
 function csvLine(r){return r.map(function(v){v=String(v==null?'':v);return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')}
 $('csv').onclick=function(){
-  var head=['Time','Emirate','School','Grade & track','Class code','Student name','Page','Event','Activity','Score','Out of'];
-  download('hub-activity.csv',[head].concat(filtered().map(function(x){return[x.t.toISOString(),x.em,x.school,x.grade,x.code,x.name,pageName(x.page),x.ev,x.act,x.score==null?'':x.score,x.total==null?'':x.total]})).map(csvLine).join('\n'));
+  var head=['Time','Emirate','School','Grade & track','Class code','Page','Event','Activity','Score','Out of'];
+  download('hub-activity.csv',[head].concat(filtered().map(function(x){return[x.t.toISOString(),x.em,x.school,x.grade,x.code,pageName(x.page),x.ev,x.act,x.score==null?'':x.score,x.total==null?'':x.total]})).map(csvLine).join('\n'));
 };
 $('weeklyCsv').onclick=function(){
   function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
-  download('hub-students-per-week.csv',[['Week starting','Week ending','Students (devices)','My classes (by name)','Schools','Page visits','Activities opened']]
+  download('hub-students-per-week.csv',[['Week starting','Week ending','Students (devices)','My classes (with code)','Schools','Page visits','Activities opened']]
     .concat(weeklyRows(filtered()).map(function(r){return[iso(r.start),iso(r.end),r.students,r.mine,r.schools,r.visits,r.acts]})).map(csvLine).join('\n'));
 };
 
