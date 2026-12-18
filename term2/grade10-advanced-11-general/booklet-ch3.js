@@ -13,19 +13,19 @@ window.BOOKLET.chapters.push({
           { t: 'gap', title: 'Use the words', box: ['online presence', 'followers', 'genuine', 'superficial', 'isolated', 'mutual', 'acquaintance', 'keep in touch'],
             items: [['She has 2,000 ___ but only three close friends.', 'followers'], ['Our friendship is based on ___ respect.', 'mutual'], ['Chatting about the weather is a very ___ conversation.', 'superficial'], ['He felt ___ after moving to a new city.', 'isolated'], ['Think before you post; your ___ lasts for years.', 'online presence'], ['A ___ friend tells you the truth.', 'genuine'], ['He\'s not my friend; he\'s just an ___.', 'acquaintance'], ['Video calls help us ___ with relatives abroad.', 'keep in touch']] },
           { t: 'mcq', title: 'Functional language: making inferences', intro: 'What can you infer? Choose the best answer.', qs: [
-            { q: '"Sara checks her phone every few minutes, even during dinner." We can infer that…', o: ['she finds it hard to disconnect', 'she is waiting for an exam result', 'her family doesn\'t talk to her at dinner'], a: 0 },
+            { q: '"Sara checks her phone every few minutes, even during dinner." We can infer that…', o: ['she finds it hard to disconnect', 'she is bored', 'her family doesn\'t talk to her at dinner'], a: 0 },
             { q: '"Omar has 900 online friends, yet he spent his birthday alone." We can infer that…', o: ['his online friendships are not close', 'he prefers to be alone on purpose', 'nobody knew it was his birthday at all'], a: 0 },
-            { q: '"After the move, Lina and her best friend video-called every night." We can infer that…', o: ['the friendship stayed strong', 'Lina was bored in her new home', 'the friends lived in the same city'], a: 0 }
+            { q: '"After the move, Lina and her best friend video-called every night." We can infer that…', o: ['the friendship stayed strong', 'Lina was bored', 'the friends lived in the same city'], a: 0 }
           ] },
           { t: 'mcq', title: 'Reading: Friends in the Digital Age', text: [
             'Not long ago, friendships depended on distance: you were friends with the people in your street or class. Today, a teenager in Abu Dhabi can have close friends in Canada, Korea and Egypt. Social media and messaging apps have made it easier than ever to keep in touch.',
             'However, many psychologists worry that digital friendships can be superficial. Clicking "like" is not the same as listening to a friend who is upset. Studies also suggest that people who spend many hours online may feel more isolated, not less.',
             'The answer, experts say, is balance. Online tools are excellent for staying connected, but genuine friendship still needs time, attention and, when possible, face-to-face meetings.'],
             qs: [
-              { q: 'What is the main idea of the text?', o: ['Digital friendship has benefits but needs balance.', 'Teenagers today have no real friends at all.', 'Social media should be banned for teenagers.'], a: 0 },
-              { q: 'Why does the writer mention Canada, Korea and Egypt?', o: ['to show distance no longer limits friendship', 'to list the countries with the most social media users', 'to explain where psychologists did their studies'], a: 0 },
+              { q: 'What is the main idea of the text?', o: ['Digital friendship has benefits but needs balance.', 'Teenagers today have no real friends at all anymore.', 'Social media should be banned for teenagers.'], a: 0 },
+              { q: 'Why does the writer mention Canada, Korea and Egypt?', o: ['to show distance no longer limits friendship', 'to list holiday places', 'to explain where psychologists did their studies'], a: 0 },
               { q: 'What can we infer from "Clicking like is not the same as listening"?', o: ['Real support needs more effort.', 'Likes make people feel lonely.', 'Friends shouldn\'t use social media.'], a: 0 },
-              { q: 'Which note best summarises paragraph 2?', o: ['Con: online friendships may be shallow and isolating.', 'Pro: social media helps people find friends abroad.', 'Advice: meet friends face to face once a week.'], a: 0 }
+              { q: 'Which note best summarises paragraph 2?', o: ['Con: online friendships may be shallow and isolating.', 'Pro: social media helps people find friends abroad.', 'Advice: meet your friends face to face at least once a week.'], a: 0 }
             ] },
           { t: 'tf', title: 'Extra reading: The Pen Pal Project', correct: true,
             text: ['In 2025, a school in Ras Al Khaimah started a pen pal project with a school in Japan. Each student writes one email a month to a partner. At first, the messages were short and polite. By the end of the year, many students were sharing music, recipes and even helping each other with homework. "My pen pal is now a genuine friend," says Maitha, 15. "We\'re planning to meet one day."'],
@@ -42,16 +42,16 @@ window.BOOKLET.chapters.push({
           { t: 'gap', title: 'Grammar: referencing and substitution', intro: 'Replace the repeated words with it, they, this, these, one, so or do.', items: [
             ['Social media is popular. Social media is also addictive. →', 'It is also addictive.'], ['I need a new phone. I want a cheap phone. →', 'I want a cheap one.'], ['Many teens have online friends. Online friends can be very supportive. →', 'They can be very supportive.'], ['Some people never meet online friends. This situation can be strange. →', 'This can be strange.'], ['Do you think online friends are real friends? I think online friends are real friends. →', 'I think so.'], ['She likes video calls, and I like video calls too. →', 'and so do I.']] },
           { t: 'mcq', title: 'Argument or counterargument?', qs: [
-            { q: '"Some people argue that online friends can\'t give real support." This is…', o: ['a counterargument', 'the thesis of the essay', 'a concluding sentence'], a: 0 },
-            { q: 'Which sentence answers that counterargument?', o: ['However, many online friends offer advice daily.', 'In conclusion, friendship is important for all.', 'Firstly, social media was invented in the 2000s.'], a: 0 },
-            { q: 'Which linker introduces an opposing view?', o: ['On the other hand', 'For example', 'As a result'], a: 0 }
+            { q: '"Some people argue that online friends can\'t give real support." This is…', o: ['a counterargument', 'the thesis', 'a concluding sentence'], a: 0 },
+            { q: 'Which sentence answers that counterargument?', o: ['However, many online friends offer advice daily.', 'In conclusion, friendship is important for all.', 'Firstly, social media was invented in the early 2000s.'], a: 0 },
+            { q: 'Which linker introduces an opposing view?', o: ['On the other hand', 'For example', 'As a direct result'], a: 0 }
           ] },
           { t: 'mcq', title: 'Extra reading: a model paragraph',
             text: ['Some people argue that digital friendships are not real. They believe that these relationships disappear as soon as someone stops posting. However, this is not always true. Many online friends support each other for years, and some of them become close friends in real life. Therefore, the quality of a friendship depends on the people, not the platform.'],
             qs: [
-              { q: 'What does "They" refer to in sentence 2?', o: ['some people', 'digital friendships', 'online friends'], a: 0 },
-              { q: 'What does "this" refer to in sentence 3?', o: ['the idea that online friendships disappear', 'the habit of posting every day', 'the platform'], a: 0 },
-              { q: 'What is the writer\'s conclusion?', o: ['People matter more than platforms.', 'Online friendships always last longer.', 'Digital friendships are never real.'], a: 0 }
+              { q: 'What does "They" refer to in sentence 2?', o: ['some people', 'digital friendships', 'friends'], a: 0 },
+              { q: 'What does "this" refer to in sentence 3?', o: ['the idea that online friendships disappear', 'the habit of posting on social media every single day', 'the platform'], a: 0 },
+              { q: 'What is the writer\'s conclusion?', o: ['People matter more than platforms.', 'Online friendships always last longer.', 'Online is better.'], a: 0 }
             ] },
           { t: 'write', title: 'Short writing: a counterargument paragraph', task: 'Write a paragraph (80–100 words) with a counterargument and your reply: "Online friends can\'t replace real-life friends." Use at least three reference words.', lines: 8,
             check: ['counterargument', 'reply with However', 'example', 'it / they / this / one', 'concluding sentence'] }
@@ -71,15 +71,15 @@ window.BOOKLET.chapters.push({
             script: 'Huda: Reem? Is that you? Long time no see! Reem: Huda! I can\'t believe it! How long has it been? Huda: Five years, I think, since primary school. What have you been doing? Reem: Well, we\'ve been living in Muscat for three years because of my dad\'s job. We came back last month. Huda: That\'s amazing! And what about school? Reem: I\'ve been studying at the new school near the Corniche. I\'ve been playing in the basketball team too. Huda: Really? I\'ve been taking photography classes. We should catch up properly. Are you free on Saturday? Reem: Definitely. Let\'s not drift apart again!',
             qs: [
               { q: 'How long is it since they last met?', o: ['about five years', 'about three years', 'about one month'], a: 0 },
-              { q: 'Where has Reem been living?', o: ['in Muscat', 'near the Corniche', 'in another city in the UAE'], a: 0 },
+              { q: 'Where has Reem been living?', o: ['in Muscat', 'in Dubai', 'in another city in the UAE'], a: 0 },
               { q: 'What has Huda been doing?', o: ['taking photography classes', 'playing in a basketball team', 'living abroad'], a: 0 },
               { q: 'What do they plan to do?', o: ['meet on Saturday to catch up', 'join the same basketball team', 'move to the same school'], a: 0 }
             ] },
           { t: 'mcq', title: 'Extra reading: Class of 2020 Reunion',
             text: ['Last weekend, forty former students met at their old school for a reunion. Some had been living abroad for years, while others had been working in the same city all along. The organiser, Noura, said: "We had drifted apart, but within minutes we were laughing like before." The group has created a new chat so they can keep in touch.'],
             qs: [
-              { q: 'Who came to the reunion?', o: ['former students', 'current teachers', 'parents of students'], a: 0 },
-              { q: 'What surprised Noura?', o: ['how quickly they felt close again', 'how many people had moved abroad', 'how much the school had changed'], a: 0 },
+              { q: 'Who came to the reunion?', o: ['former students', 'teachers', 'parents of students'], a: 0 },
+              { q: 'What surprised Noura?', o: ['how quickly they felt close again', 'how many of the people had moved abroad', 'how much the school had changed'], a: 0 },
               { q: 'What did they do after the reunion?', o: ['created a group chat', 'planned a trip abroad', 'visited a new school'], a: 0 }
             ] },
           { t: 'write', title: 'Short writing', task: 'Imagine you meet an old friend. Write 4–5 sentences saying what you have been doing recently (present perfect continuous).', lines: 5 }
@@ -121,16 +121,16 @@ window.BOOKLET.chapters.push({
             'Then Lulwa, the loudest girl in our class, walked over with a huge smile. "You look like you need a friend and an umbrella," she said. Asma laughed for the first time. Ten years later, they are still inseparable.'],
             qs: [
               { q: 'What is the mood at the start of the story?', o: ['lonely and uncomfortable', 'exciting and full of energy', 'angry and aggressive'], a: 0 },
-              { q: 'What does "holding her bag tightly" suggest?', o: ['She felt nervous.', 'She was very strong.', 'Her bag was expensive.'], a: 0 },
-              { q: 'How does the mood change in paragraph 2?', o: ['It becomes warm and hopeful.', 'It becomes darker and more serious.', 'It stays sad until the end of the story.'], a: 0 },
-              { q: '"Inseparable" (in- + separate + -able) means…', o: ['always together', 'impossible to trust', 'easy to separate from'], a: 0 }
+              { q: 'What does "holding her bag tightly" suggest?', o: ['She felt nervous.', 'She was cold.', 'Her bag was expensive.'], a: 0 },
+              { q: 'How does the mood change in paragraph 2?', o: ['It becomes warm and hopeful.', 'It becomes darker.', 'It stays sad until the end of the story.'], a: 0 },
+              { q: '"Inseparable" (in- + separate + -able) means…', o: ['always together', 'unkind', 'easy to separate from'], a: 0 }
             ] },
           { t: 'mcq', title: 'Extra reading: What the writer feels',
             text: ['I used to think that having many friends was the most important thing. I was wrong. Last year, when my grandmother was in hospital, most of my "friends" disappeared. Only two people called me every day. Now I understand: one loyal friend is worth more than a hundred followers.'],
             qs: [
               { q: 'What is the writer\'s attitude now?', o: ['Quality matters more than quantity.', 'Followers are more useful than friends.', 'Having friends is not important.'], a: 0 },
-              { q: 'Which word best describes the tone?', o: ['reflective', 'humorous', 'angry'], a: 0 },
-              { q: 'Why did the writer change her mind?', o: ['Few friends supported her.', 'Her friends moved to another city.', 'She read an article about friendship.'], a: 0 }
+              { q: 'Which word best describes the tone?', o: ['reflective', 'light and humorous', 'angry'], a: 0 },
+              { q: 'Why did the writer change her mind?', o: ['Few friends supported her.', 'Her friends moved.', 'She read an article about friendship.'], a: 0 }
             ] },
           { t: 'write', title: 'Short writing', task: 'Describe a moment when a friend supported you. Choose words that show the mood (4–5 sentences).', lines: 5 }
         ] },
@@ -145,7 +145,7 @@ window.BOOKLET.chapters.push({
             items: [['___, we were in the same science group.', 'One day'], ['___, I thought she was too quiet.', 'At first'], ['___ she made a joke, and we both laughed.', 'Then'], ['___ we were sitting together every day.', 'Soon'], ['___, we became best friends.', 'Eventually'], ['___, we have never been apart.', 'Since then']] },
           { t: 'order', title: 'Extra reading: order the story', items: ['On my first day at the sports club, I didn\'t know anyone.', 'At first, I trained alone and felt a bit isolated.', 'Then, during a match, Shamma passed me the ball and I scored.', 'After the match, she invited me to sit with her team.', 'Eventually, we became best friends, and we still train together today.'] },
           { t: 'mcq', title: 'Story features', qs: [
-            { q: 'What should the opening of a story do?', o: ['set the scene: when, where, who', 'give the moral of the story', 'describe the ending in detail'], a: 0 },
+            { q: 'What should the opening of a story do?', o: ['set the scene: when, where, who', 'give the moral of the story clearly', 'describe the ending in detail'], a: 0 },
             { q: 'What makes a story more interesting?', o: ['feelings and details', 'a list of dates and times', 'only short sentences'], a: 0 }
           ] },
           { t: 'write', title: 'Short writing: your story', task: 'Write the story of how you met a friend (100–130 words). Use at least four sequencing adverbs and describe your feelings.', lines: 9,
@@ -165,9 +165,9 @@ window.BOOKLET.chapters.push({
           { t: 'listen', title: 'Listening: three short speeches', intro: 'Listen to three students. Who likes what?',
             script: 'Speaker 1, Alia: I\'m really into board games. On Fridays, my whole family plays together. I can\'t stand video games because they make me feel stressed. Speaker 2, Fatma: I love binge-watching documentaries about animals. My brother prefers cartoons, but I find them boring. Speaker 3, Mahra: I don\'t mind watching TV, but my favourite home entertainment is cooking. I enjoy trying new recipes and sharing them with my family.',
             qs: [
-              { q: 'What does Alia dislike?', o: ['video games', 'board games', 'cooking'], a: 0 },
+              { q: 'What does Alia dislike?', o: ['video games', 'family board games', 'cooking'], a: 0 },
               { q: 'What does Fatma enjoy watching?', o: ['documentaries', 'cartoons with her brother', 'sports'], a: 0 },
-              { q: 'What is Mahra\'s favourite activity?', o: ['cooking', 'watching TV with her family', 'playing games'], a: 0 }
+              { q: 'What is Mahra\'s favourite activity?', o: ['cooking', 'watching TV with her family', 'games'], a: 0 }
             ] },
           { t: 'tf', title: 'Extra reading: Screen Time Survey', correct: true,
             text: ['A survey of 300 UAE teenagers found that 65% prefer streaming series to watching TV channels. Board games are making a comeback: 40% said they play with family at least once a week. Interestingly, 70% said they feel stressed if they spend more than four hours a day on screens.'],
@@ -186,7 +186,7 @@ window.BOOKLET.chapters.push({
           { t: 'mcq', title: 'Extra reading: a model 30-second speech',
             text: ['Hi everyone! I\'d like to tell you about my favourite way to relax. I love baking cakes on Saturdays. I enjoy trying new recipes, and I hope to open a small online bakery one day. However, I can\'t stand cleaning the kitchen afterwards! My advice? Find a hobby that makes you happy and don\'t be afraid to try something new.'],
             qs: [
-              { q: 'What does the speaker enjoy?', o: ['trying new recipes', 'cleaning the kitchen', 'buying cakes online'], a: 0 },
+              { q: 'What does the speaker enjoy?', o: ['trying new recipes', 'cleaning the kitchen', 'shopping'], a: 0 },
               { q: 'What does she hope to do?', o: ['open an online bakery', 'become a famous chef abroad', 'stop baking'], a: 0 },
               { q: 'Which part uses an infinitive?', o: ['hope to open', 'enjoy trying', 'can\'t stand cleaning'], a: 0 }
             ] },
@@ -211,9 +211,9 @@ window.BOOKLET.chapters.push({
             'Finally, there is the indifferent friend. They are not harmful, but they are not really there for you either. They rarely ask how you are and forget important events. Such friendships often drift apart naturally.'],
             qs: [
               { q: 'What is the main idea of paragraph 2?', o: ['Toxic friends can be hard to recognise.', 'Psychologists dislike all friendships.', 'Bad friends are always obvious at first.'], a: 0 },
-              { q: 'What do psychologists advise about toxic friends?', o: ['set limits or end it', 'spend more time with them', 'ask your teacher to help them'], a: 0 },
-              { q: 'How is the indifferent friend different from the toxic friend?', o: ['not harmful, just not present', 'more dangerous and more critical', 'more loyal and more supportive'], a: 0 },
-              { q: 'Which paragraph describes friends who celebrate your success?', o: ['paragraph 1', 'paragraph 2', 'paragraph 3'], a: 0 }
+              { q: 'What do psychologists advise about toxic friends?', o: ['set limits or end it', 'ignore it', 'ask your teacher to help them'], a: 0 },
+              { q: 'How is the indifferent friend different from the toxic friend?', o: ['not harmful, just not present', 'more dangerous', 'more loyal and more supportive'], a: 0 },
+              { q: 'Which paragraph describes friends who celebrate your success?', o: ['paragraph 1', 'paragraph 2', 'the last paragraph'], a: 0 }
             ] },
           { t: 'tf', title: 'Extra reading: Saying No', correct: true,
             text: ['Peer pressure is not always negative; friends can push you to study harder or try a new sport. But when friends pressure you to do something wrong, it is important to say no. Experts suggest preparing a simple answer, like "No thanks, that\'s not for me," and spending time with people who respect your choices.'],
@@ -234,7 +234,7 @@ window.BOOKLET.chapters.push({
             qs: [
               { q: 'What is being compared?', o: ['online and school friends', 'good and toxic friends', 'friends and family members'], a: 0 },
               { q: 'Which conjunction shows a result?', o: ['so', 'Although', 'In contrast'], a: 0 },
-              { q: 'What advantage of online friends is given?', o: ['shared interests', 'seeing them every day', 'they know everything about you'], a: 0 }
+              { q: 'What advantage of online friends is given?', o: ['shared interests', 'daily contact', 'they know everything about you'], a: 0 }
             ] },
           { t: 'write', title: 'Short writing: comparison essay plan', task: 'Plan a 5-paragraph essay comparing two types of friends. Then write the introduction with a thesis (3–4 sentences).', lines: 5,
             plan: ['Introduction + thesis', 'Body 1: similarity', 'Body 2: difference', 'Body 3: difference', 'Conclusion'], check: ['comparing language', 'conjunctions', 'clear thesis'] }
