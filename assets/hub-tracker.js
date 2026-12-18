@@ -195,14 +195,18 @@
   function opt(v, sel) { return '<option' + (v === sel ? ' selected' : '') + '>' + v + '</option>'; }
   function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
-  function openForm() {
+  var TERM = 't2';
+  function openForm(mode) {
     mount();
     var s = student || {};
+    var t2 = mode === 'term2';
     var back = el('div', { class: 'back', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'elh-t' });
     back.innerHTML =
       '<div class="card">' +
-      '<h2 id="elh-t">Welcome to the English Learning Hub 👋</h2>' +
-      '<p class="sub">Tell us where you study so your teacher can improve the activities. It takes 10 seconds.</p>' +
+      (t2 ? '<h2 id="elh-t">Welcome to Term 2 🟣</h2>' +
+        '<p class="sub">Please check your details for Term 2. <b>Did your teacher give you a class code?</b> Enter it below so your work counts for your class. Students from other schools: leave the code empty.</p>'
+      : '<h2 id="elh-t">Welcome to the English Learning Hub 👋</h2>' +
+        '<p class="sub">Tell us where you study so your teacher can improve the activities. It takes 10 seconds.</p>') +
       '<label for="em">Emirate</label><select id="em"><option value="">Choose your emirate</option>' +
       EMIRATES.map(function (x) { return opt(x, s.emirate); }).join('') + '</select>' +
       '<label for="sc">School name</label><input id="sc" list="elh-schools" maxlength="80" autocomplete="off" placeholder="Start typing your school name" value="' + esc(s.school) + '">' +
@@ -217,7 +221,7 @@
       '<div id="nameWrap" style="display:none"><label for="nm">Your full name</label>' +
       '<input id="nm" maxlength="60" autocomplete="name" value="' + esc(s.name) + '">' +
       '<div class="hint">Only your teacher can see your name.</div></div></div>' +
-      '<button class="go" id="go" type="button" disabled>Start learning →</button>' +
+      '<button class="go" id="go" type="button" disabled>' + (t2 ? 'Continue to Term 2 →' : 'Start learning →') + '</button>' +
       '<div class="privacy">We save your emirate, school, grade and activity scores to improve this hub. ' +
       'We never ask for your name unless your teacher gave you a class code. You can change your details any time with the button at the bottom of the page.</div>' +
       '</div>';
@@ -236,6 +240,7 @@
     ['em', 'sc', 'gr', 'nm'].forEach(function (id) { $(id).addEventListener('input', refresh); $(id).addEventListener('change', refresh); });
 
     $('codeLink').onclick = function () { $('codeBox').style.display = 'block'; $('cc').focus(); };
+    if (t2) $('codeBox').style.display = 'block';
     if (s.classCode) { $('codeBox').style.display = 'block'; $('nameWrap').style.display = 'block'; $('ccMsg').innerHTML = '<div class="ok">✓ ' + esc(s.className) + '</div>'; }
 
     var t;
@@ -280,12 +285,14 @@
         grade: $('gr').value,
         classCode: codeOk && code ? codeOk.code : '',
         className: codeOk && code ? codeOk.className : '',
-        name: codeOk && code ? $('nm').value.trim().replace(/\s+/g, ' ') : ''
+        name: codeOk && code ? $('nm').value.trim().replace(/\s+/g, ' ') : '',
+        term: TERM
       };
       save(student);
       back.remove();
       showPill();
       if (first) track('visit', document.title);
+      else if (t2) { track('details', 'Term 2 details confirmed'); track('visit', document.title); }
       else track('details', 'Changed details');
       flush(false);
     };
@@ -294,7 +301,8 @@
   }
 
   function start() {
-    if (student) { showPill(); track('visit', document.title); }
+    if (student && student.term === TERM) { showPill(); track('visit', document.title); }
+    else if (student) openForm('term2');
     else openForm();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
