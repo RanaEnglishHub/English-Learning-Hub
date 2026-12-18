@@ -92,6 +92,24 @@ function doGet(e) {
     cache.put('schools', JSON.stringify(list), 600);
     return json_({ ok: true, schools: list });
   }
+  if (p.action === 'stats') {
+    var sc = CacheService.getScriptCache();
+    var cached = sc.get('stats');
+    if (cached) return json_(JSON.parse(cached));
+    var ash = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(ACTIVITY_SHEET);
+    var devices = {}, schools = {};
+    if (ash && ash.getLastRow() > 1) {
+      ash.getRange(2, 2, ash.getLastRow() - 1, 4).getValues().forEach(function (r) {
+        var dev = String(r[0]).trim(), school = String(r[2]).toLowerCase().replace(/\s+/g, ' ').trim();
+        if (!dev || String(r[3]).indexOf('Teacher') === 0) return;   // skip teachers and visitors
+        devices[dev] = 1;
+        if (school.length >= 3) schools[school] = 1;
+      });
+    }
+    var out = { ok: true, students: Object.keys(devices).length, schools: Object.keys(schools).length };
+    sc.put('stats', JSON.stringify(out), 1800);   // refresh every 30 minutes
+    return json_(out);
+  }
   if (p.action === 'checkcode') {
     var code = String(p.code || '').trim().toUpperCase();
     var c = classes_();

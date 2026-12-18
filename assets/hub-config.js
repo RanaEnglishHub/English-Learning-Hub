@@ -8,5 +8,7 @@
 window.HUB_CONFIG = {
   API_URL: "https://script.google.com/macros/s/AKfycbxWNSqRrScIrQ9a4dknVD8LM9AAVFQFUXKvYKLh-DFdscduiIUb77J8tczpqLYCAxOv/exec",
   ON_FOR_ALL_STUDENTS: true,
+  // The home page shows "Used by … students from … schools" once at least this many students have joined
+  SHOW_COUNTER_FROM: 50,
   TERM: "Term 1 · 2026–2027"
 };
