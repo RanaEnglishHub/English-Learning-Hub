@@ -77,6 +77,7 @@
     var cover = h('section', { class: 'bk-cover' },
       '<div class="bk-tag">Term 2 · Activity Booklet</div><h2>' + esc(B.grade) + '</h2><p>' + esc(B.sub) + '</p>' +
       '<div class="bk-name">Name: ' + blank(260) + ' Class: ' + blank(80) + '</div>' +
+      '<div class="bk-name" style="margin-top:12px">School: ' + blank(380) + '</div>' +
       '<p class="small">Extra activities for every lesson, in the same order as your lessons. Do them after each lesson, or use them to revise.</p>' +
       '<div class="bk-credit"><b>Developed by Ms Rana Rayes</b>, Cycle 3 English Language Teacher · English Learning Hub<br>' +
       'An independent teacher initiative to support students. This is <b>not an official publication of the Ministry of Education</b>. ' +
